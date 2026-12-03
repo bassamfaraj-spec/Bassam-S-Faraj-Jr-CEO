@@ -37,7 +37,7 @@ sequenceDiagram
 4. **Decide** — every decision, approval, reassignment, and fulfillment is timestamped with attributable history.
 5. **Recover** — drafts survive recoverable errors; notifications contain only necessary information.
 
-Status: **not yet built** — the Core framework currently has no consuming application; this storyboard is the target experience, per the Master Work Register.
+Status: **built (framework + CLI)** — implemented in `ExecutiveWorkflow.swift` with the ledger and guardrails; `swift run bsfj-studio briefing` shows the review. A SwiftUI screen is the next step (see [BLUEPRINTS.md](./BLUEPRINTS.md)).
 
 ## Storyboard 2 — Sentinel Device Operations (readiness check)
 
@@ -56,7 +56,7 @@ sequenceDiagram
     Note over Sentinel,Device: Current source files are\niCloud placeholders — no real\nserver controls confirmed
 ```
 
-Status: **blocked** — inspected Sentinel source files remain iCloud placeholders; only a starter loading-screen test exists.
+Status: **built (new source)** — `ReadinessCheck.swift` reads storage and memory on any machine and SIP/firewall state on macOS, and writes the JSON report with `bsfj-studio readiness --json`. The original Sentinel files are still iCloud placeholders; this is a fresh implementation, not a recovery of them.
 
 ## Storyboard 3 — Flawless Life concierge booking (Teleport feature)
 

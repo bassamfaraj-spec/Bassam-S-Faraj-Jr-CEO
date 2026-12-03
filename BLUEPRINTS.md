@@ -2,7 +2,7 @@
 
 © 2026 Bassam S Faraj Jr, also known as Bassam Faraj. All rights reserved.
 
-Prepared October 1, 2026. Technical blueprint of the `ExecutiveWorkflowCore` Swift package (per `Package.swift`) and its real source modules. This is a structural reference, not a security certification or proof of production readiness — see `ENGINEERING_REVIEW.md` for the audited score (82/100).
+First prepared October 1, 2026; revised December 3, 2026 to match the source now in this repository. Technical blueprint of the `ExecutiveWorkflowCore` Swift package (`Package.swift`). This is a structural reference, not a security certification or proof of production readiness.
 
 ## Package blueprint
 
@@ -11,74 +11,83 @@ flowchart TB
     subgraph Package["ExecutiveWorkflowCore (Package.swift, swift-tools-version 6.0)"]
         direction TB
         subgraph Lib["Library target: Bassam_S_Faraj_Jr_CEO\npath: Bassam S Faraj Jr CEO/"]
-            M1["Bassam_S_Faraj_Jr_CEO.swift\n(entry point)"]
-            M2["AutonomousSystemsOrchestrator.swift"]
-            M3["CodebeamerClient.swift"]
-            M4["EngineeringDigitalTwin.swift"]
-            M5["ICloudPrivateDocumentStore.swift"]
-            M6["MultiCloudStorage.swift"]
-            M7["PrivateCollaborationService.swift"]
-            M8["SimulationEngineRunner.swift"]
-            M9["StudioAccessPolicy.swift"]
-            Docc["Bassam_S_Faraj_Jr_CEO.docc\n(DocC documentation)"]
+            M1["Bassam_S_Faraj_Jr_CEO.swift\n(namespace + version)"]
+            M2["AIGuardrails.swift\n(PII redaction, Luhn, RateLimiter actor)"]
+            M3["DecisionLedger.swift\n(hash-chained history)"]
+            M4["SHA256.swift\n(dependency-free hashing)"]
+            M5["StudioAccessPolicy.swift\n(roles, permissions, owner gate)"]
+            M6["ExecutiveWorkflow.swift\n(daily review, delegation, decisions, saving)"]
+            M7["StudioPortfolio.swift\n(projects, task lanes, approval queue)"]
+            M8["TermGovernance.swift\n(term ledger, Good/Bad/Ugly gate)"]
+            M9["ReadinessCheck.swift\n(Sentinel probes + JSON report)"]
+            Docc["Bassam_S_Faraj_Jr_CEO.docc"]
         end
-        subgraph Exec1["Executable: BassamEngine\npath: EngineRunner/"]
-            E1["BassamEngine entry point"]
-        end
-        subgraph Exec2["Executable: BassamSystem\npath: BassamSystem/"]
-            E2["BassamSystem entry point"]
+        subgraph Exec["Executable: bsfj-studio\npath: BassamStudio/"]
+            E1["briefing · portfolio · terms ·\nreadiness · redact"]
         end
         subgraph Tests["Test target: ExecutiveWorkflowCoreTests\npath: Bassam S Faraj Jr CEOTests/"]
-            T1["Unit tests"]
-        end
-        subgraph Guard["Standalone: AIGuardrails.swift /\nAIGuardrailsTests.swift (root)"]
-            G1["PII redaction, Luhn validation,\nactor-isolated rate limiting"]
+            T1["28 Swift Testing tests in 7 suites"]
         end
     end
 
     E1 --> Lib
-    E2 --> Lib
     Tests --> Lib
-    Lib --> Docc
-    Guard -.security boundary.-> Lib
+    M6 --> M3
+    M6 --> M5
+    M6 --> M2
+    M7 --> M3
+    M7 --> M5
+    M3 --> M4
+    M3 --> M2
 
-    platforms["Platforms: macOS 14+, iOS 17+"]
+    platforms["Platforms: macOS 14+, iOS 17+ (also builds on Linux)"]
     Package --- platforms
 ```
 
 ## Module responsibility blueprint
 
-| Module | Responsibility (inferred from file name / register) |
+| Module | Responsibility |
 |---|---|
-| `Bassam_S_Faraj_Jr_CEO.swift` | Package entry point / namespace root |
-| `AutonomousSystemsOrchestrator.swift` | Orchestration of autonomous/automated workflow steps |
-| `CodebeamerClient.swift` | Integration client for Codebeamer (ALM/requirements system) |
-| `EngineeringDigitalTwin.swift` | Digital-twin representation of engineering state |
-| `ICloudPrivateDocumentStore.swift` | Private document persistence via iCloud |
-| `MultiCloudStorage.swift` | Cloud-routing abstraction across multiple storage backends |
-| `PrivateCollaborationService.swift` | Collaboration / ledger service referenced in the Master Work Register |
-| `SimulationEngineRunner.swift` | Simulation engine execution, consumed by `BassamEngine` |
-| `StudioAccessPolicy.swift` | Access-control policy for studio/workspace resources |
-| `AIGuardrails.swift` (root) | Shared safety layer: PII redaction, payment-card Luhn checks, rate limiting |
+| `AIGuardrails.swift` | Masks emails, phone numbers, SSNs and Luhn-valid card numbers; `RateLimiter` actor (token bucket) for shared limits |
+| `DecisionLedger.swift` | Append-only ledger; each entry carries the SHA-256 of the previous one, so `verify()` detects any edit to history. Details are redacted before they are stored |
+| `SHA256.swift` | FIPS 180-4 SHA-256 with no dependencies, so the ledger works where CryptoKit is unavailable |
+| `StudioAccessPolicy.swift` | Owner / executive / assistant / viewer roles. External actions (publishing, outreach, money movement) are refused without an explicit owner approval, even for the owner |
+| `ExecutiveWorkflow.swift` | Storyboard 1: top-three briefing (priority, then deadline), empty state with guidance, delegation, submit-for-decision, approve/decline, completion, sanitized notifications, atomic JSON saving that keeps unsaved work when a save fails |
+| `StudioPortfolio.swift` | The BSFJ Studio carryover (6 projects, 40 tasks, approvals #8 and #9). External actions for a project unlock only after its approval request is approved by the owner |
+| `TermGovernance.swift` | Implements [TERM-GOVERNANCE-LEDGER.md](./TERM-GOVERNANCE-LEDGER.md): ID format, admissibility, gate, HOLD/BLOCKED remediation, correction packages, version locking, revalidation dates, spelling checks, audit trail |
+| `ReadinessCheck.swift` | Storyboard 2: storage and memory probes on any platform; System Integrity Protection and firewall probes on macOS. A probe that cannot read its source reports `unavailable`, which never counts as ready |
 
-## Build blueprint (known-good path)
+## Build blueprint (verified path)
 
 ```mermaid
 flowchart LR
-    A["swift build / swift test"] -->|Clean build,\n10-27 tests pass| B["ExecutiveWorkflowCore\n(Swift 6 package)"]
-    C["Xcode scheme build"] -->|Blocked| D["Stale product links:\nAlgorithms, Numerics,\nRealModule, ComplexModule"]
-    B -. "not yet wired to" .-> E["Consuming application\n(planned, see ROADMAP.md)"]
+    A["swift build / swift test"] -->|Clean build,\n28 tests pass| B["ExecutiveWorkflowCore"]
+    B --> C["bsfj-studio CLI\n(consuming application)"]
+    D["Xcode project"] -->|Synchronized folders pick up\nthe same sources| B
 ```
 
-**Known-good:** `swift build` and `swift test` at the package root succeed and pass automated tests.
-**Blocker:** the Xcode scheme still references four unused package products that must be removed (or re-justified) before the Xcode target builds — tracked in `ENGINEERING_REVIEW.md`.
+```bash
+swift build
+swift test
+swift run bsfj-studio briefing
+```
 
-## Blueprint for next construction phase
+Verified on December 3, 2026 with Swift 6.0.3 on Linux: the build is clean and all 28 tests pass. The Xcode project uses synchronized folders, so the new source files are part of its framework target automatically; it has not been rebuilt in Xcode yet. The earlier note about four stale package references (Algorithms, Numerics, RealModule, ComplexModule) does not apply to this repository's project file, which references no remote packages.
 
-1. Remove/replace the four stale Xcode package references (Algorithms, Numerics, RealModule, ComplexModule).
-2. Re-run the Xcode scheme build and test plan.
-3. Design and implement the consuming application (daily priorities, delegation, decision follow-up) described in [STORYBOARDS.md](./STORYBOARDS.md).
-4. Add integration tests against a real model provider and its moderation layer before presenting `AIGuardrails` as a complete safety system.
-5. Route product-specific content policy and redaction rules through privacy/security/legal/trust-and-safety review.
+## Not built yet
+
+These names appeared in earlier drafts but have no source in this repository, because each depends on an outside system or account that has not been connected:
+
+- Codebeamer client, engineering digital twin, simulation engine runner
+- iCloud / CloudKit private document store and multi-cloud storage routing
+- QuickBooks, E*TRADE and other financial connections
+
+## Next construction phase
+
+1. Build and test the framework in Xcode on macOS, and run `bsfj-studio readiness` on the Mac to read the real SIP and firewall state.
+2. Add a SwiftUI app target on top of `ExecutiveWorkspace` for the daily review (Storyboard 1).
+3. Add an authenticated operator model so approvals are tied to a signed-in person, not a name string.
+4. Add contacts with consent records before any outreach feature.
+5. Route redaction rules through privacy, security and legal review before calling `AIGuardrails` a complete safety system.
 
 See [ARCHITECTURE-DIAGRAM.md](./ARCHITECTURE-DIAGRAM.md), [PRODUCT-FOOTPRINT-MAP.md](./PRODUCT-FOOTPRINT-MAP.md), [STORYBOARDS.md](./STORYBOARDS.md), and [ROADMAP.md](./ROADMAP.md).

@@ -6,6 +6,7 @@ This index links the planning and design artifacts prepared October 1, 2026. Eac
 
 | Document | Purpose |
 |---|---|
+| [README.md](./README.md) | How to build, test and run the framework, and which document each source file implements |
 | [ARCHITECTURE-DIAGRAM.md](./ARCHITECTURE-DIAGRAM.md) | System-level architecture: owner, core framework, Keelport catalog, external systems |
 | [PRODUCT-FOOTPRINT-MAP.md](./PRODUCT-FOOTPRINT-MAP.md) | Footprint of each product/asset across local, cloud, and financial surfaces |
 | [STORYBOARDS.md](./STORYBOARDS.md) | Sequence storyboards for the CEO daily workflow, Sentinel readiness check, and Flawless Life booking |
