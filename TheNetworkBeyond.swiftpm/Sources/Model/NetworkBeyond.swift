@@ -35,6 +35,7 @@ public enum Eotheverse {
         Handle(platform: .x, name: "Bassam_AnovA"),
         Handle(platform: .threads, name: "bassamanova"),
         Handle(platform: .instagram, name: "classybassy"),
+        Handle(platform: .facebook, name: "classybassy"),
     ]
     public static let businessEmail = "business@phoenixhovan.com"
 }
@@ -269,7 +270,11 @@ public enum ShareKit {
     public static func caption(for platform: Platform, orbit: Orbit?, countdown: Countdown) -> String {
         let orbitLine = orbit.map { "My orbit: \($0.name) — \($0.tagline)." } ?? "Pick your orbit."
         let when = countdown.phase == .prelaunch ? "\(countdown.days) days to go." : countdown.headline + "."
-        let handle = platform == .x ? "@Bassam_AnovA" : "@bassamanova"
+        let handle = switch platform {
+        case .x: "@Bassam_AnovA"
+        case .facebook: "facebook.com/classybassy"
+        default: "@bassamanova"
+        }
         var text = "\(Eotheverse.credit). \(orbitLine) \(when) Launching 3.26.27 — follow \(handle). \(Eotheverse.hashtag)"
         if text.count > platform.captionLimit {
             text = "\(Eotheverse.network) — 3.26.27. \(orbitLine) \(handle) \(Eotheverse.hashtag)"

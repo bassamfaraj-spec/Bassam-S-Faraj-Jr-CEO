@@ -25,7 +25,7 @@ Prepared December 6, 2026. **Approval #8 (External Social Action Review) was gra
 
 ### Coming-soon posts (ready to publish)
 
-**Post 1 — announce (Instagram / Facebook / Threads, @bassamanova)**
+**Post 1 — announce (Instagram / Threads @bassamanova; Facebook classybassy)**
 > Something I've been building is almost here.
 > Bassam Going Beyond — coming March 26, 2027.
 > Follow along; I'll be sharing the work as it happens.
@@ -64,7 +64,7 @@ Send only to people who have a prior connection or a public business contact, on
 
 ## B0.4 Audience, platform and consent checklist
 
-- [ ] Each account is connected and owned by Bassam (Instagram, Facebook, X and Threads for bassamanova and classybassy; LinkedIn).
+- [ ] Each account is connected and owned by Bassam (Instagram and Threads for bassamanova and classybassy, X @Bassam_AnovA, Facebook classybassy, LinkedIn).
 - [ ] The LinkedIn profile URL has been confirmed (the links page uses `linkedin.com/in/bassam-s-faraj-jr` as a guess).
 - [ ] Tag people only with their permission; no photos of others without consent.
 - [ ] Send DMs and invitations only per B0.3.

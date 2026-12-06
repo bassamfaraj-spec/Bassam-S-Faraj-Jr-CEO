@@ -77,6 +77,7 @@ import Testing
             }
         }
         #expect(ShareKit.caption(for: .x, orbit: nil, countdown: c).contains("@Bassam_AnovA"))
+        #expect(ShareKit.caption(for: .facebook, orbit: nil, countdown: c).contains("facebook.com/classybassy"))
     }
 
     @Test func progressSurvivesSaving() throws {
