@@ -60,6 +60,17 @@ struct HomeView: View {
                     if let message = store.message {
                         Text(message).font(.callout.weight(.semibold)).foregroundStyle(.tint)
                     }
+
+                    GroupBox("Questions, answered") {
+                        VStack(alignment: .leading, spacing: 10) {
+                            ForEach(FAQ.all) { item in
+                                DisclosureGroup(item.question) {
+                                    Text(item.answer).font(.callout).foregroundStyle(.secondary)
+                                        .frame(maxWidth: .infinity, alignment: .leading)
+                                }
+                            }
+                        }
+                    }
                 }
                 .padding()
             }
@@ -212,7 +223,7 @@ struct ShareView: View {
                 }
                 Section("Follow") {
                     ForEach(Eotheverse.handles, id: \.self) { h in
-                        Text("\(h.platform.rawValue) · \(h.display)")
+                        Link("\(h.platform.rawValue) · \(h.display)", destination: h.url)
                     }
                 }
                 Section("Your activity") {

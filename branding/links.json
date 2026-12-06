@@ -1,0 +1,19 @@
+{
+  "_about": "The one list of Bassam S Faraj Jr's public links. Edit it here, then run: python3 scripts/brand/apply-links.py",
+  "name": "Bassam S Faraj Jr",
+  "title": "Chief Executive Officer",
+  "companies": ["Faraj Management Inc (Faraj MGMT)", "PhoenixHovaN LLC"],
+  "credit": "The Eotheverse presents The Network Beyond, from The Brand of Bassam",
+  "launch": "March 26, 2027",
+  "business": "business@phoenixhovan.com",
+  "links": [
+    {"site": "LinkedIn", "handle": "Bassam S Faraj Jr", "url": "https://www.linkedin.com/in/bassam-s-faraj-jr", "confirmed": false},
+    {"site": "Instagram", "handle": "@bassamanova", "url": "https://www.instagram.com/bassamanova", "confirmed": true},
+    {"site": "Instagram", "handle": "@classybassy", "url": "https://www.instagram.com/classybassy", "confirmed": true},
+    {"site": "Facebook", "handle": "classybassy", "url": "https://www.facebook.com/classybassy", "confirmed": true},
+    {"site": "X", "handle": "@Bassam_AnovA", "url": "https://x.com/Bassam_AnovA", "confirmed": true},
+    {"site": "X", "handle": "@classybassy", "url": "https://x.com/classybassy", "confirmed": true},
+    {"site": "Threads", "handle": "@bassamanova", "url": "https://www.threads.net/@bassamanova", "confirmed": true},
+    {"site": "Threads", "handle": "@classybassy", "url": "https://www.threads.net/@classybassy", "confirmed": true}
+  ]
+}

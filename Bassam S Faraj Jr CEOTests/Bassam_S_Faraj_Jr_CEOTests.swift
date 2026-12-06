@@ -334,3 +334,80 @@ private let viewer = StudioMember(name: "Observer", role: .viewer)
         }
     }
 }
+
+// MARK: - Faraj Release Desk work register
+
+@Suite struct WorkRegisterTests {
+    static let fixture = Data("""
+    {"source":"Faraj Release Desk","reviewed":"2026-11-13","records":[
+     {"id":"FAR-002","name":"Bassam System","last_recorded_state":"PRIVATE PREVIEW","next_acceptance_gate":"Repeat owner acceptance.","recommended_priority":1,"phase":"App acceptance","source_key":"AFFAIRS","source_date":"2026-10-31","current_live_state":"NOT_RECHECKED","external_action_executed":false,"parent_workstream":null},
+     {"id":"FAR-013","name":"250 TB Harddrive with Graphic Movement","last_recorded_state":"ARCHIVED","next_acceptance_gate":"Keep archived.","recommended_priority":4,"phase":"Hold","source_key":"AFFAIRS","source_date":"2026-10-31","current_live_state":"NOT_RECHECKED","external_action_executed":false,"parent_workstream":null},
+     {"id":"FAR-037","name":"After Hours Republic","last_recorded_state":"PREPARATION / EXTERNAL GATES","next_acceptance_gate":"Verify scene sources.","recommended_priority":3,"phase":"Creative acceptance","source_key":"MANIFEST","source_date":"2026-09-07","current_live_state":"NOT_RECHECKED","external_action_executed":false,"parent_workstream":"Film and television"}
+    ]}
+    """.utf8)
+
+    @Test func loadsAndGroupsTheRegister() throws {
+        let register = try WorkRegister.decode(Self.fixture)
+        #expect(register.records.map(\.id) == ["FAR-002", "FAR-013", "FAR-037"])
+        #expect(register.maintained.count == 2)
+        #expect(register.related.map(\.id) == ["FAR-037"])
+        #expect(register.archived.map(\.id) == ["FAR-013"])
+        #expect(register.withPriority(1).map(\.name) == ["Bassam System"])
+        #expect(register.search("after hours").map(\.id) == ["FAR-037"])
+        #expect(register.progress(for: "FAR-002").count == 1)
+    }
+
+    @Test func acceptsTheDeskKitsBareArray() throws {
+        let array = try JSONSerialization.jsonObject(with: Self.fixture) as! [String: Any]
+        let bare = try JSONSerialization.data(withJSONObject: array["records"]!)
+        #expect(try WorkRegister.decode(bare).records.count == 3)
+    }
+
+    @Test func rejectsBadRegisters() throws {
+        let duplicate = String(decoding: Self.fixture, as: UTF8.self).replacingOccurrences(of: "FAR-013", with: "FAR-002")
+        #expect(throws: RegisterError.self) { try WorkRegister.decode(Data(duplicate.utf8)) }
+        let badPriority = String(decoding: Self.fixture, as: UTF8.self)
+            .replacingOccurrences(of: "\"recommended_priority\":4", with: "\"recommended_priority\":7")
+        #expect(throws: RegisterError.self) { try WorkRegister.decode(Data(badPriority.utf8)) }
+    }
+
+    @Test func missingFileExplainsWhereToPutIt() {
+        #expect(throws: RegisterError.self) { try WorkRegister.loadDefault(paths: ["/nonexistent/work_register.json"]) }
+        let paths = WorkRegister.searchPaths(environment: ["BASSAM_WORK_REGISTER": "/x.json"], currentDirectory: "/repo", home: "/Users/b")
+        #expect(paths == ["/x.json", "/repo/records/work_register.json", "/Users/b/BassamSystem/work_register.json"])
+    }
+
+    @Test func progressNotesNeverClaimCompletion() {
+        for note in RegisterProgress.sinceReview {
+            #expect(note.recordID.hasPrefix("FAR-"))
+            #expect(!note.stillNeeds.isEmpty)
+        }
+    }
+
+    /// Runs only where the owner's private register is present (it is not in git).
+    @Test(.enabled(if: FileManager.default.fileExists(atPath: "records/work_register.json")))
+    func ownersRegisterMatchesTheDesk() throws {
+        let register = try WorkRegister.loadDefault(paths: ["records/work_register.json"])
+        #expect(register.records.count == 39)
+        #expect(register.maintained.count == 36 && register.related.count == 3)
+        #expect(register.externalActionCount == 0)
+        #expect([1, 2, 3, 4].map { register.withPriority($0).count } == [8, 10, 11, 10])
+        for note in RegisterProgress.sinceReview {
+            #expect(register.records.contains { $0.id == note.recordID }, "progress for unknown \(note.recordID)")
+        }
+    }
+}
+
+@Suite struct DeviceHubTests {
+    @Test func signingIdentityIsCurrent() {
+        #expect(DeviceHub.signing.teamID == "M86Q5S763K")
+        #expect(DeviceHub.signing.certificates.count == 3)
+        #expect(DeviceHub.signing.validUntil == "2027-08-09")
+        #expect(DeviceHub.signing.certificates.allSatisfy { $0.validUntil > "2026-12-06" })
+    }
+
+    @Test func nothingClaimsToBeReportingWithoutAReport() {
+        #expect(DeviceHub.devices.allSatisfy { $0.connection != .reporting })
+        #expect(Set(DeviceHub.devices.map(\.id)).count == DeviceHub.devices.count)
+    }
+}

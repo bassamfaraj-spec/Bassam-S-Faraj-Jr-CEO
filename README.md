@@ -35,3 +35,11 @@ The Eotheverse presents The Network Beyond, from The Brand of Bassam, launching 
 Storyboard 3 (Flawless Life concierge booking) is not implemented: it needs a real provider roster and booking terms first.
 
 See [PORTFOLIO-INDEX.md](./PORTFOLIO-INDEX.md) for every planning document.
+
+<!-- bassam-links:start -->
+---
+
+**Bassam S Faraj Jr** · Chief Executive Officer · Faraj Management Inc (Faraj MGMT) · PhoenixHovaN LLC  
+[LinkedIn](https://www.linkedin.com/in/bassam-s-faraj-jr) · Instagram [@bassamanova](https://www.instagram.com/bassamanova) · [@classybassy](https://www.instagram.com/classybassy) · Facebook [classybassy](https://www.facebook.com/classybassy) · X [@Bassam_AnovA](https://x.com/Bassam_AnovA) · [@classybassy](https://x.com/classybassy) · Threads [@bassamanova](https://www.threads.net/@bassamanova) · [@classybassy](https://www.threads.net/@classybassy)  
+Business inquiries: business@phoenixhovan.com · *The Eotheverse presents The Network Beyond, from The Brand of Bassam — March 26, 2027*
+<!-- bassam-links:end -->

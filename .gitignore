@@ -2,3 +2,8 @@
 .swiftpm/
 DerivedData/
 *.xcuserstate
+
+# Private work data: this repository is public
+records/
+dashboard/snapshot.json
+dashboard/panels/

@@ -1,0 +1,24 @@
+{
+  "_about": "What's coming next: the public campaign from now to launch. The control panels read this file. Times are Eastern. Nothing here posts: each post goes out only when Bassam presses Post or Schedule.",
+  "campaign": "What's coming next",
+  "launch": "2027-03-26",
+  "beats": [
+    {"date": "2026-12-06", "time": "4:00 PM", "beat": "Going Beyond — coming soon", "accounts": "Instagram @bassamanova · X @Bassam_AnovA", "format": "Image", "asset": "branding/media/going-beyond-coming-soon.png", "status": "Scheduled", "next": "Check that it is live on both"},
+    {"date": "2026-12-07", "time": "12:00 PM", "beat": "What's coming next — Reel", "accounts": "Instagram @bassamanova · Threads @bassamanova · X @Bassam_AnovA", "format": "Reel (9:16 video)", "asset": "branding/media/whats-next-reel.mp4", "status": "Needs your press", "next": "Press Schedule in the post preview"},
+    {"date": "2026-12-08", "time": "12:00 PM", "beat": "What's coming next — Stories", "accounts": "Instagram Stories @bassamanova", "format": "6 story frames", "asset": "branding/media/stories/whats-next-1..6", "status": "Ready to post from the app", "next": "Post from the Instagram app; add the poll and countdown stickers"},
+    {"date": "2026-12-09", "time": "6:00 PM", "beat": "The monologue: what's coming next", "accounts": "Instagram @bassamanova and @classybassy · Facebook classybassy", "format": "Reel / video, you on camera", "asset": "branding/MONOLOGUE-WHATS-NEXT.md", "status": "Needs your recording", "next": "Record the 60-second script"},
+    {"date": "2026-12-10", "time": "12:00 PM", "beat": "Which orbit are you? (quiz)", "accounts": "Instagram · Threads · X", "format": "Image + quiz link", "asset": "Orbit quiz on the prelaunch page", "status": "Needs the page public", "next": "Publish the prelaunch page at a public address"},
+    {"date": "2026-12-12", "time": "11:00 AM", "beat": "ClassyBassy is open", "accounts": "Instagram, X and Threads @classybassy · Facebook classybassy", "format": "Image", "asset": "branding/media/classybassy-launch-post.png", "status": "Needs account connected", "next": "Connect @classybassy, or post from the apps"},
+    {"date": "2026-12-13", "time": "11:00 AM", "beat": "ClassyBassy — launch Stories", "accounts": "Instagram Stories @classybassy", "format": "3 story frames", "asset": "branding/media/stories/classybassy-1..3", "status": "Ready to post from the app", "next": "Post from the Instagram app signed in as @classybassy"},
+    {"date": "2026-12-16", "time": "12:00 PM", "beat": "Orbit spotlight: Echo Frequency", "accounts": "Instagram · Threads · X", "format": "Carousel", "asset": "", "status": "Draft", "next": "Choose a 30-second preview from the song in progress"},
+    {"date": "2026-12-23", "time": "12:00 PM", "beat": "Orbit spotlight: Metasphere", "accounts": "Instagram · Threads · X", "format": "Carousel", "asset": "", "status": "Draft", "next": "Logline and key art for the first series"},
+    {"date": "2026-12-30", "time": "12:00 PM", "beat": "Orbit spotlight: NovaLatch", "accounts": "Instagram · Threads · X", "format": "Carousel", "asset": "", "status": "Draft", "next": "The problem it solves only, no technical detail before the patent decision (FAR-029)"},
+    {"date": "2027-01-06", "time": "12:00 PM", "beat": "Orbit spotlight: BSFJ Studio OS", "accounts": "Instagram · Threads · X · LinkedIn", "format": "Screen recording", "asset": "", "status": "Draft", "next": "Record The Network Beyond app on iPhone"},
+    {"date": "2027-01-13", "time": "11:00 AM", "beat": "ClassyBassy picks #1", "accounts": "Instagram and Facebook classybassy", "format": "Carousel", "asset": "", "status": "Planned", "next": "Your photos of three picks"},
+    {"date": "2027-01-25", "time": "12:00 PM", "beat": "60 days to launch", "accounts": "All accounts", "format": "Image + Stories", "asset": "", "status": "Planned", "next": ""},
+    {"date": "2027-02-24", "time": "12:00 PM", "beat": "30 days to launch — vote standings", "accounts": "All accounts", "format": "Image + Stories", "asset": "", "status": "Planned", "next": ""},
+    {"date": "2027-03-19", "time": "12:00 PM", "beat": "The vote is in: the first orbit", "accounts": "All accounts", "format": "Reel", "asset": "", "status": "Planned", "next": "Vote closes March 19"},
+    {"date": "2027-03-25", "time": "12:00 PM", "beat": "Tomorrow", "accounts": "All accounts", "format": "Stories", "asset": "", "status": "Planned", "next": ""},
+    {"date": "2027-03-26", "time": "12:00 AM", "beat": "Launch day: The Network Beyond is live", "accounts": "All accounts", "format": "Reel + image + Stories", "asset": "", "status": "Planned", "next": "Your go-ahead for each post"}
+  ]
+}

@@ -87,3 +87,45 @@ import Testing
         #expect(back == fan)
     }
 }
+
+@Suite struct AnswersAndLinksTests {
+    @Test func fanQuestionsAreAnsweredOnce() {
+        #expect(FAQ.all.count == 10)
+        #expect(Set(FAQ.all.map(\.question)).count == FAQ.all.count)
+        #expect(FAQ.all.allSatisfy { !$0.answer.isEmpty })
+    }
+
+    @Test func warpAnswerUsesTheGamesRealPoints() throws {
+        let answer = try #require(FAQ.all.first { $0.question == "What are warp points?" }).answer
+        for action in PrelaunchAction.allCases {
+            #expect(answer.contains("(\(action.points))") || answer.contains("(\(action.points),"))
+        }
+        #expect(WarpLevel.name(for: 50) == "Warp 1")   // "every 50 points is a warp level"
+    }
+
+    @Test func voteClosesBeforeLaunch() throws {
+        let f = DateFormatter()
+        f.locale = Locale(identifier: "en_US_POSIX")
+        f.timeZone = TimeZone(identifier: "America/New_York")
+        f.dateFormat = "MMMM d, yyyy"
+        let closes = try #require(f.date(from: FAQ.voteCloses))
+        #expect(closes < Eotheverse.launch)
+    }
+
+    @Test func everyAccountHasAPublicLink() {
+        let urls = Eotheverse.handles.map(\.url.absoluteString)
+        #expect(urls.contains("https://x.com/Bassam_AnovA"))
+        #expect(urls.contains("https://www.facebook.com/classybassy"))
+        #expect(urls.contains("https://www.linkedin.com/in/bassam-s-faraj-jr"))
+        #expect(Set(urls).count == urls.count)
+    }
+
+    /// The app's follow links and branding/links.json must list the same accounts.
+    @Test(.enabled(if: FileManager.default.fileExists(atPath: "branding/links.json")))
+    func appLinksMatchTheLinksFile() throws {
+        struct LinksFile: Decodable { struct Link: Decodable { let url: String }; let links: [Link] }
+        let data = try Data(contentsOf: URL(fileURLWithPath: "branding/links.json"))
+        let file = try JSONDecoder().decode(LinksFile.self, from: data)
+        #expect(Set(file.links.map(\.url)) == Set(Eotheverse.handles.map(\.url.absoluteString)))
+    }
+}

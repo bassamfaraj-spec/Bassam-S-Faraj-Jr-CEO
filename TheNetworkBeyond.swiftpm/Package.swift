@@ -17,7 +17,7 @@ let package = Package(
             name: "The Network Beyond",
             targets: ["AppModule"],
             bundleIdentifier: "com.phoenixhovan.thenetworkbeyond",
-            teamIdentifier: "",
+            teamIdentifier: "M86Q5S763K", // Apple Development: Bassam Faraj
             displayVersion: "0.9 (prelaunch)",
             bundleVersion: "1",
             appIcon: .placeholder(icon: .sparkle),

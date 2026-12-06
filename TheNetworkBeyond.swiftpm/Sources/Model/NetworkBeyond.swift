@@ -35,7 +35,10 @@ public enum Eotheverse {
         Handle(platform: .x, name: "Bassam_AnovA"),
         Handle(platform: .threads, name: "bassamanova"),
         Handle(platform: .instagram, name: "classybassy"),
-        Handle(platform: .facebook, name: "classybassy"),
+        Handle(platform: .facebook, name: "classybassy", title: "classybassy"),
+        Handle(platform: .x, name: "classybassy"),
+        Handle(platform: .threads, name: "classybassy"),
+        Handle(platform: .linkedin, name: "bassam-s-faraj-jr", title: "Bassam S Faraj Jr"),
     ]
     public static let businessEmail = "business@phoenixhovan.com"
 }
@@ -58,7 +61,22 @@ public enum Platform: String, Codable, CaseIterable, Sendable {
 public struct Handle: Codable, Hashable, Sendable {
     public let platform: Platform
     public let name: String
-    public var display: String { "@\(name)" }
+    /// Shown in place of "@name", e.g. a LinkedIn profile's full name.
+    public var title: String? = nil
+
+    public var display: String { title ?? "@\(name)" }
+
+    /// The public profile address (the same list as branding/links.json).
+    public var url: URL {
+        let address = switch platform {
+        case .instagram: "https://www.instagram.com/\(name)"
+        case .x: "https://x.com/\(name)"
+        case .threads: "https://www.threads.net/@\(name)"
+        case .facebook: "https://www.facebook.com/\(name)"
+        case .linkedin: "https://www.linkedin.com/in/\(name)"
+        }
+        return URL(string: address)!
+    }
 }
 
 // MARK: - Orbits
@@ -262,6 +280,42 @@ public enum Quiz {
         let trait = best ?? .lead
         return Orbit.all.first { $0.trait == trait } ?? Orbit.all[0]
     }
+}
+
+// MARK: - Questions fans ask (same answers as branding/EOTHEVERSE-ANSWERS.md)
+
+public struct FAQItem: Codable, Hashable, Identifiable, Sendable {
+    public let question: String
+    public let answer: String
+    public var id: String { question }
+}
+
+public enum FAQ {
+    /// The day the orbit vote closes; the winner opens first on launch day.
+    public static let voteCloses = "March 19, 2027"
+
+    public static let all: [FAQItem] = {
+        let p = { (a: PrelaunchAction) in a.points }
+        return [
+            FAQItem(question: "What is The Network Beyond?",
+                    answer: "The fan network of \(Eotheverse.universe), from \(Eotheverse.presenter): six orbits in one place — music, series, inventions, software, style and the founder's channel."),
+            FAQItem(question: "When does it launch?", answer: "Friday, March 26, 2027."),
+            FAQItem(question: "How do I get in early?",
+                    answer: "Join the waitlist, then check in, vote and share to earn warp points before launch."),
+            FAQItem(question: "What are warp points?",
+                    answer: "Points for checking in (\(p(.dailyCheckIn))), voting (\(p(.vote))), sharing (\(p(.share)), up to three shares), inviting (\(p(.invite))), the quiz (\(p(.quiz))) and joining the waitlist (\(p(.joinWaitlist))). Every 50 points is a warp level, from Impulse to Warp 9."),
+            FAQItem(question: "Which orbit is mine?", answer: "Take the three-question quiz."),
+            FAQItem(question: "Which orbit opens first?",
+                    answer: "You decide. The orbit with the most votes by \(voteCloses) opens first on launch day."),
+            FAQItem(question: "Does it cost anything?",
+                    answer: "The waitlist and the prelaunch app are free. Membership details come before launch, and nothing is charged before then."),
+            FAQItem(question: "What happens to my email?",
+                    answer: "In this preview it stays on your device. Nothing is sent until the waitlist service and its privacy notice are live, and it is used only for launch news, with your consent."),
+            FAQItem(question: "Where do I follow?",
+                    answer: "Instagram and Threads @bassamanova and @classybassy, X @Bassam_AnovA and @classybassy, Facebook classybassy, LinkedIn Bassam S Faraj Jr."),
+            FAQItem(question: "Business inquiries?", answer: Eotheverse.businessEmail),
+        ]
+    }()
 }
 
 // MARK: - Share captions

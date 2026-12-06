@@ -19,6 +19,10 @@ Usage:
   bsfj-studio readiness [--json] Sentinel readiness check of this machine
   bsfj-studio redact <text>     Show what the guardrails remove from a message
   bsfj-studio network           The Network Beyond: countdown, orbits and the agents' handoff queue
+  bsfj-studio register [words] [--priority N]
+                                Faraj Release Desk work register (from work_register.json)
+  bsfj-studio snapshot          Every panel as one JSON document, for the control-panel dashboard
+  bsfj-studio links             Bassam S Faraj Jr's public links, the fan questions and their answers
 """
 
 let owner = StudioMember(name: ExecutiveWorkflowCore.owner, role: .owner)
@@ -34,11 +38,12 @@ func dateText(_ date: Date) -> String {
     return formatter.string(from: date)
 }
 
-func printBriefing() throws {
+func todaysWorkspace() throws -> ExecutiveWorkspace {
     var workspace = ExecutiveWorkspace(members: [owner, StudioMember(name: "Studio Assistant", role: .assistant)])
     let starters: [(String, String, Int, String, ActionPriority)] = [
+        ("FAR-019", "Prove the Time Machine backup on the Toshiba drive", 1, "Run scripts/mac/backup-check.sh on the MacBook Air", .critical),
         ("APP-01-P0.1", "Close the Studio launch-blocker checklist", 2, "Implement the authenticated operator model", .critical),
-        ("BRAND-01-B0", "Launch Bassam Going Beyond coming-soon posts", 1, "Approve the drafted posts in the Picsart preview", .high),
+        ("BRAND-01-B0", "Next Going Beyond posts", 2, "Connect @classybassy, Facebook and LinkedIn", .high),
         ("OH-01-#9", "Decide Initiative Public Launch Review", 3, "Get the legal/public-sector review back", .high),
         ("MUS-01-1", "Finalize Echo Frequency vocal recording", 7, "Book the vocal session", .medium),
         ("INV-01-4", "NovaLatch prior-art search", 10, "Write the search plan", .medium),
@@ -47,7 +52,11 @@ func printBriefing() throws {
         try workspace.add(ActionItem(id: id, title: title, owner: owner.name, deadline: day(due),
                                      nextStep: next, priority: priority), by: owner.name)
     }
+    return workspace
+}
 
+func printBriefing() throws {
+    let workspace = try todaysWorkspace()
     let briefing = workspace.briefing()
     print("Good morning, \(owner.name). Here is today’s review.\n")
     if case .empty(let message) = briefing.state { print(message); return }
@@ -109,14 +118,35 @@ func printReadiness(json: Bool) throws {
 /// and whether it needs the owner.
 let networkHandoff: [(agent: String, task: String, state: String)] = [
     ("Studio Engineer", "App package builds; shared model passes its tests on Linux", "done"),
-    ("Studio Engineer", "Open TheNetworkBeyond.swiftpm in Xcode, set your Team, run on iPhone", "needs owner (Apple ID)"),
+    ("Studio Engineer", "Open TheNetworkBeyond.swiftpm on the MacBook Air, run it on iPhone and iPad", "needs owner (your Mac)"),
     ("Studio Designer", "Coming-soon image, flame mark, ember palette", "done"),
     ("Social Agent", "Going Beyond announcement, Instagram + X, Dec 6 4:00 PM ET", "scheduled"),
     ("Social Agent", "Interactive prelaunch page: countdown, orbit quiz, poll, share captions", "done (private link)"),
+    ("Studio Writer", "Answers: the Eotheverse, The Network Beyond, the six orbits and ten fan questions (page and app)", "done"),
+    ("Studio Writer", "Bassam S Faraj Jr links on every document, the prelaunch page, the app and bsfj-studio links", "done"),
+    ("Studio Designer", "What's coming next: six Stories and an 18-second Reel", "done"),
+    ("Social Agent", "What's coming next Reel, Instagram + Threads + X, Dec 7 12:00 PM ET", "needs owner (press Schedule)"),
+    ("Studio Writer", "Facebook and Instagram monologue: 60-second script, 30-second cut, captions", "needs owner (record it)"),
+    ("Studio Designer", "ClassyBassy launch kit, feed image and three Stories", "done"),
     ("Social Agent", "Connect @classybassy, Facebook and LinkedIn for the next posts", "needs owner (sign-in)"),
-    ("Studio Assistant", "Morning pickup with Bassam", "6:30 AM ET, Dec 7"),
-    ("Studio Engineer", "TestFlight beta for fans before 3.26.27", "after Apple Developer enrollment"),
+    ("Studio Designer", "Stories and Reels from your own photos", "needs owner (send photos)"),
+    ("Studio Assistant", "Bassam morning run: tests, briefing, panels refresh, post check", "daily 6:13 AM ET"),
+    ("Studio Engineer", "Signing: team M86Q5S763K set in the app package", "done"),
+    ("Studio Engineer", "TestFlight beta for fans before 3.26.27", "needs App Store Connect (paid Apple Developer Program)"),
 ]
+
+func printLinks() {
+    print("\(Eotheverse.owner) · Chief Executive Officer · Faraj Management Inc (Faraj MGMT) · PhoenixHovaN LLC")
+    print(Eotheverse.credit + " — March 26, 2027\n")
+    for h in Eotheverse.handles {
+        print("  \(h.platform.rawValue.padding(toLength: 10, withPad: " ", startingAt: 0)) \(h.display.padding(toLength: 20, withPad: " ", startingAt: 0)) \(h.url.absoluteString)")
+    }
+    print("  Business   \(Eotheverse.businessEmail)\n")
+    print("Questions, answered")
+    for item in FAQ.all {
+        print("  \(item.question)\n    \(item.answer)")
+    }
+}
 
 func printNetwork() {
     let countdown = Countdown(now: Date())
@@ -132,6 +162,136 @@ func printNetwork() {
     }
 }
 
+func printRegister(_ args: [String]) throws {
+    let register = try WorkRegister.loadDefault()
+    var words: [String] = []
+    var priority: Int?
+    var i = 0
+    while i < args.count {
+        if args[i] == "--priority", i + 1 < args.count, let p = Int(args[i + 1]) { priority = p; i += 2; continue }
+        words.append(args[i]); i += 1
+    }
+    let shown = register.search(words.joined(separator: " ")).filter { priority == nil || $0.recommendedPriority == priority }
+    print("\(register.source) work register — reviewed \(register.reviewed)")
+    print("\(register.records.count) records (\(register.maintained.count) maintained + \(register.related.count) related) · "
+          + "\(register.externalActionCount) external actions · showing \(shown.count)\n")
+    for p in 1...4 {
+        let group = shown.filter { $0.recommendedPriority == p }
+        guard !group.isEmpty else { continue }
+        print("P\(p) — \(WorkRecord.meaning(ofPriority: p)) (\(group.count))")
+        for r in group {
+            print("  \(r.id)  \(r.name) — \(r.lastRecordedState.lowercased()) · \(r.phase)")
+            print("           Next gate: \(r.nextAcceptanceGate)")
+            for note in register.progress(for: r.id) {
+                print("           Since review (\(note.date)): \(note.done)")
+                print("           Still needs: \(note.stillNeeds)")
+            }
+        }
+        print("")
+    }
+}
+
+// MARK: - Snapshot for the control panels
+
+struct Snapshot: Encodable {
+    struct Action: Encodable { let id, title, owner, due, priority, nextStep: String }
+    struct Approval: Encodable { let id: Int; let project, title, state: String; let decidedBy: String? }
+    struct Project: Encodable { let code, title, status, priority, lane: String; let openTasks: Int }
+    struct Record: Encodable {
+        let id, name, state, gate, phase, source, sourceDate: String
+        let priority: Int
+        let parent: String?
+        let progress: [RegisterProgress]
+    }
+    struct Register: Encodable {
+        let source, reviewed: String
+        let total, maintained, related, externalActions: Int
+        let records: [Record]
+    }
+    struct OrbitRow: Encodable { let name, project, status, tagline, color: String }
+    struct Handoff: Encodable { let agent, task, state: String }
+    struct Network: Encodable {
+        let credit, launch: String
+        let daysToLaunch: Int
+        let orbits: [OrbitRow]
+        let handoff: [Handoff]
+    }
+    let generatedAt: String
+    let owner: String
+    let today: [Action]
+    let overdue: Int
+    let ledgerIntact: Bool
+    let approvals: [Approval]
+    let projects: [Project]
+    let register: Register?
+    let registerProblem: String?
+    let network: Network
+    let readiness: ReadinessReport
+    let devices: [HubDevice]
+    let signing: SigningIdentity
+    let runs: [ScheduledRun]
+}
+
+func printSnapshot() throws {
+    let now = Date()
+    let iso = ISO8601DateFormatter()
+    let dayOnly = ISO8601DateFormatter()
+    dayOnly.formatOptions = [.withFullDate]
+    let workspace = try todaysWorkspace()
+    let briefing = workspace.briefing(at: now)
+    let portfolio = StudioPortfolio.current
+
+    var register: Snapshot.Register?
+    var problem: String?
+    do {
+        let r = try WorkRegister.loadDefault()
+        register = Snapshot.Register(
+            source: r.source, reviewed: r.reviewed, total: r.records.count, maintained: r.maintained.count,
+            related: r.related.count, externalActions: r.externalActionCount,
+            records: r.records.map {
+                Snapshot.Record(id: $0.id, name: $0.name, state: $0.lastRecordedState, gate: $0.nextAcceptanceGate,
+                                phase: $0.phase, source: $0.sourceKey, sourceDate: $0.sourceDate,
+                                priority: $0.recommendedPriority, parent: $0.parentWorkstream, progress: r.progress(for: $0.id))
+            })
+    } catch {
+        problem = "\(error)"
+    }
+
+    let countdown = Countdown(now: now)
+    let snapshot = Snapshot(
+        generatedAt: iso.string(from: now),
+        owner: owner.name,
+        today: briefing.topActions.map {
+            Snapshot.Action(id: $0.id, title: $0.title, owner: $0.owner, due: dayOnly.string(from: $0.deadline),
+                            priority: "\($0.priority)", nextStep: $0.nextStep)
+        },
+        overdue: briefing.overdueCount,
+        ledgerIntact: workspace.ledger.verify() == .intact,
+        approvals: portfolio.approvals.map {
+            Snapshot.Approval(id: $0.id, project: $0.projectCode, title: $0.title, state: $0.state.rawValue, decidedBy: $0.decidedBy)
+        },
+        projects: portfolio.projects.map {
+            Snapshot.Project(code: $0.code, title: $0.title, status: $0.status, priority: "\($0.priority)", lane: $0.lane,
+                             openTasks: portfolio.tasks(for: $0.code, state: .pending).count)
+        },
+        register: register,
+        registerProblem: problem,
+        network: Snapshot.Network(
+            credit: Eotheverse.credit, launch: iso.string(from: Eotheverse.launch), daysToLaunch: countdown.days,
+            orbits: Orbit.all.map { Snapshot.OrbitRow(name: $0.name, project: $0.projectCode, status: $0.status,
+                                                      tagline: $0.tagline, color: $0.colorHex) },
+            handoff: networkHandoff.map { Snapshot.Handoff(agent: $0.agent, task: $0.task, state: $0.state) }),
+        readiness: SentinelReadiness.run(SentinelReadiness.standardProbes, at: now),
+        devices: DeviceHub.devices,
+        signing: DeviceHub.signing,
+        runs: DeviceHub.runs)
+
+    let encoder = JSONEncoder()
+    encoder.outputFormatting = [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]
+    encoder.dateEncodingStrategy = .iso8601
+    print(String(decoding: try encoder.encode(snapshot), as: UTF8.self))
+}
+
 let arguments = Array(CommandLine.arguments.dropFirst())
 do {
     switch arguments.first {
@@ -139,6 +299,9 @@ do {
     case "portfolio": printPortfolio()
     case "terms": printTerms()
     case "network": printNetwork()
+    case "links": printLinks()
+    case "register": try printRegister(Array(arguments.dropFirst()))
+    case "snapshot": try printSnapshot()
     case "readiness": try printReadiness(json: arguments.contains("--json"))
     case "redact":
         let result = AIGuardrails.redact(arguments.dropFirst().joined(separator: " "))

@@ -84,3 +84,11 @@ Send only to people who have a prior connection or a public business contact, on
 1. Connect the accounts in Picsart (Instagram, Threads, X) — this is what posting from Claude uses. Facebook Pages and LinkedIn company pages can post through Windsor.ai once they are connected there.
 2. Make one 1080×1350 coming-soon image (ember background, flame mark, "Going Beyond · 3.26.27").
 3. Review each post in the preview and press **Post** or **Schedule**. Nothing posts without that press.
+
+<!-- bassam-links:start -->
+---
+
+**Bassam S Faraj Jr** · Chief Executive Officer · Faraj Management Inc (Faraj MGMT) · PhoenixHovaN LLC  
+[LinkedIn](https://www.linkedin.com/in/bassam-s-faraj-jr) · Instagram [@bassamanova](https://www.instagram.com/bassamanova) · [@classybassy](https://www.instagram.com/classybassy) · Facebook [classybassy](https://www.facebook.com/classybassy) · X [@Bassam_AnovA](https://x.com/Bassam_AnovA) · [@classybassy](https://x.com/classybassy) · Threads [@bassamanova](https://www.threads.net/@bassamanova) · [@classybassy](https://www.threads.net/@classybassy)  
+Business inquiries: business@phoenixhovan.com · *The Eotheverse presents The Network Beyond, from The Brand of Bassam — March 26, 2027*
+<!-- bassam-links:end -->

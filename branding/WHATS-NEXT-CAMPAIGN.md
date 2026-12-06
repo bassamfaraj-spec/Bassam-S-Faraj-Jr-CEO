@@ -1,0 +1,57 @@
+# What's coming next: the campaign to March 26, 2027
+
+**The Eotheverse presents The Network Beyond, from The Brand of Bassam.**
+
+© 2026 Bassam S Faraj Jr. All rights reserved.
+
+This is the public plan from today to launch day. The control panels read the same list from `branding/campaign.json`; when a status changes, change it there. Times are Eastern.
+
+**Rules:**
+- Every post goes out only when Bassam presses Post or Schedule.
+- Nothing claims partners, sponsors, funding, jobs or revenue without evidence.
+- NovaLatch shows no technical detail until there's a patent decision (FAR-029).
+- Ohio Silicon State Initiative (OH-01) material waits for approval #9.
+
+| When | Beat | Accounts | Format | Status | Next |
+|---|---|---|---|---|---|
+| Sun Dec 6, 2026 · 4:00 PM | **Going Beyond — coming soon** | Instagram @bassamanova · X @Bassam_AnovA | Image | Scheduled | Check that it is live on both |
+| Mon Dec 7, 2026 · 12:00 PM | **What's coming next — Reel** | Instagram @bassamanova · Threads @bassamanova · X @Bassam_AnovA | Reel (9:16 video) | Needs your press | Press Schedule in the post preview |
+| Tue Dec 8, 2026 · 12:00 PM | **What's coming next — Stories** | Instagram Stories @bassamanova | 6 story frames | Ready to post from the app | Post from the Instagram app; add the poll and countdown stickers |
+| Wed Dec 9, 2026 · 6:00 PM | **The monologue: what's coming next** | Instagram @bassamanova and @classybassy · Facebook classybassy | Reel / video, you on camera | Needs your recording | Record the 60-second script |
+| Thu Dec 10, 2026 · 12:00 PM | **Which orbit are you? (quiz)** | Instagram · Threads · X | Image + quiz link | Needs the page public | Publish the prelaunch page at a public address |
+| Sat Dec 12, 2026 · 11:00 AM | **ClassyBassy is open** | Instagram, X and Threads @classybassy · Facebook classybassy | Image | Needs account connected | Connect @classybassy, or post from the apps |
+| Sun Dec 13, 2026 · 11:00 AM | **ClassyBassy — launch Stories** | Instagram Stories @classybassy | 3 story frames | Ready to post from the app | Post from the Instagram app signed in as @classybassy |
+| Wed Dec 16, 2026 · 12:00 PM | **Orbit spotlight: Echo Frequency** | Instagram · Threads · X | Carousel | Draft | Choose a 30-second preview from the song in progress |
+| Wed Dec 23, 2026 · 12:00 PM | **Orbit spotlight: Metasphere** | Instagram · Threads · X | Carousel | Draft | Logline and key art for the first series |
+| Wed Dec 30, 2026 · 12:00 PM | **Orbit spotlight: NovaLatch** | Instagram · Threads · X | Carousel | Draft | The problem it solves only, no technical detail before the patent decision (FAR-029) |
+| Wed Jan 6, 2027 · 12:00 PM | **Orbit spotlight: BSFJ Studio OS** | Instagram · Threads · X · LinkedIn | Screen recording | Draft | Record The Network Beyond app on iPhone |
+| Wed Jan 13, 2027 · 11:00 AM | **ClassyBassy picks #1** | Instagram and Facebook classybassy | Carousel | Planned | Your photos of three picks |
+| Mon Jan 25, 2027 · 12:00 PM | **60 days to launch** | All accounts | Image + Stories | Planned | — |
+| Wed Feb 24, 2027 · 12:00 PM | **30 days to launch — vote standings** | All accounts | Image + Stories | Planned | — |
+| Fri Mar 19, 2027 · 12:00 PM | **The vote is in: the first orbit** | All accounts | Reel | Planned | Vote closes March 19 |
+| Thu Mar 25, 2027 · 12:00 PM | **Tomorrow** | All accounts | Stories | Planned | — |
+| Fri Mar 26, 2027 · 12:00 AM | **Launch day: The Network Beyond is live** | All accounts | Reel + image + Stories | Planned | Your go-ahead for each post |
+
+## What's ready now
+
+- **Reel:** `branding/media/whats-next-reel.mp4` (9:16, 20 seconds, silent; add a sound in the Instagram app).
+- **Stories:** six "What's coming next" frames and three ClassyBassy frames in `branding/media/stories/`.
+- **ClassyBassy:** feed image `branding/media/classybassy-launch-post.png` and the copy in `CLASSYBASSY-LAUNCH-KIT.md`.
+- **Monologue:** the script in `MONOLOGUE-WHATS-NEXT.md`.
+- **Answers:** `EOTHEVERSE-ANSWERS.md`, the source for the FAQ on the page and in the app.
+
+## Needs Bassam
+
+1. Press Schedule on the Reel preview.
+2. Record the monologue.
+3. Connect or switch to @classybassy, or post from the apps.
+4. Publish the prelaunch page at a public address.
+5. Send photos of your picks, your work and your world. The Bassam System will cut Stories and Reels from them.
+
+<!-- bassam-links:start -->
+---
+
+**Bassam S Faraj Jr** · Chief Executive Officer · Faraj Management Inc (Faraj MGMT) · PhoenixHovaN LLC  
+[LinkedIn](https://www.linkedin.com/in/bassam-s-faraj-jr) · Instagram [@bassamanova](https://www.instagram.com/bassamanova) · [@classybassy](https://www.instagram.com/classybassy) · Facebook [classybassy](https://www.facebook.com/classybassy) · X [@Bassam_AnovA](https://x.com/Bassam_AnovA) · [@classybassy](https://x.com/classybassy) · Threads [@bassamanova](https://www.threads.net/@bassamanova) · [@classybassy](https://www.threads.net/@classybassy)  
+Business inquiries: business@phoenixhovan.com · *The Eotheverse presents The Network Beyond, from The Brand of Bassam — March 26, 2027*
+<!-- bassam-links:end -->
