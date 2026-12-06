@@ -10,7 +10,7 @@ This is the public plan from today to launch day. The control panels read the sa
 - Every post goes out only when Bassam presses Post or Schedule.
 - Nothing claims partners, sponsors, funding, jobs or revenue without evidence.
 - NovaLatch shows no technical detail until there's a patent decision (FAR-029).
-- Ohio Silicon State Initiative (OH-01) material waits for approval #9.
+- The Ohio Silicon State Initiative (OH-01) stays out of this campaign. Approval #9 (granted Dec 6, 2026) clears its own launch, as an independent proposal with no claims of government endorsement, partners, funded jobs or open vacancies.
 
 | When | Beat | Accounts | Format | Status | Next |
 |---|---|---|---|---|---|

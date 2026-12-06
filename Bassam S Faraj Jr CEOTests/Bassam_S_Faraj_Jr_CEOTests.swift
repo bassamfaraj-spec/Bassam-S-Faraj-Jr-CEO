@@ -321,16 +321,19 @@ private let viewer = StudioMember(name: "Observer", role: .viewer)
 }
 
 @Suite struct OwnerDecisionTests {
-    @Test func approvalEightUnblocksBrandPostingOnly() {
+    @Test func approvalsUnblockOnlyTheirOwnProjects() {
         let portfolio = StudioPortfolio.current
         let owner = StudioMember(name: ExecutiveWorkflowCore.owner, role: .owner)
-        #expect(portfolio.pendingApprovals.map(\.id) == [9])
-        #expect(portfolio.ledger.entries.count == 1)
-        if case .denied = portfolio.authorizeExternal(.publishExternally, project: "BRAND-01", by: owner) {
-            Issue.record("BRAND-01 should be allowed after approval #8")
-        }
-        if case .denied = portfolio.authorizeExternal(.publishExternally, project: "OH-01", by: owner) {} else {
-            Issue.record("OH-01 must stay blocked until approval #9")
+        #expect(portfolio.pendingApprovals.isEmpty)
+        #expect(portfolio.ledger.entries.count == 2)
+        #expect(portfolio.ledger.verify() == .intact)
+        // #8 cleared BRAND-01 and #9 cleared OH-01, for the owner only.
+        #expect(portfolio.authorizeExternal(.publishExternally, project: "BRAND-01", by: owner).isAllowed)
+        #expect(portfolio.authorizeExternal(.publishExternally, project: "OH-01", by: owner).isAllowed)
+        #expect(!portfolio.authorizeExternal(.publishExternally, project: "OH-01", by: assistant).isAllowed)
+        // Projects with no approved review stay blocked.
+        for code in ["MUS-01", "INV-01", "TV-01", "APP-01"] {
+            #expect(!portfolio.authorizeExternal(.publishExternally, project: code, by: owner).isAllowed, "\(code)")
         }
     }
 }

@@ -181,6 +181,7 @@ extension StudioPortfolio {
     /// order through `decide`, so each one is checked and written to the ledger.
     public static let ownerDecisions: [(approval: Int, approve: Bool, on: String)] = [
         (8, true, "2026-12-06T20:35:00Z"), // BRAND-01 External Social Action Review, approved by the owner in chat
+        (9, true, "2026-12-06T23:24:00Z"), // OH-01 Initiative Public Launch Review, approved by the owner in chat
     ]
 
     /// The carryover portfolio with every recorded owner decision applied.

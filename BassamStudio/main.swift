@@ -44,7 +44,7 @@ func todaysWorkspace() throws -> ExecutiveWorkspace {
         ("FAR-019", "Prove the Time Machine backup on the Toshiba drive", 1, "Run scripts/mac/backup-check.sh on the MacBook Air", .critical),
         ("APP-01-P0.1", "Close the Studio launch-blocker checklist", 2, "Implement the authenticated operator model", .critical),
         ("BRAND-01-B0", "Next Going Beyond posts", 2, "Connect @classybassy, Facebook and LinkedIn", .high),
-        ("OH-01-#9", "Decide Initiative Public Launch Review", 3, "Get the legal/public-sector review back", .high),
+        ("OH-01-O0.1", "Prepare the Ohio Silicon State Initiative executive brief", 7, "List the evidence behind each claim before any public copy", .high),
         ("MUS-01-1", "Finalize Echo Frequency vocal recording", 7, "Book the vocal session", .medium),
         ("INV-01-4", "NovaLatch prior-art search", 10, "Write the search plan", .medium),
     ]

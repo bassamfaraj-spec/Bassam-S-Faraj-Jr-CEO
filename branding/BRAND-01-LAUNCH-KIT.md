@@ -2,7 +2,7 @@
 
 © 2026 Bassam S Faraj Jr, also known as Bassam Faraj. All rights reserved.
 
-Prepared December 6, 2026. **Approval #8 (External Social Action Review) was granted by the owner on 2026-12-06** and is recorded in the system ledger (`StudioPortfolio.current`). Approval #9 (OH-01 public launch) is still pending, so nothing here mentions the Ohio Silicon State Initiative.
+Prepared December 6, 2026. **Approval #8 (External Social Action Review) was granted by the owner on 2026-12-06** and is recorded in the system ledger (`StudioPortfolio.current`). Approval #9 (OH-01 public launch) was granted by the owner on 2026-12-06 too. The Ohio Silicon State Initiative launches on its own, as an independent proposal, so nothing here mentions it.
 
 - **Release date:** Friday, March 26, 2027
 - **Pre-release phase:** now through March 25, 2027 ("coming soon")
