@@ -1,0 +1,88 @@
+//
+//  NetworkBeyondTests.swift
+//  © 2026 Bassam S Faraj Jr. All rights reserved.
+//
+
+import Foundation
+import Testing
+@testable import NetworkBeyondKit
+
+@Suite struct NetworkBeyondTests {
+    let iso = ISO8601DateFormatter()
+
+    @Test func launchIsMidnightEasternMarch26() {
+        #expect(iso.string(from: Eotheverse.launch) == "2027-03-26T04:00:00Z")
+        #expect(Eotheverse.credit == "The Eotheverse presents The Network Beyond, from The Brand of Bassam")
+    }
+
+    @Test func countdownPhases() {
+        let now = iso.date(from: "2026-12-07T06:30:00Z")!
+        let c = Countdown(now: now)
+        #expect(c.phase == .prelaunch)
+        #expect(c.days == 108)
+        #expect(Countdown(now: Eotheverse.launch.addingTimeInterval(3600)).phase == .launchDay)
+        #expect(Countdown(now: Eotheverse.launch.addingTimeInterval(200_000)).phase == .live)
+    }
+
+    @Test func warpLevels() {
+        #expect(WarpLevel.name(for: 0) == "Impulse")
+        #expect(WarpLevel.name(for: 50) == "Warp 1")
+        #expect(WarpLevel.name(for: 10_000) == "Warp 9")
+        #expect(WarpLevel.toNext(30) == 20)
+        #expect(WarpLevel.toNext(450) == nil)
+    }
+
+    @Test func fanEarnsPointsOncePerAction() throws {
+        var fan = FanProgress()
+        let day = iso.date(from: "2026-12-07T15:00:00Z")!
+        var utc = Calendar(identifier: .gregorian); utc.timeZone = TimeZone(identifier: "UTC")!
+        try fan.checkIn(on: day, calendar: utc)
+        #expect(throws: PrelaunchError.self) { try fan.checkIn(on: day, calendar: utc) }
+        try fan.vote(for: "echo-frequency")
+        try fan.vote(for: "metasphere")              // change is free
+        #expect(fan.votedOrbit == "metasphere")
+        #expect(throws: PrelaunchError.unknownOrbit("ohio")) { try fan.vote(for: "ohio") }
+        for _ in 0..<5 { fan.recordShare() }        // only 3 score
+        #expect(fan.points == 5 + 10 + 45)
+    }
+
+    @Test func waitlistNeedsConsentAndAValidEmail() throws {
+        var fan = FanProgress()
+        #expect(throws: PrelaunchError.consentRequired) { try fan.joinWaitlist(email: "a@b.co", consent: false) }
+        #expect(throws: PrelaunchError.invalidEmail) { try fan.joinWaitlist(email: "not-an-email", consent: true) }
+        try fan.joinWaitlist(email: " Fan@Example.com ", consent: true)
+        #expect(fan.waitlistEmail == "fan@example.com")
+        #expect(fan.points == 50)
+    }
+
+    @Test func quizMatchesAnOrbit() throws {
+        var fan = FanProgress()
+        #expect(throws: PrelaunchError.quizIncomplete) { _ = try fan.completeQuiz([.sound]) }
+        let orbit = try fan.completeQuiz([.sound, .story, .sound])
+        #expect(orbit.id == "echo-frequency")
+        #expect(Quiz.match([.build, .style, .lead]).id == "studio-os")   // tie → first answer
+        #expect(fan.points == 25)
+    }
+
+    @Test func orbitsAreRealProjectsAndOhioIsNotListed() {
+        #expect(Set(Orbit.all.map(\.projectCode)) == ["BRAND-01", "MUS-01", "TV-01", "INV-01", "APP-01"])
+        #expect(Set(Orbit.all.map(\.id)).count == Orbit.all.count)
+    }
+
+    @Test func captionsFitEveryPlatform() {
+        let c = Countdown(now: iso.date(from: "2026-12-07T06:30:00Z")!)
+        for p in Platform.allCases {
+            for o in [nil] + Orbit.all.map(Optional.some) {
+                #expect(ShareKit.caption(for: p, orbit: o, countdown: c).count <= p.captionLimit)
+            }
+        }
+        #expect(ShareKit.caption(for: .x, orbit: nil, countdown: c).contains("@Bassam_AnovA"))
+    }
+
+    @Test func progressSurvivesSaving() throws {
+        var fan = FanProgress()
+        try fan.vote(for: "novalatch")
+        let back = try JSONDecoder().decode(FanProgress.self, from: JSONEncoder().encode(fan))
+        #expect(back == fan)
+    }
+}

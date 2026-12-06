@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Network Beyond</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap">
+<style>
+/* VOICE: playful launch-night energy, still the founder's own voice.
+   IDEA: a star chart; the Network sits at the centre and each project orbits it.
+   PICTURE: a live orbit map (SVG) where fans tap a planet to vote.
+   COLOUR and TYPE: deep night #120a10 in both themes, ember #ff7a4d lead, each orbit keeps its own colour; Schibsted Grotesk.
+   LAYOUT: countdown + map first, then quiz, warp points and share captions. */
+:root{color-scheme:dark;--bg:#120a10;--panel:#1d1219;--ink:#fbf1ea;--mute:#bba9a5;--line:#3a2630;--ember:#ff7a4d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(120% 70% at 50% 0%,#3a140c 0%,var(--bg) 60%);background-attachment:fixed;color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+.credit{margin:0;color:var(--mute);font-weight:600;font-size:14px}
+h1{margin:.2rem 0 0;font-size:clamp(40px,7vw,72px);line-height:1;font-weight:800;text-wrap:balance}
+h2{font-size:28px;line-height:1.1;margin:0 0 .4rem}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center;margin-top:20px}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+.count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:22px 0 10px}
+.count div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 6px;text-align:center}
+.count b{display:block;font-size:clamp(28px,5vw,44px);font-variant-numeric:tabular-nums;line-height:1.1}
+.count span{color:var(--mute);font-size:13px}
+.when{color:var(--mute);margin:0}
+.fig{position:relative;aspect-ratio:1/1;max-height:560px;width:100%}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.planet{cursor:pointer}
+.planet:focus{outline:none}.planet:focus-visible circle.body{stroke:#fff;stroke-width:3}
+@media(prefers-reduced-motion:no-preference){.spin{animation:spin 90s linear infinite;transform-origin:50% 50%;transform-box:view-box}@keyframes spin{to{transform:rotate(360deg)}}.spin .label{animation:spin 90s linear infinite reverse;transform-box:fill-box;transform-origin:center}}
+.hint{color:var(--mute);font-size:14px;margin:.4rem 0 0;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+.q{margin:14px 0 6px;font-weight:600}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;min-height:44px;border-radius:12px;border:1px solid var(--line);background:#24161e;color:var(--ink);padding:8px 14px;cursor:pointer;text-align:left}
+button[aria-pressed=true]{border-color:var(--ember);background:#3a1c14}
+button.go{background:var(--ember);border-color:var(--ember);color:#1a0b08;font-weight:800}
+button:disabled{opacity:.5;cursor:not-allowed}
+button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.result{margin-top:14px;padding:14px;border-radius:12px;border:1px solid var(--line)}
+.warp{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.warp b{font-size:40px;line-height:1}
+.bar{height:12px;background:#2a1a22;border-radius:6px;overflow:hidden;margin:12px 0 6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#d2461f,#ffb36b);width:0;transition:width .4s}
+ul.log{list-style:none;margin:10px 0 0;padding:0;max-height:180px;overflow:auto;color:var(--mute);font-size:14px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+textarea{width:100%;min-height:150px;font:16px/1.5 inherit;background:#120a10;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px}
+.meta{color:var(--mute);font-size:13px;margin:.3rem 0 .6rem}
+.follow{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:12px}
+.follow a{color:var(--ember);font-weight:600}
+.small{color:var(--mute);font-size:13px}
+footer{color:var(--mute);font-size:14px}
+</style>
+</head>
+<body>
+<header class="band">
+  <p class="credit">The Eotheverse presents · from The Brand of Bassam</p>
+  <h1>The Network Beyond</h1>
+  <div class="hero">
+    <div>
+      <div class="count" aria-live="polite">
+        <div><b id="d">0</b><span>days</span></div><div><b id="h">0</b><span>hours</span></div>
+        <div><b id="m">0</b><span>min</span></div><div><b id="s">0</b><span>sec</span></div>
+      </div>
+      <p class="when" id="when">Launching Friday, March 26, 2027</p>
+      <p style="margin-top:18px">Six orbits, one network. Tap a planet to vote for the orbit that should open first, find your own orbit, and warp up your points before launch day.</p>
+    </div>
+    <div>
+      <div class="fig"><svg id="map" viewBox="0 0 600 600" role="group" aria-label="Orbit map: tap a planet to vote"></svg></div>
+      <p class="hint" id="voteHint">Tap a planet to vote (+10)</p>
+    </div>
+  </div>
+</header>
+
+<main class="band grid">
+  <section class="panel" aria-labelledby="qh">
+    <h2 id="qh">Find your orbit</h2>
+    <div id="quiz"></div>
+    <button class="go" id="quizGo" type="button" disabled style="margin-top:14px">Find my orbit (+25)</button>
+    <div id="quizOut"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="wh">
+    <h2 id="wh">Your warp level</h2>
+    <div class="warp"><b id="lvl">Impulse</b><span id="pts">0 pts</span></div>
+    <div class="bar"><i id="barI"></i></div>
+    <p class="small" id="next">50 points to Warp 1</p>
+    <button type="button" id="checkin">Daily check-in (+5)</button>
+    <ul class="log" id="log"></ul>
+    <p class="small">Points are kept in this browser only.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="sh">
+    <h2 id="sh">Share the countdown</h2>
+    <div class="tabs" id="tabs" role="group" aria-label="Platform"></div>
+    <textarea id="cap" aria-label="Caption" readonly></textarea>
+    <p class="meta" id="capMeta"></p>
+    <button class="go" type="button" id="copy">Copy caption (+15)</button>
+    <div class="follow">
+      <a href="https://www.instagram.com/bassamanova" target="_blank" rel="noopener">Instagram @bassamanova</a>
+      <a href="https://x.com/Bassam_AnovA" target="_blank" rel="noopener">X @Bassam_AnovA</a>
+      <a href="https://www.threads.net/@bassamanova" target="_blank" rel="noopener">Threads @bassamanova</a>
+      <a href="https://www.instagram.com/classybassy" target="_blank" rel="noopener">Instagram @classybassy</a>
+    </div>
+  </section>
+</main>
+
+<footer class="band">© 2026 Bassam S Faraj Jr. Business inquiries: business@phoenixhovan.com</footer>
+
+<script>
+{
+const LAUNCH=Date.UTC(2027,2,26,4,0,0); // 12:00 AM EDT, March 26, 2027
+const ORBITS=[
+ {id:"going-beyond",name:"Going Beyond",tag:"The founder's channel: the work, in the open",c:"#ff7a4d",t:"lead"},
+ {id:"echo-frequency",name:"Echo Frequency",tag:"Music from the first verse to the master",c:"#9b84ff",t:"sound"},
+ {id:"metasphere",name:"Metasphere",tag:"Series and stories in development",c:"#4cc0f0",t:"story"},
+ {id:"novalatch",name:"NovaLatch",tag:"An invention, from sketch to prototype",c:"#f2c94c",t:"invent"},
+ {id:"studio-os",name:"BSFJ Studio OS",tag:"The software running the studio",c:"#3ed1a8",t:"build"},
+ {id:"classy-bassy",name:"ClassyBassy",tag:"Style, tech and leisure picks",c:"#f27ba0",t:"style"}];
+const QUIZ=[
+ ["Friday night, you're…",[["In the studio on a hook","sound"],["Binge-watching a new series","story"],["Sketching something that doesn't exist yet","invent"],["Shipping code","build"],["Planning the next big move","lead"],["Dressed for somewhere good","style"]]],
+ ["Pick a superpower",[["Perfect pitch","sound"],["Living inside any story","story"],["Seeing how anything works","invent"],["Building apps by thinking","build"],["Getting the room to move","lead"],["Always knowing what's next","style"]]],
+ ["What do you want from The Network Beyond?",[["New music first","sound"],["Shows and behind-the-scenes","story"],["Inventions and demos","invent"],["Tools I can use","build"],["How the founder works","lead"],["Picks and drops","style"]]]];
+const PLAT=[["Instagram",2200,"@bassamanova"],["X",280,"@Bassam_AnovA"],["Threads",500,"@bassamanova"],["Facebook",63206,"@bassamanova"],["LinkedIn",3000,"Bassam S Faraj Jr"]];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+let S={points:0,vote:null,quiz:null,checkins:[],shares:0,log:[]};
+try{const raw=localStorage.getItem("nb-fan");if(raw)S=Object.assign(S,JSON.parse(raw))}catch(e){}
+function save(){try{localStorage.setItem("nb-fan",JSON.stringify(S))}catch(e){}}
+function award(n,note){S.points+=n;S.log.unshift("+"+n+" "+note);S.log=S.log.slice(0,40);save();renderWarp()}
+
+function tick(){
+  const r=Math.max(0,Math.floor((LAUNCH-Date.now())/1000));
+  $("d").textContent=Math.floor(r/86400);$("h").textContent=Math.floor(r%86400/3600);
+  $("m").textContent=Math.floor(r%3600/60);$("s").textContent=r%60;
+  if(r===0)$("when").textContent="The Network Beyond is live";
+}
+tick();setInterval(tick,1000);
+
+function drawMap(){
+  const cx=300,cy=300,rings=[120,175,230];
+  let g='<defs><radialGradient id="core"><stop offset="0" stop-color="#fff3e6"/><stop offset=".45" stop-color="#ff7a4d"/><stop offset="1" stop-color="#7a1f0c"/></radialGradient></defs>';
+  for(let i=0;i<90;i++){const x=(i*97)%600,y=(i*233)%600;g+='<circle cx="'+x+'" cy="'+y+'" r="'+(i%3?0.8:1.4)+'" fill="#fff" opacity="'+(0.2+(i%5)/10)+'"/>'}
+  rings.forEach(r=>g+='<circle cx="300" cy="300" r="'+r+'" fill="none" stroke="#5a3a44" stroke-dasharray="3 6"/>');
+  g+='<circle cx="300" cy="300" r="62" fill="url(#core)"/><text x="300" y="296" text-anchor="middle" font-weight="800" font-size="15" fill="#1a0b08">THE NETWORK</text><text x="300" y="314" text-anchor="middle" font-weight="800" font-size="15" fill="#1a0b08">BEYOND</text>';
+  g+='<g class="spin">';
+  ORBITS.forEach((o,i)=>{
+    const r=rings[i%3],a=(i/ORBITS.length)*Math.PI*2-Math.PI/2,x=cx+r*Math.cos(a),y=cy+r*Math.sin(a),on=S.vote===o.id;
+    g+='<g class="planet" tabindex="0" role="button" aria-pressed="'+on+'" aria-label="Vote for '+esc(o.name)+'" data-id="'+o.id+'">'+
+      '<circle class="body" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(on?30:24)+'" fill="'+o.c+'" stroke="'+(on?"#fff":"none")+'" stroke-width="3"/>'+
+      '<g class="label"><rect x="'+(x-62).toFixed(1)+'" y="'+(y+30).toFixed(1)+'" width="124" height="24" rx="12" fill="#120a10" opacity=".85"/>'+
+      '<text x="'+x.toFixed(1)+'" y="'+(y+47).toFixed(1)+'" text-anchor="middle" font-size="13" font-weight="600" fill="#fbf1ea">'+esc(o.name)+'</text></g></g>';
+  });
+  $("map").innerHTML=g+'</g>';
+  const v=ORBITS.find(o=>o.id===S.vote);
+  $("voteHint").textContent=v?"Your vote: "+v.name+" opens first. Tap another planet to change it.":"Tap a planet to vote (+10)";
+}
+function vote(id){if(!S.vote)award(10,"voted");S.vote=id;save();drawMap();renderShare()}
+$("map").addEventListener("click",e=>{const p=e.target.closest(".planet");if(p)vote(p.dataset.id)});
+$("map").addEventListener("keydown",e=>{const p=e.target.closest(".planet");if(p&&(e.key==="Enter"||e.key===" ")){e.preventDefault();vote(p.dataset.id)}});
+
+const answers={};
+function renderQuiz(){
+  $("quiz").innerHTML=QUIZ.map((q,i)=>'<p class="q">'+esc(q[0])+'</p><div class="opts">'+q[1].map(o=>'<button type="button" data-q="'+i+'" data-t="'+o[1]+'" aria-pressed="'+(answers[i]===o[1])+'">'+esc(o[0])+'</button>').join("")+'</div>').join("");
+  $("quizGo").disabled=Object.keys(answers).length<QUIZ.length;
+  const o=ORBITS.find(x=>x.id===S.quiz);
+  $("quizOut").innerHTML=o?'<div class="result" style="border-color:'+o.c+'"><b style="color:'+o.c+'">You\'re in '+esc(o.name)+'</b><br>'+esc(o.tag)+'</div>':"";
+}
+$("quiz").addEventListener("click",e=>{const b=e.target.closest("button[data-q]");if(!b)return;answers[b.dataset.q]=b.dataset.t;renderQuiz()});
+$("quizGo").addEventListener("click",()=>{
+  const list=QUIZ.map((_,i)=>answers[i]),n={};list.forEach(t=>n[t]=(n[t]||0)+1);
+  let best=list[0];list.forEach(t=>{if(n[t]>n[best])best=t});
+  const o=ORBITS.find(x=>x.t===best);if(!S.quiz)award(25,"found your orbit");S.quiz=o.id;save();renderQuiz();renderShare();
+});
+
+function renderWarp(){
+  const lvl=Math.min(9,Math.floor(S.points/50));
+  $("lvl").textContent=lvl?"Warp "+lvl:"Impulse";$("pts").textContent=S.points+" pts";
+  $("barI").style.width=(lvl/9*100)+"%";
+  $("next").textContent=lvl>=9?"Maximum warp. See you at launch.":((lvl+1)*50-S.points)+" points to Warp "+(lvl+1);
+  $("log").innerHTML=S.log.map(l=>"<li>"+esc(l)+"</li>").join("");
+}
+$("checkin").addEventListener("click",e=>{
+  const d=new Date(),k=d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
+  if(S.checkins.includes(k)){e.currentTarget.textContent="Already checked in today";return}
+  S.checkins.push(k);award(5,"daily check-in");
+});
+
+let plat=0;
+function caption(){
+  const p=PLAT[plat],o=ORBITS.find(x=>x.id===S.quiz),days=Math.max(0,Math.ceil((LAUNCH-Date.now())/86400000));
+  const line=o?"My orbit: "+o.name+" — "+o.tag+".":"Pick your orbit.";
+  let t="The Eotheverse presents The Network Beyond, from The Brand of Bassam. "+line+" "+days+" days to go. Launching 3.26.27 — follow "+p[2]+". #TheNetworkBeyond";
+  if(t.length>p[1])t="The Network Beyond — 3.26.27. "+line+" "+p[2]+" #TheNetworkBeyond";
+  return t.slice(0,p[1]);
+}
+function renderShare(){
+  $("tabs").innerHTML=PLAT.map((p,i)=>'<button type="button" data-p="'+i+'" aria-pressed="'+(i===plat)+'">'+p[0]+'</button>').join("");
+  const t=caption();$("cap").value=t;$("capMeta").textContent=t.length+" of "+PLAT[plat][1]+" characters";
+}
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("button[data-p]");if(b){plat=+b.dataset.p;renderShare()}});
+$("copy").addEventListener("click",async e=>{
+  const b=e.currentTarget,l=b.textContent;
+  try{await navigator.clipboard.writeText($("cap").value);b.textContent="Copied"}catch(err){$("cap").focus();$("cap").select();b.textContent="Select and copy above"}
+  S.shares++;if(S.shares<=3)award(15,"shared");else save();
+  setTimeout(()=>{b.textContent=l},2200);
+});
+
+drawMap();renderQuiz();renderWarp();renderShare();
+}
+</script>
+</body>
+</html>

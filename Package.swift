@@ -10,6 +10,7 @@ let package = Package(
     platforms: [.macOS(.v14), .iOS(.v17)],
     products: [
         .library(name: "ExecutiveWorkflowCore", targets: ["Bassam_S_Faraj_Jr_CEO"]),
+        .library(name: "NetworkBeyondKit", targets: ["NetworkBeyondKit"]),
         .executable(name: "bsfj-studio", targets: ["BassamStudio"]),
     ],
     targets: [
@@ -19,8 +20,19 @@ let package = Package(
         ),
         .executableTarget(
             name: "BassamStudio",
-            dependencies: ["Bassam_S_Faraj_Jr_CEO"],
+            dependencies: ["Bassam_S_Faraj_Jr_CEO", "NetworkBeyondKit"],
             path: "BassamStudio"
+        ),
+        // The Network Beyond's shared model lives inside the app package so
+        // Swift Playgrounds can open it on its own; it is built and tested here too.
+        .target(
+            name: "NetworkBeyondKit",
+            path: "TheNetworkBeyond.swiftpm/Sources/Model"
+        ),
+        .testTarget(
+            name: "NetworkBeyondTests",
+            dependencies: ["NetworkBeyondKit"],
+            path: "NetworkBeyondTests"
         ),
         .testTarget(
             name: "ExecutiveWorkflowCoreTests",

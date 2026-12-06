@@ -1,0 +1,7 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    { "type": "swift", "request": "launch", "name": "bsfj-studio network", "program": "${workspaceFolder}/.build/debug/bsfj-studio", "args": ["network"], "cwd": "${workspaceFolder}", "preLaunchTask": "swift: build" },
+    { "type": "swift", "request": "launch", "name": "bsfj-studio briefing", "program": "${workspaceFolder}/.build/debug/bsfj-studio", "args": ["briefing"], "cwd": "${workspaceFolder}", "preLaunchTask": "swift: build" }
+  ]
+}

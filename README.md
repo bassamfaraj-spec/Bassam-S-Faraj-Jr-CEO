@@ -18,6 +18,10 @@ swift run bsfj-studio redact "Email pat@example.com"
 
 Requires Swift 6.0 or later (Xcode 16+ on macOS, or a Swift toolchain on Linux).
 
+## The Network Beyond
+
+The Eotheverse presents The Network Beyond, from The Brand of Bassam, launching March 26, 2027. The prelaunch app is in [`TheNetworkBeyond.swiftpm`](./TheNetworkBeyond.swiftpm/README.md) and opens in Xcode, Swift Playgrounds and VS Code. `swift run bsfj-studio network` shows the countdown, the orbits and the BSFJ Studio agents' handoff queue.
+
 ## What maps to what
 
 | Planning document | Implemented in |

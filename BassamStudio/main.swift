@@ -7,6 +7,7 @@
 
 import Foundation
 import Bassam_S_Faraj_Jr_CEO
+import NetworkBeyondKit
 
 let usage = """
 bsfj-studio \(ExecutiveWorkflowCore.version) — \(ExecutiveWorkflowCore.copyright)
@@ -17,6 +18,7 @@ Usage:
   bsfj-studio terms             Term governance ledger and audit trail
   bsfj-studio readiness [--json] Sentinel readiness check of this machine
   bsfj-studio redact <text>     Show what the guardrails remove from a message
+  bsfj-studio network           The Network Beyond: countdown, orbits and the agents' handoff queue
 """
 
 let owner = StudioMember(name: ExecutiveWorkflowCore.owner, role: .owner)
@@ -102,12 +104,41 @@ func printReadiness(json: Bool) throws {
     print("\nOverall: \(report.isReady ? "READY" : "NOT READY")")
 }
 
+/// Work the BSFJ Studio agents carry for The Network Beyond. "Agent" here is a
+/// role in the studio, not an autonomous process: each item names who does it
+/// and whether it needs the owner.
+let networkHandoff: [(agent: String, task: String, state: String)] = [
+    ("Studio Engineer", "App package builds; shared model passes its tests on Linux", "done"),
+    ("Studio Engineer", "Open TheNetworkBeyond.swiftpm in Xcode, set your Team, run on iPhone", "needs owner (Apple ID)"),
+    ("Studio Designer", "Coming-soon image, flame mark, ember palette", "done"),
+    ("Social Agent", "Going Beyond announcement, Instagram + X, Dec 6 4:00 PM ET", "scheduled"),
+    ("Social Agent", "Interactive prelaunch page: countdown, orbit quiz, poll, share captions", "done (private link)"),
+    ("Social Agent", "Connect @classybassy, Facebook and LinkedIn for the next posts", "needs owner (sign-in)"),
+    ("Studio Assistant", "Morning pickup with Bassam", "6:30 AM ET, Dec 7"),
+    ("Studio Engineer", "TestFlight beta for fans before 3.26.27", "after Apple Developer enrollment"),
+]
+
+func printNetwork() {
+    let countdown = Countdown(now: Date())
+    print(Eotheverse.credit)
+    print("\(countdown.headline) — launch Friday, March 26, 2027\n")
+    print("Orbits")
+    for orbit in Orbit.all {
+        print("  \(orbit.name.padding(toLength: 15, withPad: " ", startingAt: 0)) \(orbit.projectCode.padding(toLength: 9, withPad: " ", startingAt: 0)) \(orbit.status) — \(orbit.tagline)")
+    }
+    print("\nBSFJ Studio agents — handoff queue")
+    for item in networkHandoff {
+        print("  [\(item.state)] \(item.agent): \(item.task)")
+    }
+}
+
 let arguments = Array(CommandLine.arguments.dropFirst())
 do {
     switch arguments.first {
     case "briefing": try printBriefing()
     case "portfolio": printPortfolio()
     case "terms": printTerms()
+    case "network": printNetwork()
     case "readiness": try printReadiness(json: arguments.contains("--json"))
     case "redact":
         let result = AIGuardrails.redact(arguments.dropFirst().joined(separator: " "))
