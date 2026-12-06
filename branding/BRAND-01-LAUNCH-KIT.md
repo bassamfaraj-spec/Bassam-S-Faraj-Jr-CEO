@@ -31,7 +31,7 @@ Prepared December 6, 2026. **Approval #8 (External Social Action Review) was gra
 > Follow along; I'll be sharing the work as it happens.
 > #BassamGoingBeyond #ComingSoon
 
-**Post 2 — X (@bassamanova), 280 characters max**
+**Post 2 — X (@Bassam_AnovA), 280 characters max**
 > Going Beyond. Coming 3.26.27.
 > Business, tech, music and media — built in the open from here to launch day.
 > #BassamGoingBeyond
