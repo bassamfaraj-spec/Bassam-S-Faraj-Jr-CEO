@@ -319,3 +319,18 @@ private let viewer = StudioMember(name: "Observer", role: .viewer)
         #expect((decoded?["results"] as? [[String: Any]])?.first?["status"] as? String == "pass")
     }
 }
+
+@Suite struct OwnerDecisionTests {
+    @Test func approvalEightUnblocksBrandPostingOnly() {
+        let portfolio = StudioPortfolio.current
+        let owner = StudioMember(name: ExecutiveWorkflowCore.owner, role: .owner)
+        #expect(portfolio.pendingApprovals.map(\.id) == [9])
+        #expect(portfolio.ledger.entries.count == 1)
+        if case .denied = portfolio.authorizeExternal(.publishExternally, project: "BRAND-01", by: owner) {
+            Issue.record("BRAND-01 should be allowed after approval #8")
+        }
+        if case .denied = portfolio.authorizeExternal(.publishExternally, project: "OH-01", by: owner) {} else {
+            Issue.record("OH-01 must stay blocked until approval #9")
+        }
+    }
+}

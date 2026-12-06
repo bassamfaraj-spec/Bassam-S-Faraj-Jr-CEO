@@ -36,7 +36,7 @@ func printBriefing() throws {
     var workspace = ExecutiveWorkspace(members: [owner, StudioMember(name: "Studio Assistant", role: .assistant)])
     let starters: [(String, String, Int, String, ActionPriority)] = [
         ("APP-01-P0.1", "Close the Studio launch-blocker checklist", 2, "Implement the authenticated operator model", .critical),
-        ("BRAND-01-#8", "Decide External Social Action Review", 1, "Read the final brand profile and post targets", .high),
+        ("BRAND-01-B0", "Launch Bassam Going Beyond coming-soon posts", 1, "Approve the drafted posts in the Picsart preview", .high),
         ("OH-01-#9", "Decide Initiative Public Launch Review", 3, "Get the legal/public-sector review back", .high),
         ("MUS-01-1", "Finalize Echo Frequency vocal recording", 7, "Book the vocal session", .medium),
         ("INV-01-4", "NovaLatch prior-art search", 10, "Write the search plan", .medium),
@@ -59,7 +59,7 @@ func printBriefing() throws {
 }
 
 func printPortfolio() {
-    let portfolio = StudioPortfolio.carryover
+    let portfolio = StudioPortfolio.current
     print("BSFJ Studio portfolio\n")
     for project in portfolio.projects {
         let open = portfolio.tasks(for: project.code, state: .pending).count
@@ -67,11 +67,15 @@ func printPortfolio() {
         print("\(code) \(project.title) — \(project.status), \(project.priority) priority, lane \(project.lane), \(open) open tasks")
     }
     print("\nApproval queue")
-    for request in portfolio.pendingApprovals {
-        print("  #\(request.id) \(request.projectCode): \(request.title) — \(request.state.rawValue)")
+    for request in portfolio.approvals {
+        let by = request.decidedBy.map { " by \($0)" } ?? ""
+        print("  #\(request.id) \(request.projectCode): \(request.title) — \(request.state.rawValue)\(by)")
     }
     let gate = portfolio.authorizeExternal(.publishExternally, project: "BRAND-01", by: owner)
-    if case .denied(let reason) = gate { print("\nExternal posting for BRAND-01: blocked — \(reason)") }
+    switch gate {
+    case .denied(let reason): print("\nExternal posting for BRAND-01: blocked — \(reason)")
+    default: print("\nExternal posting for BRAND-01: allowed for the owner (approval #8 granted)")
+    }
 }
 
 func printTerms() {

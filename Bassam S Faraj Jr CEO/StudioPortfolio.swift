@@ -173,3 +173,25 @@ extension StudioPortfolio {
         return StudioPortfolio(projects: projects, tasks: tasks, approvals: approvals)
     }
 }
+
+// MARK: - Owner decisions since the carryover
+
+extension StudioPortfolio {
+    /// Decisions the owner has made since the carryover snapshot, applied in
+    /// order through `decide`, so each one is checked and written to the ledger.
+    public static let ownerDecisions: [(approval: Int, approve: Bool, on: String)] = [
+        (8, true, "2026-12-06T20:35:00Z"), // BRAND-01 External Social Action Review, approved by the owner in chat
+    ]
+
+    /// The carryover portfolio with every recorded owner decision applied.
+    public static var current: StudioPortfolio {
+        var portfolio = carryover
+        let owner = StudioMember(name: ExecutiveWorkflowCore.owner, role: .owner)
+        let iso = ISO8601DateFormatter()
+        for decision in ownerDecisions {
+            try? portfolio.decide(approval: decision.approval, approve: decision.approve, by: owner,
+                                  at: iso.date(from: decision.on) ?? Date())
+        }
+        return portfolio
+    }
+}

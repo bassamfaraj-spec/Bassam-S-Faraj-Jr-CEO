@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bassam S Faraj Jr Links</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap">
+<style>
+/* VOICE: confident, personal, executive.
+   IDEA: a business card that unfolds into a link list.
+   PICTURE: the card itself, large, with a rising-ember mark.
+   COLOUR and TYPE: ember #d2461f on warm white / charcoal night; Schibsted Grotesk.
+   LAYOUT: card on top, two handle columns, signature block with copy. */
+:root{color-scheme:light dark;--bg:light-dark(#faf7f4,#141214);--card:light-dark(#ffffff,#1f1b1e);--ink:light-dark(#1b1b1f,#f3eee9);--mute:light-dark(#62585a,#b3a8a4);--line:light-dark(#e6ddd6,#352d30);--ember:light-dark(#d2461f,#ff7a4d);--on:light-dark(#fff,#141214)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:980px;margin:0 auto;padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.card{position:relative;overflow:hidden;background:var(--ember);color:var(--on);border-radius:18px;padding:clamp(24px,4vw,44px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
+.card h1{margin:0;font-size:clamp(32px,6vw,52px);line-height:1.05;font-weight:800;text-wrap:balance}
+.card .role{margin:.35rem 0 1rem;font-weight:600;font-size:18px;opacity:.92}
+.card .c{display:grid;gap:.2rem;font-size:16px}
+.card a{color:inherit;text-decoration:none;border-bottom:1px solid currentColor}
+.mark{width:clamp(90px,16vw,150px);height:auto}
+@media(max-width:600px){.card{grid-template-columns:minmax(0,1fr)}.mark{order:-1;width:72px}}
+h2{font-size:22px;margin:2.4rem 0 .8rem}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px}
+.group{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.group h3{margin:0 0 .6rem;font-size:17px}
+.group h3 span{color:var(--mute);font-weight:400}
+.links{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.links a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none;font-weight:600}
+.links a:hover,.links a:focus-visible{border-color:var(--ember);outline:none}
+.links small{color:var(--mute);font-weight:400;overflow-wrap:anywhere;text-align:right}
+.note{color:var(--mute);font-size:14px;margin:.6rem 0 0}
+.sig{background:#fff;color:#1b1b1f;border:1px solid var(--line);border-radius:14px;padding:18px;overflow-x:auto}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+button{font:inherit;font-weight:600;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--ember);background:var(--ember);color:var(--on);cursor:pointer}
+button.alt{background:transparent;color:var(--ink);border-color:var(--line)}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+textarea{width:100%;min-height:9rem;margin-top:10px;font:13px/1.4 ui-monospace,monospace;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px}
+footer{margin-top:2.4rem;color:var(--mute);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="card" aria-label="Contact card">
+    <div>
+      <h1>Bassam S Faraj Jr</h1>
+      <p class="role">Chief Executive Officer</p>
+      <div class="c">
+        <span><a href="tel:+16146153444">614-615-3444</a> &middot; <a href="tel:+14248888928">424-888-8928</a></span>
+        <span><a href="mailto:bassam@phoenixhovan.com">bassam@phoenixhovan.com</a></span>
+        <span>Business inquiries: <a href="mailto:business@phoenixhovan.com">business@phoenixhovan.com</a></span>
+      </div>
+    </div>
+    <svg class="mark" viewBox="0 0 100 120" aria-hidden="true">
+      <path d="M50 6C62 30 84 42 84 72a34 34 0 0 1-68 0C16 52 30 44 36 26c4 14 10 18 14 20C52 32 50 20 50 6z" fill="currentColor" opacity=".95"/>
+      <path d="M50 52c8 10 16 16 16 28a16 16 0 0 1-32 0c0-10 8-14 10-22 2 6 4 8 6 8z" fill="var(--ember)"/>
+    </svg>
+  </section>
+
+  <h2>Find me online</h2>
+  <div class="cols" id="cols"></div>
+  <p class="note">The LinkedIn address is a best guess at your profile name. Open it once to check, and send me the right address if it is different.</p>
+
+  <h2>Email signature</h2>
+  <div class="sig" id="sig"></div>
+  <div class="row">
+    <button id="copyRich" type="button">Copy signature</button>
+    <button id="copyHtml" class="alt" type="button">Copy HTML code</button>
+  </div>
+  <textarea id="fb" readonly hidden aria-label="Signature text to copy"></textarea>
+  <p class="note">In Gmail: Settings, See all settings, General, Signature, then paste.</p>
+
+  <footer>&copy; 2026 Bassam S Faraj Jr. Phone and email links may not open from inside this viewer; the numbers and addresses are shown in full.</footer>
+</div>
+<script>
+{
+const GROUPS=[
+  {name:"Bassam S Faraj Jr",tag:"professional",links:[["LinkedIn","https://www.linkedin.com/in/bassam-s-faraj-jr","linkedin.com/in/bassam-s-faraj-jr"]]},
+  {name:"bassamanova",tag:"personal",links:[
+    ["Instagram","https://www.instagram.com/bassamanova","@bassamanova"],
+    ["Facebook","https://www.facebook.com/bassamanova","facebook.com/bassamanova"],
+    ["X","https://x.com/bassamanova","@bassamanova"],
+    ["Threads","https://www.threads.net/@bassamanova","@bassamanova"]]},
+  {name:"classybassy",tag:"lifestyle",links:[
+    ["Instagram","https://www.instagram.com/classybassy","@classybassy"],
+    ["Facebook","https://www.facebook.com/classybassy","facebook.com/classybassy"],
+    ["X","https://x.com/classybassy","@classybassy"],
+    ["Threads","https://www.threads.net/@classybassy","@classybassy"]]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("cols").innerHTML=GROUPS.map(g=>'<div class="group"><h3>'+esc(g.name)+' <span>'+esc(g.tag)+'</span></h3><ul class="links">'+
+  g.links.map(l=>'<li><a href="'+esc(l[1])+'" target="_blank" rel="noopener">'+esc(l[0])+'<small>'+esc(l[2])+'</small></a></li>').join("")+'</ul></div>').join("");
+
+const A=(h,t)=>'<a href="'+h+'" style="color:#d2461f;text-decoration:none">'+t+'</a>';
+const SIG='<table cellpadding="0" cellspacing="0" border="0" style="font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.45;color:#1b1b1f"><tr><td style="border-left:3px solid #d2461f;padding-left:12px">'+
+ '<div style="font-size:16px;font-weight:bold">Bassam S Faraj Jr</div><div style="color:#d2461f;font-weight:bold">Chief Executive Officer</div>'+
+ '<div style="margin-top:6px"><a href="tel:+16146153444" style="color:#1b1b1f;text-decoration:none">614-615-3444</a> &middot; <a href="tel:+14248888928" style="color:#1b1b1f;text-decoration:none">424-888-8928</a><br>'+
+ '<a href="mailto:bassam@phoenixhovan.com" style="color:#1b1b1f">bassam@phoenixhovan.com</a><br>Business inquiries: <a href="mailto:business@phoenixhovan.com" style="color:#1b1b1f">business@phoenixhovan.com</a></div>'+
+ '<div style="margin-top:6px;font-size:12px">'+A("https://www.linkedin.com/in/bassam-s-faraj-jr","LinkedIn")+' &middot; '+A("https://www.instagram.com/bassamanova","Instagram")+' &middot; '+A("https://www.facebook.com/bassamanova","Facebook")+' &middot; '+A("https://x.com/bassamanova","X")+' &middot; '+A("https://www.threads.net/@bassamanova","Threads")+
+ '<br>ClassyBassy: '+A("https://www.instagram.com/classybassy","Instagram")+' &middot; '+A("https://www.facebook.com/classybassy","Facebook")+' &middot; '+A("https://x.com/classybassy","X")+' &middot; '+A("https://www.threads.net/@classybassy","Threads")+'</div></td></tr></table>';
+const PLAIN="Bassam S Faraj Jr\nChief Executive Officer\n614-615-3444 · 424-888-8928\nbassam@phoenixhovan.com\nBusiness inquiries: business@phoenixhovan.com\nLinkedIn: linkedin.com/in/bassam-s-faraj-jr\nInstagram, Facebook, X, Threads: @bassamanova · @classybassy";
+document.getElementById("sig").innerHTML=SIG;
+
+const fb=document.getElementById("fb");
+function fallback(t,btn){fb.hidden=false;fb.value=t;fb.focus();fb.select();btn.textContent="Select and copy below"}
+function flash(btn,label){setTimeout(()=>{btn.textContent=label},2400)}
+document.getElementById("copyRich").addEventListener("click",async e=>{
+  const b=e.currentTarget,l=b.textContent;
+  try{await navigator.clipboard.write([new ClipboardItem({"text/html":new Blob([SIG],{type:"text/html"}),"text/plain":new Blob([PLAIN],{type:"text/plain"})})]);b.textContent="Copied"}
+  catch(err){try{await navigator.clipboard.writeText(PLAIN);b.textContent="Copied as plain text"}catch(e2){fallback(PLAIN,b)}}
+  flash(b,l);
+});
+document.getElementById("copyHtml").addEventListener("click",async e=>{
+  const b=e.currentTarget,l=b.textContent;
+  try{await navigator.clipboard.writeText(SIG);b.textContent="Copied"}catch(err){fallback(SIG,b)}
+  flash(b,l);
+});
+}
+</script>
+</body>
+</html>
