@@ -4,6 +4,22 @@
 
 Prepared October 1, 2026. Derived from the "Execution order" and "Work by category" sections of `executive-arsenal/MASTER-WORK-REGISTER.md` and the qualification sequence in `executive-arsenal/README.md`. Dates are planning targets, not commitments or completion claims.
 
+Current verification update October 1, 2026: the local Bassam System app exists and the framework passed 45 tests in eight suites. The September 25 evidence already confirms removal of stale Xcode package references. Remaining executive workflow and live integration gates are open. Future dates below remain planning targets.
+
+## Next-quarter preparation — started October 10, 2026
+
+Next calendar quarter is January–March 2027. Preparation begins now, with October 12–16 targets for scope, owners, source/access inventory and acceptance definitions. See [quarter plan](launch/2027-Q1/QUARTER-PLAN.txt) and [structured backlog](launch/2027-Q1/QUARTER-PLAN.json). January: qualify exact versions. February: bounded pilots. March: conditional release and measured review. These are targets, not launch commitments.
+
+Latest inspected local verification is the October 9 selected owner/engine build, 65 framework tests and owner self-check. Original AR source, device/signing, catalogue editing access and operational acceptance remain open. ChatGPT ProFi is archived in current Keelport metadata and is excluded from active quarter launch scope. Two previously archived concepts remain on hold. Earlier weekly/Gantt descriptions below are dated history; the current quarter plan supersedes them for forward planning.
+
+## Current week — October 5–11, 2026
+
+The next phase began October 4 with a fresh Keelport review, bounded source recovery, and three dated release tasks. See [the weekly plan](launch/2026-10-05/WEEK-PLAN.txt) and [structured backlog](launch/2026-10-05/WEEK-PLAN.json). These targets supersede the historical Gantt dates below for this week.
+
+Seven inspected non-AR folders/workspace containers now have locally available scanned files; referenced source and runnable builds still need separate validation. MyPackage has a targetless manifest. Original AR Infusion project and Swift source remain missing. The latest saved framework run passed 61 tests on October 3. Today's engine verification reused the qualified artifact; no fresh full-test or public app release is claimed.
+
+Monday: platform and recovered source. Tuesday: People, IDE, phone and finance. Wednesday: AR and Sentinel. Thursday: ProFi, Flawless Life and research definitions. Friday: release evidence and recap. Weekend: contingency and next-week preparation. Dates are planning targets; owners and external deadlines remain unassigned unless evidenced.
+
 ## Roadmap diagram
 
 ```mermaid
@@ -13,10 +29,10 @@ gantt
     axisFormat  %b %Y
 
     section Platform (Core framework)
-    Framework build + 27 tests verified      :done, core1, 2026-09-01, 2026-09-25
-    Define consuming application             :active, core2, 2026-09-26, 30d
-    Remove stale Xcode package references    :core3, after core2, 10d
-    Integration tests w/ real model provider :core4, after core3, 21d
+    Framework build + 27 tests verified      :done, core1, 2026-09-25, 1d
+    Local Bassam System app implemented       :done, core2, 2026-09-26, 1d
+    Stale Xcode package references removed   :done, core3, 2026-09-25, 1d
+    Integration tests w/ real model provider :core4, 2026-10-01, 21d
 
     section Financial records
     Restore QuickBooks connection            :fin1, 2026-09-26, 14d

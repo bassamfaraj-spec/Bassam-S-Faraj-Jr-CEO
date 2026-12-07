@@ -1,0 +1,25 @@
+# Secrets and local environment files (templates may be committed)
+.env*
+!.env.example
+!.env.template
+
+# Build output and local build caches.
+# `.build*` has no trailing slash so it also matches .build-local and
+# .build-customer, which are symlinks to a private volume.
+.build*
+output/
+
+# Internal-only customer candidate builds
+.customer-candidates/
+
+# Application bundles: third-party apps and local builds are never committed
+*.app/
+
+# Xcode and SwiftPM per-user data
+xcuserdata/
+
+# Editor, agent and MCP configuration
+.mcp.json
+.vscode/mcp.json
+.chatgpt/
+.codex/

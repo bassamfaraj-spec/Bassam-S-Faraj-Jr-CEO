@@ -1,5 +1,9 @@
 # Bassam S Faraj Jr CEO — portfolio documentation index
 
+October 7 consolidation: [private work merge and server execution receipt](launch/2026-10-07/FINALIZATION.txt). The available maintained CEO, home-work and estate sources have a verified private snapshot. Local checks passed; original AR source recovery and public release qualification remain pending.
+
+October 4 owner handoff: [start here](launch/2026-10-04/START-HERE.txt), [portfolio results](launch/2026-10-04/RESULTS-REGISTER.txt), [learning guide](launch/2026-10-04/LEARNING-GUIDE.txt), and [release-sensitive review](launch/2026-10-04/CODE-REVIEW.txt). Fresh checks passed 61 Swift tests and 22 Python tests; this is a private owner testing handoff, not public release qualification.
+
 © 2026 Bassam S Faraj Jr, also known as Bassam Faraj. All rights reserved.
 
 This index links the planning and design artifacts prepared October 1, 2026. Each document is a working reference grounded in the existing engineering and IP records in this workspace (`ENGINEERING_REVIEW.md`, `INVENTION-REGISTER-A-Z.md`, `executive-arsenal/`). None of these artifacts certify legal ownership, patentability, or completed deployment on their own — see `INVENTION-REGISTER-A-Z.md` for that disclaimer in full.
