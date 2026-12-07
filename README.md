@@ -14,6 +14,7 @@ swift run bsfj-studio portfolio
 swift run bsfj-studio terms
 swift run bsfj-studio readiness --json
 swift run bsfj-studio redact "Email pat@example.com"
+swift run bsfj-studio studios
 ```
 
 Requires Swift 6.0 or later (Xcode 16+ on macOS, or a Swift toolchain on Linux).
@@ -27,6 +28,7 @@ Requires Swift 6.0 or later (Xcode 16+ on macOS, or a Swift toolchain on Linux).
 | [BSFJ-STUDIO-CARRYOVER.md](./BSFJ-STUDIO-CARRYOVER.md) — projects, tasks, approvals, guardrails | `StudioPortfolio.swift`, `StudioAccessPolicy.swift` |
 | [TERM-GOVERNANCE-LEDGER.md](./TERM-GOVERNANCE-LEDGER.md) | `TermGovernance.swift` |
 | [BLUEPRINTS.md](./BLUEPRINTS.md) | `Package.swift` and all of the above |
+| New studios (Dec 7, 2026) | `StudioRegistry.swift` — `swift run bsfj-studio studios`, `swift run bsfj-studio open-studio film "My Studio"` |
 
 Storyboard 3 (Flawless Life concierge booking) is not implemented: it needs a real provider roster and booking terms first.
 

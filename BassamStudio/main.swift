@@ -17,6 +17,11 @@ Usage:
   bsfj-studio terms             Term governance ledger and audit trail
   bsfj-studio readiness [--json] Sentinel readiness check of this machine
   bsfj-studio redact <text>     Show what the guardrails remove from a message
+  bsfj-studio studios           List every studio and its open work
+  bsfj-studio open-studio <kind> <name>
+                                Open a new studio (kinds: \(StudioKind.allCases.map(\.rawValue).joined(separator: ", ")))
+
+Studios are saved to ~/.bsfj-studio/studios.json (override with BSFJ_STUDIO_HOME).
 """
 
 let owner = StudioMember(name: ExecutiveWorkflowCore.owner, role: .owner)
@@ -98,6 +103,59 @@ func printReadiness(json: Bool) throws {
     print("\nOverall: \(report.isReady ? "READY" : "NOT READY")")
 }
 
+func registryStore() -> FileWorkspaceStore {
+    let home = ProcessInfo.processInfo.environment["BSFJ_STUDIO_HOME"]
+        .map { URL(fileURLWithPath: $0) }
+        ?? FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent(".bsfj-studio")
+    return FileWorkspaceStore(url: home.appendingPathComponent("studios.json"))
+}
+
+func loadRegistry() throws -> StudioRegistry {
+    let decoder = JSONDecoder()
+    decoder.dateDecodingStrategy = .iso8601
+    if let data = try registryStore().read() { return try decoder.decode(StudioRegistry.self, from: data) }
+    return StudioRegistry.founding(owner: owner, at: Date())
+}
+
+func saveRegistry(_ registry: StudioRegistry) throws {
+    let encoder = JSONEncoder()
+    encoder.dateEncodingStrategy = .iso8601
+    encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
+    try registryStore().write(encoder.encode(registry))
+}
+
+func printStudio(_ studio: Studio) {
+    let open = studio.portfolio.tasks.filter { $0.state != .done }.count
+    let code = studio.code + String(repeating: " ", count: max(1, 13 - studio.code.count))
+    print("\(code) \(studio.name) — \(studio.kind.displayName), lead \(studio.lead)")
+    print("             \(studio.mission)")
+    print("             \(studio.portfolio.projects.count) projects · \(open) open tasks · "
+          + "\(studio.portfolio.pendingApprovals.count) approvals waiting\n")
+}
+
+func printStudios() throws {
+    let registry = try loadRegistry()
+    try saveRegistry(registry)
+    print("Studios of \(ExecutiveWorkflowCore.owner)\n")
+    registry.studios.forEach(printStudio)
+}
+
+func openStudio(_ args: [String]) throws {
+    guard let kindText = args.first, let kind = StudioKind(rawValue: kindText.lowercased()), args.count > 1 else {
+        print("Usage: bsfj-studio open-studio <kind> <name>")
+        print("Kinds: \(StudioKind.allCases.map(\.rawValue).joined(separator: ", "))")
+        exit(2)
+    }
+    var registry = try loadRegistry()
+    let studio = try registry.open(name: args.dropFirst().joined(separator: " "), kind: kind, by: owner)
+    try saveRegistry(registry)
+    print("Opened a new studio.\n")
+    printStudio(studio)
+    print("Starter plan:")
+    for task in studio.portfolio.tasks { print("  [\(task.id)] \(task.title)") }
+    print("\nPosting, outreach and payments stay blocked until you approve its public launch review.")
+}
+
 let arguments = Array(CommandLine.arguments.dropFirst())
 do {
     switch arguments.first {
@@ -108,6 +166,8 @@ do {
     case "redact":
         let result = AIGuardrails.redact(arguments.dropFirst().joined(separator: " "))
         print(result.text)
+    case "studios": try printStudios()
+    case "open-studio": try openStudio(Array(arguments.dropFirst()))
     default: print(usage)
     }
 } catch {

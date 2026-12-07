@@ -20,13 +20,14 @@ flowchart TB
             M7["StudioPortfolio.swift\n(projects, task lanes, approval queue)"]
             M8["TermGovernance.swift\n(term ledger, Good/Bad/Ugly gate)"]
             M9["ReadinessCheck.swift\n(Sentinel probes + JSON report)"]
+            M10["StudioRegistry.swift\n(open new studios)"]
             Docc["Bassam_S_Faraj_Jr_CEO.docc"]
         end
         subgraph Exec["Executable: bsfj-studio\npath: BassamStudio/"]
             E1["briefing · portfolio · terms ·\nreadiness · redact"]
         end
         subgraph Tests["Test target: ExecutiveWorkflowCoreTests\npath: Bassam S Faraj Jr CEOTests/"]
-            T1["28 Swift Testing tests in 7 suites"]
+            T1["32 Swift Testing tests in 8 suites"]
         end
     end
 
@@ -55,13 +56,14 @@ flowchart TB
 | `ExecutiveWorkflow.swift` | Storyboard 1: top-three briefing (priority, then deadline), empty state with guidance, delegation, submit-for-decision, approve/decline, completion, sanitized notifications, atomic JSON saving that keeps unsaved work when a save fails |
 | `StudioPortfolio.swift` | The BSFJ Studio carryover (6 projects, 40 tasks, approvals #8 and #9). External actions for a project unlock only after its approval request is approved by the owner |
 | `TermGovernance.swift` | Implements [TERM-GOVERNANCE-LEDGER.md](./TERM-GOVERNANCE-LEDGER.md): ID format, admissibility, gate, HOLD/BLOCKED remediation, correction packages, version locking, revalidation dates, spelling checks, audit trail |
+| `StudioRegistry.swift` | Opens new studios (owner only) with a starter plan per kind, their own approval queue and ledger entries |
 | `ReadinessCheck.swift` | Storyboard 2: storage and memory probes on any platform; System Integrity Protection and firewall probes on macOS. A probe that cannot read its source reports `unavailable`, which never counts as ready |
 
 ## Build blueprint (verified path)
 
 ```mermaid
 flowchart LR
-    A["swift build / swift test"] -->|Clean build,\n28 tests pass| B["ExecutiveWorkflowCore"]
+    A["swift build / swift test"] -->|Clean build,\n32 tests pass| B["ExecutiveWorkflowCore"]
     B --> C["bsfj-studio CLI\n(consuming application)"]
     D["Xcode project"] -->|Synchronized folders pick up\nthe same sources| B
 ```

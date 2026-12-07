@@ -319,3 +319,47 @@ private let viewer = StudioMember(name: "Observer", role: .viewer)
         #expect((decoded?["results"] as? [[String: Any]])?.first?["status"] as? String == "pass")
     }
 }
+
+// MARK: - Studio registry
+
+@Suite struct StudioRegistryTests {
+    @Test func foundingStudiosAreOpen() throws {
+        let registry = StudioRegistry.founding(owner: owner, at: start)
+        #expect(registry.studios.map(\.code) == ["BSFJ", "BSFJ-SOUND", "BSFJ-SCREEN", "BSFJ-LAB", "BSFJ-MEDIA", "BSFJ-OHIO"])
+        let flagship = try #require(registry.studio("BSFJ"))
+        #expect(flagship.portfolio.tasks.count == 40)
+        #expect(registry.studio("BSFJ-SOUND")?.portfolio.tasks.count == StudioKind.music.starterTasks.count)
+        #expect(registry.ledger.verify() == .intact)
+    }
+
+    @Test func ownerOpensANewStudioWithAStarterPlan() throws {
+        var registry = StudioRegistry()
+        let studio = try registry.open(name: "Nova Sound  Studio!", kind: .music, by: owner, at: start)
+        #expect(studio.code == "NOVA-SOUND-STUDIO")
+        #expect(studio.portfolio.tasks.map(\.title) == StudioKind.music.starterTasks)
+        #expect(studio.portfolio.pendingApprovals.count == 1)
+        #expect(!studio.portfolio.authorizeExternal(.publishExternally, project: "NOVA-SOUND-STUDIO-01", by: owner).isAllowed)
+        #expect(registry.ledger.entries.last?.action == "studio opened")
+    }
+
+    @Test func onlyTheOwnerOpensValidUniqueStudios() throws {
+        var registry = StudioRegistry()
+        #expect(throws: StudioRegistryError.self) { try registry.open(name: "X", kind: .film, by: exec) }
+        #expect(throws: StudioRegistryError.emptyName) { try registry.open(name: "  ", kind: .film, by: owner) }
+        #expect(throws: StudioRegistryError.invalidCode("bad code")) {
+            try registry.open(name: "X", kind: .film, code: "bad code", by: owner)
+        }
+        try registry.open(name: "Screen", kind: .film, by: owner)
+        #expect(throws: StudioRegistryError.duplicate("SCREEN")) { try registry.open(name: "screen", kind: .film, by: owner) }
+    }
+
+    @Test func studiosApproveAndUnlockIndependently() throws {
+        var registry = StudioRegistry.founding(owner: owner, at: start)
+        try registry.update("BSFJ-SOUND", by: owner, at: start) { try $0.decide(approval: 1, approve: true, by: owner) }
+        let sound = try #require(registry.studio("BSFJ-SOUND"))
+        let screen = try #require(registry.studio("BSFJ-SCREEN"))
+        #expect(sound.portfolio.authorizeExternal(.publishExternally, project: "BSFJ-SOUND-01", by: owner).isAllowed)
+        #expect(!screen.portfolio.authorizeExternal(.publishExternally, project: "BSFJ-SCREEN-01", by: owner).isAllowed)
+        #expect(throws: StudioRegistryError.unknown("NOPE")) { try registry.update("NOPE", by: owner) { _ in } }
+    }
+}
