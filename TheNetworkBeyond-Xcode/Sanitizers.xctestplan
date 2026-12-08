@@ -1,0 +1,57 @@
+{
+  "configurations" : [
+    {
+      "id" : "7675F262-B241-5102-968D-09B307846D18",
+      "name" : "Address and undefined behavior",
+      "options" : {
+        "addressSanitizer" : {
+          "detectStackUseAfterReturn" : true,
+          "enabled" : true
+        },
+        "undefinedBehaviorSanitizerEnabled" : true
+      }
+    },
+    {
+      "id" : "6FBB77AB-CF14-577C-B17E-8CB3E4CB538C",
+      "name" : "Thread",
+      "options" : {
+        "threadSanitizerEnabled" : true
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "codeCoverage" : false,
+    "defaultTestExecutionTimeAllowance" : 300,
+    "targetForVariableExpansion" : {
+      "containerPath" : "container:TheNetworkBeyond.xcodeproj",
+      "identifier" : "4E4200000000000000000010",
+      "name" : "TheNetworkBeyond"
+    },
+    "testExecutionOrdering" : "random",
+    "testTimeoutsEnabled" : true
+  },
+  "testTargets" : [
+    {
+      "parallelizable" : true,
+      "target" : {
+        "containerPath" : "container:TheNetworkBeyond.xcodeproj",
+        "identifier" : "4E4200000000000000000020",
+        "name" : "TheNetworkBeyondTests"
+      }
+    },
+    {
+      "parallelizable" : false,
+      "skippedTests" : [
+        "AccessibilityTests",
+        "PerformanceTests",
+        "ScreenshotTests"
+      ],
+      "target" : {
+        "containerPath" : "container:TheNetworkBeyond.xcodeproj",
+        "identifier" : "4E4200000000000000000030",
+        "name" : "TheNetworkBeyondUITests"
+      }
+    }
+  ],
+  "version" : 1
+}

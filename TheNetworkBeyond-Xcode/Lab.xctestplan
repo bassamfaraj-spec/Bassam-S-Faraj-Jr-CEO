@@ -1,0 +1,63 @@
+{
+  "configurations" : [
+    {
+      "id" : "4741864B-73E8-5476-BDB4-8A3020BDFAEB",
+      "name" : "Default text size",
+      "options" : {}
+    },
+    {
+      "id" : "6A5AA618-9CF7-590B-AA28-2A94FB31081A",
+      "name" : "Largest text size",
+      "options" : {
+        "environmentVariableEntries" : [
+          {
+            "key" : "TNB_TEXT_SIZE",
+            "value" : "UICTContentSizeCategoryAccessibilityXXXL"
+          }
+        ]
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "codeCoverage" : {
+      "targets" : [
+        {
+          "containerPath" : "container:TheNetworkBeyond.xcodeproj",
+          "identifier" : "4E4200000000000000000010",
+          "name" : "TheNetworkBeyond"
+        }
+      ]
+    },
+    "defaultTestExecutionTimeAllowance" : 300,
+    "targetForVariableExpansion" : {
+      "containerPath" : "container:TheNetworkBeyond.xcodeproj",
+      "identifier" : "4E4200000000000000000010",
+      "name" : "TheNetworkBeyond"
+    },
+    "testExecutionOrdering" : "random",
+    "testTimeoutsEnabled" : true
+  },
+  "testTargets" : [
+    {
+      "parallelizable" : true,
+      "target" : {
+        "containerPath" : "container:TheNetworkBeyond.xcodeproj",
+        "identifier" : "4E4200000000000000000020",
+        "name" : "TheNetworkBeyondTests"
+      }
+    },
+    {
+      "parallelizable" : false,
+      "skippedTests" : [
+        "PerformanceTests",
+        "ScreenshotTests"
+      ],
+      "target" : {
+        "containerPath" : "container:TheNetworkBeyond.xcodeproj",
+        "identifier" : "4E4200000000000000000030",
+        "name" : "TheNetworkBeyondUITests"
+      }
+    }
+  ],
+  "version" : 1
+}

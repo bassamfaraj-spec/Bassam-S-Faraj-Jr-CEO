@@ -1,0 +1,39 @@
+{
+  "configurations" : [
+    {
+      "id" : "F60C0327-E031-57E7-80B8-511E208B4ACA",
+      "name" : "Standard",
+      "options" : {}
+    }
+  ],
+  "defaultOptions" : {
+    "codeCoverage" : {
+      "targets" : [
+        {
+          "containerPath" : "container:TheNetworkBeyond.xcodeproj",
+          "identifier" : "4E4200000000000000000010",
+          "name" : "TheNetworkBeyond"
+        }
+      ]
+    },
+    "defaultTestExecutionTimeAllowance" : 300,
+    "targetForVariableExpansion" : {
+      "containerPath" : "container:TheNetworkBeyond.xcodeproj",
+      "identifier" : "4E4200000000000000000010",
+      "name" : "TheNetworkBeyond"
+    },
+    "testExecutionOrdering" : "random",
+    "testTimeoutsEnabled" : true
+  },
+  "testTargets" : [
+    {
+      "parallelizable" : true,
+      "target" : {
+        "containerPath" : "container:TheNetworkBeyond.xcodeproj",
+        "identifier" : "4E4200000000000000000020",
+        "name" : "TheNetworkBeyondTests"
+      }
+    }
+  ],
+  "version" : 1
+}
