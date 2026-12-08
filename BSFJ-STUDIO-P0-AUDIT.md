@@ -83,8 +83,8 @@ These checks should pass before any production-connectivity work:
 ## Status update (2026-12-08)
 
 All five items above are built in the Studio repository (branch
-`agents/bsfj-studio-work-transfer`), together with the task execution engine
-and device readiness. 451 automated tests pass.
+`agents/bsfj-studio-work-transfer`), together with the task execution engine,
+device readiness and the Weather page. 528 automated tests pass.
 
 ### Blockers
 
@@ -113,6 +113,12 @@ encryption key; and a task with no agent showed "None".
   that also proves the Time Machine backup, and one-time QR test links that
   check WebXR, WebGL2 and QR support in a phone's or headset's browser
   (`app/devices.py`, `docs/BASSAMDM.md`).
+- Weather: Apple WeatherKit forecasts for planning outdoor shoots, with a
+  10-day Good / Fair / Poor outlook per place. It stays within the 500,000
+  calls a month that the Apple Developer Program includes: each forecast is
+  cached until WeatherKit's expiry, and calls stop at a monthly budget
+  (`app/weather.py`, `docs/WEATHERKIT.md`). TestFlight and Xcode Cloud plans:
+  `APPLE-DEVELOPER-SERVICES.md`.
 - BRAND-01 and OH-01 seeded with their carryover tasks and review-gated
   approvals.
 
@@ -122,3 +128,5 @@ encryption key; and a task with no agent showed "None".
 2. Run the BassamDM check-in on the Mac to prove the Toshiba backup.
 3. Fill in the P0.3 cost and revenue inputs.
 4. Legal and public-sector review before any OH-01 public launch.
+5. Create the WeatherKit key to turn on the Weather page, then follow
+   `APPLE-DEVELOPER-SERVICES.md` for TestFlight and Xcode Cloud.
