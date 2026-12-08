@@ -1,0 +1,16 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "TNB: model tests (Swift, no Xcode)", "type": "shell", "command": "swift test", "options": { "cwd": "${workspaceFolder}/TheNetworkBeyond-Xcode/LinuxChecks" }, "group": { "kind": "test", "isDefault": true }, "problemMatcher": ["$swiftc"] },
+    { "label": "TNB: project check", "type": "shell", "command": "python3 TheNetworkBeyond-Xcode/check_project.py", "problemMatcher": [] },
+    { "label": "TNB: copy lengths (ads, posts, listing)", "type": "shell", "command": "python3 scripts/check_copy_lengths.py marketing TheNetworkBeyond-Xcode/TestFlight", "problemMatcher": [] },
+    { "label": "TNB: quick tests (Mac)", "type": "shell", "command": "scripts/mac/tnb-test.sh quick", "problemMatcher": [] },
+    { "label": "TNB: lab tests (Mac)", "type": "shell", "command": "scripts/mac/tnb-test.sh lab", "problemMatcher": [] },
+    { "label": "TNB: sanitizers (Mac)", "type": "shell", "command": "scripts/mac/tnb-test.sh sanitizers", "problemMatcher": [] },
+    { "label": "TNB: performance, Release (Mac)", "type": "shell", "command": "scripts/mac/tnb-test.sh performance", "problemMatcher": [] },
+    { "label": "TNB: screenshots (Mac)", "type": "shell", "command": "scripts/mac/tnb-test.sh screenshots", "problemMatcher": [] },
+    { "label": "Open The Network Beyond in Xcode", "type": "shell", "command": "open -a Xcode TheNetworkBeyond-Xcode/TheNetworkBeyond.xcodeproj", "problemMatcher": [] },
+    { "label": "Morning run: engines (dry run)", "type": "shell", "command": "scripts/mac/morning-run.sh engines --dry-run", "problemMatcher": [] },
+    { "label": "Morning run: ChatGPT handoff (dry run)", "type": "shell", "command": "scripts/mac/morning-run.sh chatgpt --dry-run", "problemMatcher": [] }
+  ]
+}
