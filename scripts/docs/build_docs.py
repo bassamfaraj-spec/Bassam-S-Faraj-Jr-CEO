@@ -198,6 +198,18 @@ def sections(markdown: str):
     return found
 
 
+# Excel sheet names are at most 31 characters. A longer heading gets a short name written here,
+# so no name is cut in the middle of a word.
+SHORT_SHEET_NAMES = {"5. Decisions waiting on the owner": "5. Waiting on the owner"}
+
+
+def sheet_name(title: str) -> str:
+    name = SHORT_SHEET_NAMES.get(title, title)
+    if len(name) > 31:
+        raise ValueError(f"sheet name is longer than 31 characters: {name!r}")
+    return name
+
+
 def write_xlsx(markdown: str, out: Path) -> None:
     wb = openpyxl.Workbook()
     start = wb.active
@@ -208,7 +220,7 @@ def write_xlsx(markdown: str, out: Path) -> None:
     start["A3"] = "In Numbers on the Mac: File > Open, then choose this file."
     start.column_dimensions["A"].width = 100
     for title, rows in sections(markdown):
-        ws = wb.create_sheet(title[:31])
+        ws = wb.create_sheet(sheet_name(title))
         widths = [0] * max(len(r) for r in rows)
         for r_i, row in enumerate(rows, start=1):
             for c_i, value in enumerate(row, start=1):
