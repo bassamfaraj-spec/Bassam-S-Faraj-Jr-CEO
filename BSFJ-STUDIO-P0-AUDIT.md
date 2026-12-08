@@ -79,3 +79,46 @@ These checks should pass before any production-connectivity work:
 3. Add social/distribution integration adapters behind owner approval gates.
 4. Add OH-01 expression-of-interest intake flow with privacy notice and consent logging.
 5. Add production deployment runbook and environment hardening checklist.
+
+## Status update (2026-12-08)
+
+All five items above are built in the Studio repository (branch
+`agents/bsfj-studio-work-transfer`), together with the task execution engine
+and device readiness. 451 automated tests pass.
+
+### Blockers
+
+| Priority | Blocker | Status | Where |
+|---|---|---|---|
+| P0 | No execution engine for tasks | Resolved: run queue, background worker and per-role draft handlers. A run only writes a draft, sets its task to In Review and asks for approval when needed. | `app/agent_runtime.py`, `app/worker.py`, `app/agent_handlers/` |
+| P0 | No social publishing/messaging integration | Resolved as a manual handoff: owner-approved publish requests (content fingerprinted, delivered once) produce the final post, distributor package or email draft for Bassam to send himself. Nothing posts automatically; future API adapters sit behind a kill switch. | `app/publishing.py`, `app/adapters/` |
+| P0 | No consented contact pipeline | Resolved: contacts with per-scope consent, owner verification, revocation and Do Not Contact. Publishing checks consent at delivery time. | `app/contacts.py` |
+| P0 | No authenticated multi-user control plane | Resolved: owner sign-in, assistant and viewer accounts, roles on every route, CSRF protection, a sign-in throttle and an append-only audit log. | `app/security.py`, `app/operators.py` |
+| P1 | Local-first deployment posture | Runbook ready for this Mac, a private Tailscale setup or a hosted HTTPS server, with a hardening checklist, preflight script and backups. Where the Studio runs is still the owner's decision. | `docs/DEPLOYMENT.md`, `docs/HARDENING-CHECKLIST.md`, `scripts/check_env.py` |
+| P1 | Banking and payouts intentionally gated | Still gated by design. Payouts now claim the record before calling Stripe and send one idempotency key, so a double click or retry cannot pay twice. | `app/main.py`, `app/payments.py` |
+| P1 | No recruiting workflow backend | Resolved for expressions of interest only: OH-01 form with privacy notice, consent log and owner review, off by default. No recruiting, jobs or vacancies. | `app/interest.py` |
+| P2 | No analytics funnel instrumentation | Open. | |
+
+### P0.2 checkpoints
+
+All eight checkpoints are automated and pass (`tests/test_qa_checkpoints.py`;
+mapping in `docs/QA-CHECKPOINTS.md`). The suite found four defects, all fixed:
+concurrent send-real submissions could pay out twice; intake suggestions
+matched part of a word; the Plaid "not configured" messages never named the
+encryption key; and a task with no agent showed "None".
+
+### Added beyond this audit
+
+- BassamDM device readiness across Real, XR and AI worlds: a Mac check-in
+  that also proves the Time Machine backup, and one-time QR test links that
+  check WebXR, WebGL2 and QR support in a phone's or headset's browser
+  (`app/devices.py`, `docs/BASSAMDM.md`).
+- BRAND-01 and OH-01 seeded with their carryover tasks and review-gated
+  approvals.
+
+### Waiting on the owner
+
+1. Choose where the Studio runs and set its owner password.
+2. Run the BassamDM check-in on the Mac to prove the Toshiba backup.
+3. Fill in the P0.3 cost and revenue inputs.
+4. Legal and public-sector review before any OH-01 public launch.
