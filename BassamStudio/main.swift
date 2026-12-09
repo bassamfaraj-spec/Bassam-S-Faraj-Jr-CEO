@@ -27,29 +27,38 @@ Usage:
 
 let owner = StudioMember(name: ExecutiveWorkflowCore.owner, role: .owner)
 
-func day(_ offset: Int, from now: Date = Date()) -> Date {
-    now.addingTimeInterval(TimeInterval(offset) * 86_400)
+/// The end of a calendar day in Eastern time: a task due that day stays due
+/// all day and is overdue the next morning. Due dates are fixed; they don't
+/// move with the day the briefing runs.
+func due(_ isoDay: String) -> Date {
+    var calendar = Calendar(identifier: .gregorian)
+    calendar.timeZone = TimeZone(identifier: "America/New_York")!
+    let parts = isoDay.split(separator: "-").compactMap { Int($0) }
+    let start = calendar.date(from: DateComponents(year: parts[0], month: parts[1], day: parts[2]))!
+    return calendar.date(byAdding: DateComponents(day: 1, second: -1), to: start)!
 }
 
 func dateText(_ date: Date) -> String {
     let formatter = DateFormatter()
     formatter.dateStyle = .medium
     formatter.timeStyle = .none
+    formatter.timeZone = TimeZone(identifier: "America/New_York")  // the owner's day
     return formatter.string(from: date)
 }
 
 func todaysWorkspace() throws -> ExecutiveWorkspace {
     var workspace = ExecutiveWorkspace(members: [owner, StudioMember(name: "Studio Assistant", role: .assistant)])
-    let starters: [(String, String, Int, String, ActionPriority)] = [
-        ("FAR-019", "Prove the Time Machine backup on the Toshiba drive", 1, "Run scripts/mac/backup-check.sh on the MacBook Air", .critical),
-        ("APP-01-P0.1", "Close the Studio launch-blocker checklist", 2, "Implement the authenticated operator model", .critical),
-        ("BRAND-01-B0", "Next Going Beyond posts", 2, "Connect @classybassy, Facebook and LinkedIn", .high),
-        ("OH-01-O0.1", "Prepare the Ohio Silicon State Initiative executive brief", 7, "List the evidence behind each claim before any public copy", .high),
-        ("MUS-01-1", "Finalize Echo Frequency vocal recording", 7, "Book the vocal session", .medium),
-        ("INV-01-4", "NovaLatch prior-art search", 10, "Write the search plan", .medium),
+    // Due dates pinned on 2026-12-09 to the dates the 2026-12-08 briefing showed.
+    let starters: [(String, String, String, String, ActionPriority)] = [
+        ("FAR-019", "Prove the Time Machine backup on the Toshiba drive", "2026-12-09", "Run scripts/mac/backup-check.sh on the MacBook Air", .critical),
+        ("APP-01-P0.1", "Close the Studio launch-blocker checklist", "2026-12-10", "Sign-in model done; next, the contacts and consent model", .critical),
+        ("BRAND-01-B0", "Next Going Beyond posts", "2026-12-10", "Connect @classybassy, Facebook and LinkedIn", .high),
+        ("OH-01-O0.1", "Prepare the Ohio Silicon State Initiative executive brief", "2026-12-15", "List the evidence behind each claim before any public copy", .high),
+        ("MUS-01-1", "Finalize Echo Frequency vocal recording", "2026-12-15", "Book the vocal session", .medium),
+        ("INV-01-4", "NovaLatch prior-art search", "2026-12-18", "Write the search plan", .medium),
     ]
-    for (id, title, due, next, priority) in starters {
-        try workspace.add(ActionItem(id: id, title: title, owner: owner.name, deadline: day(due),
+    for (id, title, date, next, priority) in starters {
+        try workspace.add(ActionItem(id: id, title: title, owner: owner.name, deadline: due(date),
                                      nextStep: next, priority: priority), by: owner.name)
     }
     return workspace
@@ -237,6 +246,7 @@ func printSnapshot() throws {
     let iso = ISO8601DateFormatter()
     let dayOnly = ISO8601DateFormatter()
     dayOnly.formatOptions = [.withFullDate]
+    dayOnly.timeZone = TimeZone(identifier: "America/New_York")  // dates as the owner's calendar shows them
     let workspace = try todaysWorkspace()
     let briefing = workspace.briefing(at: now)
     let portfolio = StudioPortfolio.current

@@ -46,6 +46,9 @@ public struct ApprovalRequest: Codable, Equatable, Identifiable, Sendable {
     public let detail: String
     public var state: ApprovalState
     public var decidedBy: String?
+    /// The external actions this approval unlocks. Every request so far is for
+    /// publishing; a payout needs a request that names `moveMoney`.
+    public var permits: [StudioPermission] = [.publishExternally]
 }
 
 public struct StudioPortfolio: Codable, Equatable, Sendable {
@@ -79,8 +82,10 @@ public struct StudioPortfolio: Codable, Equatable, Sendable {
                       detail: tasks[i].title, at: now)
     }
 
-    /// Only the owner can approve or reject a request in the queue.
-    public mutating func decide(approval id: Int, approve: Bool, by member: StudioMember,
+    /// Only the owner can approve or reject a request in the queue. Apps call
+    /// the signed-in form in OperatorAuth.swift; this one replays decisions the
+    /// owner already made elsewhere (`ownerDecisions`), so it is internal.
+    mutating func decide(approval id: Int, approve: Bool, by member: StudioMember,
                                 at now: Date = Date()) throws {
         guard member.role == .owner else {
             throw WorkflowError.notAuthorized("only the owner decides approval requests")
@@ -96,10 +101,13 @@ public struct StudioPortfolio: Codable, Equatable, Sendable {
     }
 
     /// Whether a member may take an external action (posting, outreach,
-    /// payments) for a project. Requires an approved request for that project.
+    /// payments) for a project. Requires an approved request for that project
+    /// that covers the action.
     public func authorizeExternal(_ permission: StudioPermission, project code: String,
                                   by member: StudioMember) -> AccessDecision {
-        let approved = approvals.contains { $0.projectCode == code && $0.state == .approved }
+        let approved = approvals.contains {
+            $0.projectCode == code && $0.state == .approved && $0.permits.contains(permission)
+        }
         return StudioAccessPolicy.check(member, permission, ownerApproved: approved)
     }
 }

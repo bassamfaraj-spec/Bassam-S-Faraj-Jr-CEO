@@ -331,6 +331,9 @@ private let viewer = StudioMember(name: "Observer", role: .viewer)
         #expect(portfolio.authorizeExternal(.publishExternally, project: "BRAND-01", by: owner).isAllowed)
         #expect(portfolio.authorizeExternal(.publishExternally, project: "OH-01", by: owner).isAllowed)
         #expect(!portfolio.authorizeExternal(.publishExternally, project: "OH-01", by: assistant).isAllowed)
+        // Publishing approvals never unlock payouts.
+        #expect(!portfolio.authorizeExternal(.moveMoney, project: "BRAND-01", by: owner).isAllowed)
+        #expect(!portfolio.authorizeExternal(.moveMoney, project: "OH-01", by: owner).isAllowed)
         // Projects with no approved review stay blocked.
         for code in ["MUS-01", "INV-01", "TV-01", "APP-01"] {
             #expect(!portfolio.authorizeExternal(.publishExternally, project: code, by: owner).isAllowed, "\(code)")

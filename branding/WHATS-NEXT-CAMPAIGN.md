@@ -15,8 +15,8 @@ This is the public plan from today to launch day. The control panels read the sa
 | When | Beat | Accounts | Format | Status | Next |
 |---|---|---|---|---|---|
 | Sun Dec 6, 2026 · 4:00 PM | **Going Beyond — coming soon** | Instagram @bassamanova · X @Bassam_AnovA | Image | Scheduled | Check that it is live on both |
-| Mon Dec 7, 2026 · 12:00 PM | **What's coming next — Reel** | Instagram @bassamanova · Threads @bassamanova · X @Bassam_AnovA | Reel (9:16 video) | Needs your press | Press Schedule in the post preview |
-| Tue Dec 8, 2026 · 12:00 PM | **What's coming next — Stories** | Instagram Stories @bassamanova | 6 story frames | Ready to post from the app | Post from the Instagram app; add the poll and countdown stickers |
+| Tue Dec 8, 2026 · 12:00 PM | **What's coming next — Stories** | Instagram Stories @bassamanova | 6 story frames | Ready to post from the app | Post from the Instagram app (the six images were sent to you Dec 9); add the poll and countdown stickers |
+| Wed Dec 9, 2026 · 12:00 PM | **What's coming next — Reel** | Instagram @bassamanova · Threads @bassamanova · X @Bassam_AnovA | Reel (9:16 video) | Needs your press | Press Schedule in the new post preview, set for today at noon. Close it instead if the Dec 7 Reel already went out |
 | Wed Dec 9, 2026 · 6:00 PM | **The monologue: what's coming next** | Instagram @bassamanova and @classybassy · Facebook classybassy | Reel / video, you on camera | Needs your recording | Record the 60-second script |
 | Thu Dec 10, 2026 · 12:00 PM | **Which orbit are you? (quiz)** | Instagram · Threads · X | Image + quiz link | Needs the page public | Publish the prelaunch page at a public address |
 | Sat Dec 12, 2026 · 11:00 AM | **ClassyBassy is open** | Instagram, X and Threads @classybassy · Facebook classybassy | Image | Needs account connected | Connect @classybassy, or post from the apps |
@@ -35,14 +35,14 @@ This is the public plan from today to launch day. The control panels read the sa
 ## What's ready now
 
 - **Reel:** `branding/media/whats-next-reel.mp4` (9:16, 20 seconds, silent; add a sound in the Instagram app).
-- **Stories:** six "What's coming next" frames and three ClassyBassy frames in `branding/media/stories/`.
+- **Stories:** six "What's coming next" frames and three ClassyBassy frames in `branding/media/stories/`. On the six, frame 4 (`whats-next-4-vote.png`) takes a poll sticker, "Which orbit first?", and frame 6 (`whats-next-6-follow.png`) a countdown sticker set to March 26, 2027.
 - **ClassyBassy:** feed image `branding/media/classybassy-launch-post.png` and the copy in `CLASSYBASSY-LAUNCH-KIT.md`.
 - **Monologue:** the script in `MONOLOGUE-WHATS-NEXT.md`.
 - **Answers:** `EOTHEVERSE-ANSWERS.md`, the source for the FAQ on the page and in the app.
 
 ## Needs Bassam
 
-1. Press Schedule on the Reel preview.
+1. Press Schedule on the new Reel preview (set for Wed Dec 9, 12:00 PM). If the Dec 7 Reel already went out, close the preview instead.
 2. Record the monologue.
 3. Connect or switch to @classybassy, or post from the apps.
 4. Publish the prelaunch page at a public address.
