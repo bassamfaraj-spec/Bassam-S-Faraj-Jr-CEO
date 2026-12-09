@@ -134,7 +134,7 @@ let networkHandoff: [(agent: String, task: String, state: String)] = [
     ("Studio Writer", "Answers: the Eotheverse, The Network Beyond, the six orbits and ten fan questions (page and app)", "done"),
     ("Studio Writer", "Bassam S Faraj Jr links on every document, the prelaunch page, the app and bsfj-studio links", "done"),
     ("Studio Designer", "What's coming next: six Stories and an 18-second Reel", "done"),
-    ("Social Agent", "What's coming next Reel, Instagram + Threads + X, Dec 7 12:00 PM ET", "needs owner (press Schedule)"),
+    ("Social Agent", "What's coming next Reel, Instagram + Threads + X, Dec 9 12:00 PM ET (moved from Dec 7)", "needs owner (press Schedule)"),
     ("Studio Writer", "Facebook and Instagram monologue: 60-second script, 30-second cut, captions", "needs owner (record it)"),
     ("Studio Designer", "ClassyBassy launch kit, feed image and three Stories", "done"),
     ("Social Agent", "Connect @classybassy, Facebook and LinkedIn for the next posts", "needs owner (sign-in)"),
