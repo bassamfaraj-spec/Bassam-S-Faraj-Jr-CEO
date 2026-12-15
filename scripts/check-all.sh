@@ -1,0 +1,139 @@
+#!/usr/bin/env bash
+#
+# check-all.sh: run every quality check over this repository, A to Z.
+#
+# Install the tools once with Homebrew (they are listed in the Brewfile):
+#   brew bundle
+# Then run, from anywhere inside the repository:
+#   ./scripts/check-all.sh
+#
+# Each check prints PASS, FAIL, or SKIP when its tool is not installed.
+# The script exits with status 0 only when no check fails.
+
+cd "$(git -C "$(dirname "$0")" rev-parse --show-toplevel)" || exit 2
+
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+
+passed=0
+failed=0
+skipped=0
+failed_names=""
+
+# Our own files only: the third-party .app bundles are not ours to edit.
+md_files=()
+while IFS= read -r -d '' f; do
+  md_files+=("$f")
+done < <(git ls-files -z -- '*.md' ':(exclude)*.app/**')
+
+swift_files=()
+while IFS= read -r -d '' f; do
+  swift_files+=("$f")
+done < <(git ls-files -z -- '*.swift' ':(exclude)*.app/**')
+
+check() {
+  name=$1
+  tool=$2
+  shift 2
+  printf '\n== %s (%s)\n' "$name" "$tool"
+  if ! command -v "$tool" >/dev/null 2>&1; then
+    echo "SKIP: $tool is not installed. Run: brew bundle"
+    skipped=$((skipped + 1))
+  elif "$@"; then
+    echo "PASS: $name"
+    passed=$((passed + 1))
+  else
+    echo "FAIL: $name"
+    failed=$((failed + 1))
+    failed_names="$failed_names $name;"
+  fi
+}
+
+markdown_style() {
+  markdownlint-cli2 "${md_files[@]}"
+}
+
+document_links() {
+  lychee --offline --no-progress --include-fragments "${md_files[@]}"
+}
+
+# Renders every Mermaid diagram the way GitHub would; a diagram that fails
+# here shows up on GitHub as an error box instead of a picture.
+# Drawing needs a browser: Google Chrome is used when it is installed.
+mermaid_diagrams() {
+  status=0
+  config=()
+  chrome="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+  if [ -z "${PUPPETEER_EXECUTABLE_PATH:-}" ] && [ -x "$chrome" ]; then
+    export PUPPETEER_EXECUTABLE_PATH="$chrome"
+  fi
+  if [ "$(id -u)" -eq 0 ]; then
+    # Chrome refuses to start as root without this (cloud containers only).
+    printf '{"args":["--no-sandbox"]}\n' >"$tmp/puppeteer.json"
+    config=(-p "$tmp/puppeteer.json")
+  fi
+  for f in "${md_files[@]}"; do
+    grep -q '^```mermaid' "$f" || continue
+    out="$tmp/$(printf '%s' "$f" | tr '/ ' '__')"
+    if mmdc -q -e svg -i "$f" -o "$out.md" "${config[@]}" >"$out.log" 2>&1; then
+      echo "ok     $f"
+    elif grep -q 'Could not find' "$out.log"; then
+      version=$(sed -n 's/.*Could not find chrome-headless-shell (ver\. \([0-9.]*\)).*/\1/p' "$out.log")
+      echo "No browser found to draw the diagrams. Install Google Chrome, or run once:"
+      echo "  npx @puppeteer/browsers install chrome-headless-shell@${version:-stable} --path \"\$HOME/.cache/puppeteer\""
+      return 1
+    else
+      echo "error  $f"
+      sed 's/^/       /' "$out.log"
+      status=1
+    fi
+  done
+  return $status
+}
+
+spelling() {
+  typos --exclude '*.app'
+}
+
+secrets() {
+  gitleaks git --no-banner --redact
+}
+
+# Fails when anything reaches three stars (***) on git-sizer's level-of-concern
+# scale, such as very large files that every clone of the repository downloads.
+repository_size() {
+  report=$(git-sizer --no-progress --threshold=3) || return 1
+  echo "$report"
+  case $report in
+    *"No problems above the current threshold"*) return 0 ;;
+    *) return 1 ;;
+  esac
+}
+
+swift_format() {
+  swiftformat --lint "${swift_files[@]}"
+}
+
+swift_lint() {
+  swiftlint lint --quiet --strict "${swift_files[@]}"
+}
+
+shell_scripts() {
+  shellcheck scripts/*.sh
+}
+
+check "Markdown style" markdownlint-cli2 markdown_style
+check "Links between documents" lychee document_links
+check "Mermaid diagrams" mmdc mermaid_diagrams
+check "Spelling" typos spelling
+check "Secrets in git history" gitleaks secrets
+check "Repository size" git-sizer repository_size
+check "Swift formatting" swiftformat swift_format
+check "Swift lint" swiftlint swift_lint
+check "Shell scripts" shellcheck shell_scripts
+
+printf '\n== Summary: %d passed, %d failed, %d skipped\n' "$passed" "$failed" "$skipped"
+if [ "$failed" -gt 0 ]; then
+  echo "Failed:$failed_names"
+  exit 1
+fi
