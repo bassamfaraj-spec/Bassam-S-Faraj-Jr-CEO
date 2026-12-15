@@ -136,6 +136,14 @@ private let viewer = StudioMember(name: "Observer", role: .viewer)
         #expect(briefing.overdueCount == 1)
     }
 
+    @Test func dueSoonListsEveryActiveTaskDueWithinTwoDays() throws {
+        var ws = try workspace()
+        #expect(ws.dueSoon(at: start).map(\.id) == ["D", "C", "A", "E"])
+        try ws.complete("D", by: owner.name, at: start)
+        #expect(ws.dueSoon(at: start).map(\.id) == ["C", "A", "E"])
+        #expect(ws.dueSoon(at: start, within: 6 * 86_400).map(\.id) == ["B", "C", "A", "E"])
+    }
+
     @Test func emptyBriefingExplainsItself() {
         let briefing = ExecutiveWorkspace(members: [owner]).briefing(at: start)
         guard case .empty(let message) = briefing.state else { Issue.record("expected empty state"); return }

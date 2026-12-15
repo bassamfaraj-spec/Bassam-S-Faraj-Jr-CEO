@@ -271,7 +271,7 @@ func printSnapshot() throws {
     let snapshot = Snapshot(
         generatedAt: iso.string(from: now),
         owner: owner.name,
-        today: briefing.topActions.map {
+        today: workspace.dueSoon(at: now).map {
             Snapshot.Action(id: $0.id, title: $0.title, owner: $0.owner, due: dayOnly.string(from: $0.deadline),
                             priority: "\($0.priority)", nextStep: $0.nextStep)
         },

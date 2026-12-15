@@ -126,22 +126,32 @@ public struct ExecutiveWorkspace: Codable, Equatable, Sendable {
 
     // MARK: Morning review
 
-    /// The three most important active actions: highest priority first, then
-    /// the earliest deadline. Overdue items are reported separately.
-    public func briefing(at now: Date = Date(), limit: Int = 3) -> DailyBriefing {
-        let active = items.filter { $0.status.isActive }
-        let ranked = active.sorted {
+    /// Active actions, highest priority first, then the earliest deadline.
+    private var ranked: [ActionItem] {
+        items.filter { $0.status.isActive }.sorted {
             if $0.priority != $1.priority { return $0.priority > $1.priority }
             if $0.deadline != $1.deadline { return $0.deadline < $1.deadline }
             return $0.id < $1.id
         }
+    }
+
+    /// The three most important active actions: highest priority first, then
+    /// the earliest deadline. Overdue items are reported separately.
+    public func briefing(at now: Date = Date(), limit: Int = 3) -> DailyBriefing {
+        let ranked = self.ranked
         let state: DailyBriefing.State = ranked.isEmpty
             ? .empty(message: "Nothing is waiting on you. Add an action or check back after your team reports in.")
             : .ready
         return DailyBriefing(state: state,
                              topActions: Array(ranked.prefix(limit)),
-                             overdueCount: active.filter { $0.isOverdue(at: now) }.count,
+                             overdueCount: ranked.filter { $0.isOverdue(at: now) }.count,
                              awaitingDecision: ranked.filter { $0.status == .awaitingDecision })
+    }
+
+    /// Every active action due within `window` of `now`, overdue ones included,
+    /// in briefing order: the dashboard's "Due within two days" list.
+    public func dueSoon(at now: Date = Date(), within window: TimeInterval = 2 * 86_400) -> [ActionItem] {
+        ranked.filter { $0.deadline <= now.addingTimeInterval(window) }
     }
 
     // MARK: Changes
