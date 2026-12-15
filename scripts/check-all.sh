@@ -12,6 +12,14 @@
 
 cd "$(git -C "$(dirname "$0")" rev-parse --show-toplevel)" || exit 2
 
+# Find Homebrew's tools even when the shell is not set up for Homebrew
+# (Linux, Intel Macs, Apple silicon Macs).
+for brew_bin in /home/linuxbrew/.linuxbrew/bin /usr/local/bin /opt/homebrew/bin; do
+  if [ -x "$brew_bin/brew" ]; then
+    PATH="$brew_bin:$PATH"
+  fi
+done
+
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
@@ -59,14 +67,16 @@ document_links() {
 
 # Renders every Mermaid diagram the way GitHub would; a diagram that fails
 # here shows up on GitHub as an error box instead of a picture.
-# Drawing needs a browser: Google Chrome is used when it is installed.
+# Drawing needs a browser: Google Chrome on a Mac, or the Chromium that
+# Claude Code cloud machines provide.
 mermaid_diagrams() {
   status=0
   config=()
-  chrome="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-  if [ -z "${PUPPETEER_EXECUTABLE_PATH:-}" ] && [ -x "$chrome" ]; then
-    export PUPPETEER_EXECUTABLE_PATH="$chrome"
-  fi
+  for browser in "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" /opt/pw-browsers/chromium; do
+    if [ -z "${PUPPETEER_EXECUTABLE_PATH:-}" ] && [ -f "$browser" ] && [ -x "$browser" ]; then
+      export PUPPETEER_EXECUTABLE_PATH="$browser"
+    fi
+  done
   if [ "$(id -u)" -eq 0 ]; then
     # Chrome refuses to start as root without this (cloud containers only).
     printf '{"args":["--no-sandbox"]}\n' >"$tmp/puppeteer.json"
