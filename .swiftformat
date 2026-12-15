@@ -1,0 +1,4 @@
+# SwiftFormat settings. Format every Swift file with: swiftformat .
+--swift-version 6.0
+--language-mode 5
+--import-grouping testable-last

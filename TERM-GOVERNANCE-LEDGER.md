@@ -28,6 +28,7 @@ Every candidate term must start with one canonical entry:
 ## 3) Ledger record format (for admissible terms)
 
 Admitted records must include:
+
 - Term ID
 - Status
 - Legal basis
@@ -38,6 +39,7 @@ Admitted records must include:
 ## 4) Controlled rollout mapping
 
 After admissibility:
+
 1. Update term registry/dictionary.
 2. Map the term into workflow/rules.
 3. Add an audit-trail entry for every touched system location.
@@ -58,6 +60,7 @@ After admissibility:
 ## 7) Auto-remediation rules
 
 If any check fails:
+
 1. Set status to `HOLD`.
 2. Flag owner.
 3. Require correction package.
@@ -66,6 +69,7 @@ If any check fails:
 ## 8) Finalization and monitoring
 
 When all checks pass:
+
 1. Mark status `APPROVED`.
 2. Lock record version.
 3. Schedule periodic revalidation.
