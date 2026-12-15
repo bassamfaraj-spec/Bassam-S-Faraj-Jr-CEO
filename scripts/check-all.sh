@@ -127,7 +127,12 @@ swift_format() {
   swiftformat --lint "${swift_files[@]}"
 }
 
+# On Linux, SwiftLint needs SourceKit from a Swift toolchain. It finds one next
+# to `swift` on PATH; this also finds the one the cloud environment puts in /opt/swift.
 swift_lint() {
+  if [ -z "${LINUX_SOURCEKIT_LIB_PATH:-}" ] && [ -f /opt/swift/usr/lib/libsourcekitdInProc.so ]; then
+    export LINUX_SOURCEKIT_LIB_PATH=/opt/swift/usr/lib
+  fi
   swiftlint lint --quiet --strict "${swift_files[@]}"
 }
 
