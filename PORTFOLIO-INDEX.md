@@ -12,6 +12,8 @@ This index links the planning and design artifacts prepared October 1, 2026. Eac
 | [ROADMAP.md](./ROADMAP.md) | Phased roadmap and Gantt view tied to the Master Work Register's execution order |
 | [BLUEPRINTS.md](./BLUEPRINTS.md) | Technical blueprint of the `ExecutiveWorkflowCore` Swift package and its modules |
 | [TERM-GOVERNANCE-LEDGER.md](./TERM-GOVERNANCE-LEDGER.md) | Canonical term succession flow, admissibility checks, rollout mapping, and ledger/audit trail records |
+| [BSFJ-STUDIO-CARRYOVER.md](./BSFJ-STUDIO-CARRYOVER.md) | BSFJ Studio status snapshot: projects, pending approvals, carryover backlog, and guardrails |
+| [BSFJ-STUDIO-P0-AUDIT.md](./BSFJ-STUDIO-P0-AUDIT.md) | BSFJ Studio launch-blocker audit, QA checkpoints, and cost/revenue worksheet scaffold |
 
 ## Related existing records
 
