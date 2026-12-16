@@ -20,7 +20,7 @@ This is the public plan from today to launch day. The control panels read the sa
 | Thu Dec 10, 2026 · 12:00 PM | **Which orbit are you? (quiz)** | Instagram · Threads · X | Image + quiz link | Needs the page public | Publish the prelaunch page at a public address |
 | Sat Dec 12, 2026 · 11:00 AM | **ClassyBassy is open** | Instagram, X and Threads @classybassy · Facebook classybassy | Image | Needs account connected | Connect @classybassy, or post from the apps |
 | Sun Dec 13, 2026 · 11:00 AM | **ClassyBassy — launch Stories** | Instagram Stories @classybassy | 3 story frames | Ready to post from the app | Post from the Instagram app signed in as @classybassy |
-| Wed Dec 16, 2026 · 12:00 PM | **What's coming next — Reel** | Instagram @bassamanova · Threads @bassamanova · X @Bassam_AnovA | Reel (9:16 video) | Needs your press | Press Schedule in the post preview, set for Dec 16 at noon. The Reel is silent; to add music, post it from the Instagram app instead |
+| Wed Dec 16, 2026 · 12:00 PM | **What's coming next — Reel** | Instagram @bassamanova · Threads @bassamanova · X @Bassam_AnovA | Reel (9:16 video) | Done on Instagram | Live on Instagram since 6:07 AM ET Dec 16: https://www.instagram.com/reel/DhAdVgNsOjd/ Threads and X were not posted |
 | Wed Dec 16, 2026 · 12:00 PM | **Orbit spotlight: Echo Frequency** | Instagram · Threads · X | Carousel | Draft | Choose a 30-second preview from the song in progress |
 | Wed Dec 23, 2026 · 12:00 PM | **Orbit spotlight: Metasphere** | Instagram · Threads · X | Carousel | Draft | Logline and key art for the first series |
 | Wed Dec 30, 2026 · 12:00 PM | **Orbit spotlight: NovaLatch** | Instagram · Threads · X | Carousel | Draft | The problem it solves only, no technical detail before the patent decision (FAR-029) |
@@ -42,7 +42,7 @@ This is the public plan from today to launch day. The control panels read the sa
 
 ## Needs Bassam
 
-1. Press Schedule on the Reel preview (set for Wed Dec 16, 12:00 PM). For music, post it from the Instagram app instead.
+1. The Reel is live on Instagram (https://www.instagram.com/reel/DhAdVgNsOjd/). Say if you want it on Threads and X too.
 2. Record the monologue.
 3. Connect or switch to @classybassy, or post from the apps.
 4. Publish the prelaunch page at a public address.
