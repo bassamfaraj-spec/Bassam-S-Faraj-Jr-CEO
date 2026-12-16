@@ -192,7 +192,19 @@ extension StudioPortfolio {
         (9, true, "2026-12-06T23:24:00Z"), // OH-01 Initiative Public Launch Review, approved by the owner in chat
     ]
 
-    /// The carryover portfolio with every recorded owner decision applied.
+    /// Tasks the owner has started, replayed through `setTask` so each start is
+    /// checked and written to the ledger. On Dec 16 the owner asked for the
+    /// flagship products to start together: one task in each project.
+    public static let ownerStarts: [(task: Int, on: String)] = [
+        (13, "2026-12-16T09:50:00Z"), // APP-01 P0.1 launch-blocker checklist
+        (18, "2026-12-16T09:50:00Z"), // MUS-01 P1.3 metadata and rights-readiness checklist
+        (20, "2026-12-16T09:50:00Z"), // INV-01 P2.1 prior-art and market-research plan
+        (24, "2026-12-16T09:50:00Z"), // TV-01 P3.2 production schedule and budget template
+        (32, "2026-12-16T09:50:00Z"), // BRAND-01 B0.6 platform integration and publishing prerequisites
+        (33, "2026-12-16T09:50:00Z"), // OH-01 O0.1 executive brief with evidence gaps
+    ]
+
+    /// The carryover portfolio with every recorded owner decision and start applied.
     public static var current: StudioPortfolio {
         var portfolio = carryover
         let owner = StudioMember(name: ExecutiveWorkflowCore.owner, role: .owner)
@@ -200,6 +212,9 @@ extension StudioPortfolio {
         for decision in ownerDecisions {
             try? portfolio.decide(approval: decision.approval, approve: decision.approve, by: owner,
                                   at: iso.date(from: decision.on) ?? Date())
+        }
+        for start in ownerStarts {
+            try? portfolio.setTask(start.task, to: .inProgress, by: owner, at: iso.date(from: start.on) ?? Date())
         }
         return portfolio
     }

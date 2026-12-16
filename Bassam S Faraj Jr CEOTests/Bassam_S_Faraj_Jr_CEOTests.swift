@@ -329,11 +329,21 @@ private let viewer = StudioMember(name: "Observer", role: .viewer)
 }
 
 @Suite struct OwnerDecisionTests {
+    @Test func theFlagshipProductsStartedTogether() {
+        let portfolio = StudioPortfolio.current
+        // One task in progress in every project, each start ledgered after the approvals.
+        for project in portfolio.projects {
+            #expect(portfolio.tasks(for: project.code, state: .inProgress).count == 1, "\(project.code)")
+        }
+        #expect(portfolio.ledger.entries.dropFirst(2).map(\.action)
+                == Array(repeating: "task inProgress", count: StudioPortfolio.ownerStarts.count))
+    }
+
     @Test func approvalsUnblockOnlyTheirOwnProjects() {
         let portfolio = StudioPortfolio.current
         let owner = StudioMember(name: ExecutiveWorkflowCore.owner, role: .owner)
         #expect(portfolio.pendingApprovals.isEmpty)
-        #expect(portfolio.ledger.entries.count == 2)
+        #expect(portfolio.ledger.entries.prefix(2).map(\.action) == ["approval granted", "approval granted"])
         #expect(portfolio.ledger.verify() == .intact)
         // #8 cleared BRAND-01 and #9 cleared OH-01, for the owner only.
         #expect(portfolio.authorizeExternal(.publishExternally, project: "BRAND-01", by: owner).isAllowed)

@@ -51,7 +51,7 @@ func todaysWorkspace() throws -> ExecutiveWorkspace {
     // Due dates pinned on 2026-12-09 to the dates the 2026-12-08 briefing showed.
     let starters: [(String, String, String, String, ActionPriority)] = [
         ("FAR-019", "Prove the Time Machine backup on the Toshiba drive", "2026-12-09", "Run scripts/mac/backup-check.sh on the MacBook Air", .critical),
-        ("APP-01-P0.1", "Close the Studio launch-blocker checklist", "2026-12-10", "Sign-in model done; next, the contacts and consent model", .critical),
+        ("APP-01-P0.1", "Close the Studio launch-blocker checklist", "2026-12-10", "Sign-in and consent models done; next, the social adapters behind approval gates", .critical),
         ("BRAND-01-B0", "Next Going Beyond posts", "2026-12-10", "Connect @classybassy, Facebook and LinkedIn", .high),
         ("OH-01-O0.1", "Prepare the Ohio Silicon State Initiative executive brief", "2026-12-15", "List the evidence behind each claim before any public copy", .high),
         ("MUS-01-1", "Finalize Echo Frequency vocal recording", "2026-12-15", "Book the vocal session", .medium),
@@ -141,6 +141,8 @@ let networkHandoff: [(agent: String, task: String, state: String)] = [
     ("Studio Designer", "Stories and Reels from your own photos", "needs owner (send photos)"),
     ("Studio Assistant", "Bassam morning run: tests, briefing, panels refresh, post check", "daily 6:13 AM ET"),
     ("Studio Engineer", "Signing: team M86Q5S763K set in the app package", "done"),
+    ("Studio Engineer", "Contacts and consent model: launch blocker 2 of 5", "done"),
+    ("Studio Agents", "All six flagship products started together, one task each (Dec 16)", "in progress"),
     ("Studio Engineer", "TestFlight beta for fans before 3.26.27", "needs App Store Connect (paid Apple Developer Program)"),
 ]
 
@@ -205,7 +207,7 @@ func printRegister(_ args: [String]) throws {
 struct Snapshot: Encodable {
     struct Action: Encodable { let id, title, owner, due, priority, nextStep: String }
     struct Approval: Encodable { let id: Int; let project, title, state: String; let decidedBy: String? }
-    struct Project: Encodable { let code, title, status, priority, lane: String; let openTasks: Int }
+    struct Project: Encodable { let code, title, status, priority, lane: String; let openTasks: Int; let now: String }
     struct Record: Encodable {
         let id, name, state, gate, phase, source, sourceDate: String
         let priority: Int
@@ -282,7 +284,8 @@ func printSnapshot() throws {
         },
         projects: portfolio.projects.map {
             Snapshot.Project(code: $0.code, title: $0.title, status: $0.status, priority: "\($0.priority)", lane: $0.lane,
-                             openTasks: portfolio.tasks(for: $0.code, state: .pending).count)
+                             openTasks: portfolio.tasks(for: $0.code).filter { $0.state != .done }.count,
+                             now: portfolio.tasks(for: $0.code, state: .inProgress).map(\.title).joined(separator: "; "))
         },
         register: register,
         registerProblem: problem,
