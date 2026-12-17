@@ -36,7 +36,7 @@ All six gates must pass, and you keep the evidence for each. A build that compil
 ## 3. Set up the MacBook Air
 
 1. Install Xcode from the App Store and open it once so it installs its components. To check, run `swift --version` in Terminal.
-2. Get the code. Sign in to GitHub when asked; once the repository is private, it asks every time.
+2. Get the code. While the repository is public, no sign-in is needed. Once it's private, git won't accept your GitHub password, so sign in with the GitHub CLI first: install it from cli.github.com, run `gh auth login`, choose HTTPS, and answer yes when it asks to authenticate Git. Git remembers the sign-in after that.
 
    ```bash
    git clone https://github.com/bassamfaraj-spec/Bassam-S-Faraj-Jr-CEO.git ~/Developer/Bassam-S-Faraj-Jr-CEO
