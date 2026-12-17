@@ -55,7 +55,7 @@ func todaysWorkspace() throws -> ExecutiveWorkspace {
     // Due dates pinned on 2026-12-09 to the dates the 2026-12-08 briefing showed.
     let starters: [(String, String, String, String, ActionPriority)] = [
         ("FAR-019", "Prove the Time Machine backup on the Toshiba drive", "2026-12-09", "Run scripts/mac/backup-check.sh on the MacBook Air", .critical),
-        ("APP-01-P0.1", "Close the Studio launch-blocker checklist", "2026-12-10", "Sign-in, consent and posting-gate models done; next, the OH-01 interest form with consent", .critical),
+        ("APP-01-P0.1", "Close the Studio launch-blocker checklist", "2026-12-10", "Sign-in, consent, posting-gate and interest-form models done; next, the deployment runbook", .critical),
         ("BRAND-01-B0", "Next Going Beyond posts", "2026-12-10", "Connect @classybassy, Facebook and LinkedIn", .high),
         ("OH-01-O0.1", "Prepare the Ohio Silicon State Initiative executive brief", "2026-12-15", "Brief and evidence table done Dec 16; review them, then choose an Ohio attorney for the O0.2 review packet", .high),
         ("MUS-01-1", "Finalize Echo Frequency vocal recording", "2026-12-15", "Book the vocal session", .medium),
@@ -148,6 +148,8 @@ let networkHandoff: [(agent: String, task: String, state: String)] = [
     ("Studio Engineer", "Contacts and consent model: launch blocker 2 of 5", "done"),
     ("Studio Engineer", "Posting gate: every post waits for your signed-in approval of that exact post (launch blocker 3 of 5)", "done"),
     ("Studio Writer", "OH-01 legal, public-sector and political-separation review packet for an Ohio attorney (O0.2)", "needs owner (choose the attorney)"),
+    ("Studio Engineer", "OH-01 interest form: privacy notice, consent logging, review, withdrawal and deletion (launch blocker 4 of 5)", "done (closed until counsel reviews the notice)"),
+    ("Studio Writer", "OH-01 interest form wording and privacy notice, draft for counsel (O1.4)", "needs owner (send it to the attorney)"),
     ("Studio Agents", "All six flagship products started together, one task each (Dec 16)", "in progress"),
     ("Studio Engineer", "TestFlight beta for fans before 3.26.27", "needs App Store Connect (paid Apple Developer Program)"),
 ]

@@ -149,6 +149,16 @@ public struct ContactBook: Codable, Equatable, Sendable {
                       at: now)
     }
 
+    /// Deletes a contact and everything held about them, on request or when
+    /// their data's retention period ends. The ledger keeps only that it happened.
+    public mutating func erase(_ id: String, by member: StudioMember, at now: Date = Date()) throws {
+        guard StudioAccessPolicy.check(member, .prepareDraft).isAllowed else {
+            throw WorkflowError.notAuthorized("\(member.name) cannot delete contacts")
+        }
+        contacts.remove(at: try index(of: id))
+        ledger.record(actor: member.name, action: "contact erased", subject: "contact-\(id)", at: now)
+    }
+
     /// The check before any one-to-one message: the contact is approved and
     /// holds a live consent for this purpose on this channel.
     public func mayContact(_ id: String, for purpose: ConsentPurpose, on channel: ContactChannel,

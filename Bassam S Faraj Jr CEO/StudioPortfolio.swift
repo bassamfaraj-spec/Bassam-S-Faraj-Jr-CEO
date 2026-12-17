@@ -203,6 +203,7 @@ extension StudioPortfolio {
         (32, "2026-12-16T09:50:00Z"), // BRAND-01 B0.6 platform integration and publishing prerequisites
         (33, "2026-12-16T09:50:00Z"), // OH-01 O0.1 executive brief with evidence gaps
         (34, "2026-12-17T06:58:00Z"), // OH-01 O0.2 legal structure, public-sector path, political separation
+        (38, "2026-12-17T07:37:00Z"), // OH-01 O1.4 opt-in talent/partner expression-of-interest workflow
     ]
 
     /// The carryover portfolio with every recorded owner decision and start applied.

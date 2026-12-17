@@ -338,8 +338,8 @@ private let viewer = StudioMember(name: "Observer", role: .viewer)
         for project in portfolio.projects {
             #expect(!portfolio.tasks(for: project.code, state: .inProgress).isEmpty, "\(project.code)")
         }
-        // Dec 17: the owner started the OH-01 legal review (O0.2) next to the brief.
-        #expect(portfolio.tasks(for: "OH-01", state: .inProgress).map(\.id) == [33, 34])
+        // Dec 17: the owner started the OH-01 legal review (O0.2) and the interest workflow (O1.4).
+        #expect(portfolio.tasks(for: "OH-01", state: .inProgress).map(\.id) == [33, 34, 38])
         // Each start is ledgered after the two approvals.
         #expect(portfolio.ledger.entries.dropFirst(2).map(\.action)
                 == Array(repeating: "task inProgress", count: StudioPortfolio.ownerStarts.count))
