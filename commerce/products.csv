@@ -1,0 +1,26 @@
+sku,name,family,item_type,description,draft_price_range_usd,price_usd,proposed_tier,channels,next_gate,status
+OFFER-PPSC,Personal Phone Security Check,Phone Security Cascade offer,Service,"Carrier lock checklist, iPhone and Mac checklist, emergency calling plan",0-99,,Paid,Stripe; Shopify; QuickBooks,B - assemble kit,draft
+OFFER-EPS,Evidence Packet Setup,Phone Security Cascade offer,Service,"Timeline template, evidence index, complaint tracker, support-call script",99-499,,Paid,Stripe; Shopify; QuickBooks,B - build templates,draft
+OFFER-SBMAH,Small Business Mobile Account Hardening,Phone Security Cascade offer,Service,"Staff training, carrier lock policy, MFA upgrade plan, incident playbook",499-2500,,Paid,Stripe; QuickBooks invoice,B - assemble curriculum,draft
+OFFER-TSTL,Telecom Security Training License,Phone Security Cascade offer,NonInventory,"Training deck, quizzes, facilitator notes, update log",TBD,,Paid,Stripe; QuickBooks invoice,D - legal review of curriculum,draft
+PSC-002,BassamDM Personal Security Dashboard,Phone Security Cascade,NonInventory,"Local dashboard over device, account and incident registers; never stores passwords",TBD,,Paid,App Store,B - SwiftUI MVP,draft
+PSC-004,eSIM Transition Training Kit,Phone Security Cascade,NonInventory,"Training deck, glossary, device notes, carrier setup worksheet",0,0,Free,Website; Shopify free download,B - assemble kit,draft
+PSC-005,Emergency Calling Resilience Pack,Phone Security Cascade,NonInventory,"Backup emergency-calling plan, wallet card, location-first script, trusted-contact checklist",0,0,Free,Website; Shopify free download,B - assemble pack,draft
+CJO-001,Cellular Justice OS,Phone Security Cascade,NonInventory,Public call-to-action for telecom security and accountability protocols,0,0,Free,Website,D - legal review,draft
+KP-ARI-STARTER,AR Infusion Starter,Keelport membership,Service,"Monthly membership: launch documents, assistant actions, safety gates, help guides",TBD monthly,,Paid monthly,App Store Connect; Stripe for web,"C - App Store Connect key, product ID, price",draft
+KP-ARI-MEDREV,AR Infusion Medical Review,Keelport membership,Service,Monthly membership: study-ready packets that separate product ideas from clinical claims,TBD monthly,,Paid monthly,App Store Connect; Stripe for web,D - licensed medical and legal review,draft
+KP-ARI-ENT,AR Infusion Enterprise Cascade,Keelport membership,Service,"Monthly membership: release ladder, MCP routing packet, automation checklist, hardware gates",TBD monthly,,Paid monthly,App Store Connect; Stripe for web,"C - App Store Connect key, product ID, price",draft
+KP-MCP,Keelport MCP Server,Keelport lineup,Service,"Coordination backbone for release packets, channel routing and audit trails",TBD,,Paid enterprise,QuickBooks invoice,B - no implementation,draft
+KP-MSB,AR Infusion Medical Study Board,Keelport lineup,Service,Non-diagnostic study packets for qualified medical reviewers,TBD,,Paid enterprise,QuickBooks invoice,D - licensed medical review,draft
+KP-FHWR,Family Health and Wellness Relay,Keelport lineup,Service,"Routes reviewed education, wellness and care-navigation content",TBD,,Paid enterprise,QuickBooks invoice,D - content review,draft
+KP-MCS,Media Commerce Studio,Keelport lineup,Service,"Routes music, film and brand content through rights, claims and safety review",TBD,,Paid,QuickBooks invoice,B - no implementation,draft
+KP-AWHR,Adult Wellness and Harm Reduction Safety Desk,Keelport lineup,Service,"Age-gated, consent-aware review paths for adult-wellness and harm-reduction topics",TBD,,Paid enterprise,QuickBooks invoice,"D - legal, age-gating and safety review",draft
+APP-01,BSFJ Studio OS,Core platform,NonInventory,"Command center for projects, agents, approvals and demo finance with a two-step payout gate",TBD,,Owner decides,Self-hosted or hosted,C - Stripe test key and Plaid sandbox keys,draft
+APP-PHX,Phoenix Hovan app,Core platform,NonInventory,"Assistant, billing, branded documents, team export, media pipeline, Keelport generators",TBD,,Paid,App Store,"B - fix branding type, restore Gameplan, Xcode build",draft
+MUS-01,Echo Frequency,Studio music,NonInventory,Original song in production,TBD,,Paid,Music distributor,"B - recording, mix and master",draft
+PH-NEON,Neon Echo,PhoneixHovaN,NonInventory,"Synthwave/alt-pop song with lyrics, chords and production notes",0,0,Free (MIT),GitHub; website,Z - released,released
+PH-COPPER,Copper Comet,PhoneixHovaN,NonInventory,About 9-minute short-film screenplay,0,0,Free (MIT),GitHub; website,Z - released,released
+PH-GLASS,Glass Horizon,PhoneixHovaN,NonInventory,Generative art script that renders seeded SVG artworks,0,0,Free (MIT),GitHub; website,Z - released,released
+PH-SILENT,Silent Static,PhoneixHovaN,NonInventory,Randomized codename and creative-brief CLI,0,0,Free (MIT),GitHub; PyPI later,Z - released,released
+PH-WILD,Wild Marathon,PhoneixHovaN,NonInventory,Invented team sport with a full rulebook,0,0,Free (MIT),GitHub; website,Z - released,released
+AMB-001,"Amber Bloom (candidate name, HOLD)",New,NonInventory,Mac System Data review and offload to an external drive and cloud storage,TBD,,"Free scan, paid automation",Website; Mac App Store later,A - Mac access,concept
