@@ -331,10 +331,16 @@ private let viewer = StudioMember(name: "Observer", role: .viewer)
 @Suite struct OwnerDecisionTests {
     @Test func theFlagshipProductsStartedTogether() {
         let portfolio = StudioPortfolio.current
-        // One task in progress in every project, each start ledgered after the approvals.
+        // On Dec 16 one task started in every project; later starts follow it.
+        let dec16 = StudioPortfolio.ownerStarts.filter { $0.on.hasPrefix("2026-12-16") }.map(\.task)
+        let projects = dec16.compactMap { id in portfolio.tasks.first { $0.id == id }?.projectCode }
+        #expect(projects.sorted() == portfolio.projects.map(\.code).sorted())
         for project in portfolio.projects {
-            #expect(portfolio.tasks(for: project.code, state: .inProgress).count == 1, "\(project.code)")
+            #expect(!portfolio.tasks(for: project.code, state: .inProgress).isEmpty, "\(project.code)")
         }
+        // Dec 17: the owner started the OH-01 legal review (O0.2) next to the brief.
+        #expect(portfolio.tasks(for: "OH-01", state: .inProgress).map(\.id) == [33, 34])
+        // Each start is ledgered after the two approvals.
         #expect(portfolio.ledger.entries.dropFirst(2).map(\.action)
                 == Array(repeating: "task inProgress", count: StudioPortfolio.ownerStarts.count))
     }

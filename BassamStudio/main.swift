@@ -23,6 +23,10 @@ Usage:
                                 Faraj Release Desk work register (from work_register.json)
   bsfj-studio snapshot          Every panel as one JSON document, for the control-panel dashboard
   bsfj-studio links             Bassam S Faraj Jr's public links, the fan questions and their answers
+  bsfj-studio post-check [--to instagram,threads,x] [--video SECONDS | --image] [caption]
+                                Check a caption against each platform's limits and the studio's rules
+                                on claims and personal data (reads the caption from standard input if
+                                none is given). Checking posts nothing.
 """
 
 let owner = StudioMember(name: ExecutiveWorkflowCore.owner, role: .owner)
@@ -51,9 +55,9 @@ func todaysWorkspace() throws -> ExecutiveWorkspace {
     // Due dates pinned on 2026-12-09 to the dates the 2026-12-08 briefing showed.
     let starters: [(String, String, String, String, ActionPriority)] = [
         ("FAR-019", "Prove the Time Machine backup on the Toshiba drive", "2026-12-09", "Run scripts/mac/backup-check.sh on the MacBook Air", .critical),
-        ("APP-01-P0.1", "Close the Studio launch-blocker checklist", "2026-12-10", "Sign-in and consent models done; next, the social adapters behind approval gates", .critical),
+        ("APP-01-P0.1", "Close the Studio launch-blocker checklist", "2026-12-10", "Sign-in, consent and posting-gate models done; next, the OH-01 interest form with consent", .critical),
         ("BRAND-01-B0", "Next Going Beyond posts", "2026-12-10", "Connect @classybassy, Facebook and LinkedIn", .high),
-        ("OH-01-O0.1", "Prepare the Ohio Silicon State Initiative executive brief", "2026-12-15", "List the evidence behind each claim before any public copy", .high),
+        ("OH-01-O0.1", "Prepare the Ohio Silicon State Initiative executive brief", "2026-12-15", "Brief and evidence table done Dec 16; review them, then choose an Ohio attorney for the O0.2 review packet", .high),
         ("MUS-01-1", "Finalize Echo Frequency vocal recording", "2026-12-15", "Book the vocal session", .medium),
         ("INV-01-4", "NovaLatch prior-art search", "2026-12-18", "Write the search plan", .medium),
     ]
@@ -142,6 +146,8 @@ let networkHandoff: [(agent: String, task: String, state: String)] = [
     ("Studio Assistant", "Bassam morning run: tests, briefing, panels refresh, post check", "daily 6:13 AM ET"),
     ("Studio Engineer", "Signing: team M86Q5S763K set in the app package", "done"),
     ("Studio Engineer", "Contacts and consent model: launch blocker 2 of 5", "done"),
+    ("Studio Engineer", "Posting gate: every post waits for your signed-in approval of that exact post (launch blocker 3 of 5)", "done"),
+    ("Studio Writer", "OH-01 legal, public-sector and political-separation review packet for an Ohio attorney (O0.2)", "needs owner (choose the attorney)"),
     ("Studio Agents", "All six flagship products started together, one task each (Dec 16)", "in progress"),
     ("Studio Engineer", "TestFlight beta for fans before 3.26.27", "needs App Store Connect (paid Apple Developer Program)"),
 ]
@@ -199,6 +205,54 @@ func printRegister(_ args: [String]) throws {
             }
         }
         print("")
+    }
+}
+
+/// Checks a caption the way the posting gate will, before any preview opens.
+func printPostCheck(_ args: [String]) {
+    var platforms: [SocialPlatform] = [.instagram, .threads, .x]
+    var media: [SocialMedia] = []
+    var words: [String] = []
+    var i = 0
+    while i < args.count {
+        switch args[i] {
+        case "--to" where i + 1 < args.count:
+            platforms = args[i + 1].split(separator: ",").compactMap { name in
+                SocialPlatform.allCases.first { $0.rawValue.lowercased() == name.lowercased() }
+            }
+            i += 2
+        case "--video" where i + 1 < args.count:
+            media = [SocialMedia(kind: .video, reference: "video", seconds: Double(args[i + 1]))]
+            i += 2
+        case "--image":
+            media = [SocialMedia(kind: .image, reference: "image")]
+            i += 1
+        default:
+            words.append(args[i])
+            i += 1
+        }
+    }
+    var caption = words.joined(separator: " ")
+    if caption.isEmpty {
+        caption = String(decoding: FileHandle.standardInput.readDataToEndOfFile(), as: UTF8.self)
+            .trimmingCharacters(in: .newlines)
+    }
+    let desk = SocialDesk(publicContacts: [Eotheverse.businessEmail])
+    let content = PostContent(caption: caption, media: media, targets: platforms.map { SocialTarget($0, "account") })
+    for platform in platforms {
+        let rules = PlatformRules.of(platform)
+        let tags = rules.maxHashtags.map { " · \(PlatformRules.hashtags(in: caption)) of \($0) hashtags" } ?? ""
+        print("\(platform.rawValue.padding(toLength: 10, withPad: " ", startingAt: 0)) "
+              + "\(PlatformRules.length(of: caption, on: platform)) of \(rules.maxCaption) characters\(tags)")
+    }
+    let claims = ClaimCheck.claims(in: caption)
+    print("Claims needing evidence: \(claims.isEmpty ? "none" : claims.map(\.rawValue).joined(separator: ", "))")
+    let problems = desk.problems(with: content)
+    if problems.isEmpty {
+        print("Ready to submit for the owner's approval.")
+    } else {
+        print("Fix before submitting:")
+        for problem in problems { print("  - \(problem)") }
     }
 }
 
@@ -313,6 +367,7 @@ do {
     case "terms": printTerms()
     case "network": printNetwork()
     case "links": printLinks()
+    case "post-check": printPostCheck(Array(arguments.dropFirst()))
     case "register": try printRegister(Array(arguments.dropFirst()))
     case "snapshot": try printSnapshot()
     case "readiness": try printReadiness(json: arguments.contains("--json"))

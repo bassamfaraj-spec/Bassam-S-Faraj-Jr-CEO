@@ -202,6 +202,7 @@ extension StudioPortfolio {
         (24, "2026-12-16T09:50:00Z"), // TV-01 P3.2 production schedule and budget template
         (32, "2026-12-16T09:50:00Z"), // BRAND-01 B0.6 platform integration and publishing prerequisites
         (33, "2026-12-16T09:50:00Z"), // OH-01 O0.1 executive brief with evidence gaps
+        (34, "2026-12-17T06:58:00Z"), // OH-01 O0.2 legal structure, public-sector path, political separation
     ]
 
     /// The carryover portfolio with every recorded owner decision and start applied.

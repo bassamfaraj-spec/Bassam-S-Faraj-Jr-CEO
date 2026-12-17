@@ -14,7 +14,10 @@ swift run bsfj-studio portfolio
 swift run bsfj-studio terms
 swift run bsfj-studio readiness --json
 swift run bsfj-studio redact "Email pat@example.com"
+swift run bsfj-studio post-check --to threads,x "Something is coming 3.26.27."
 ```
+
+`post-check` runs a caption through the posting gate's checks (each platform's limits, personal data, and claims that need evidence) and posts nothing.
 
 Requires Swift 6.0 or later (Xcode 16+ on macOS, or a Swift toolchain on Linux).
 
