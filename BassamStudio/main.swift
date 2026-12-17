@@ -17,6 +17,9 @@ Usage:
   bsfj-studio portfolio         BSFJ Studio projects, open tasks and approval queue
   bsfj-studio terms             Term governance ledger and audit trail
   bsfj-studio readiness [--json] Sentinel readiness check of this machine
+  bsfj-studio preflight [--json] Deployment preflight: this machine's checks plus an audit of this
+                                checkout for private data, secrets, key files, stray email
+                                addresses and app bundles (exits 1 when a check fails)
   bsfj-studio redact <text>     Show what the guardrails remove from a message
   bsfj-studio network           The Network Beyond: countdown, orbits and the agents' handoff queue
   bsfj-studio register [words] [--priority N]
@@ -55,11 +58,11 @@ func todaysWorkspace() throws -> ExecutiveWorkspace {
     // Due dates pinned on 2026-12-09 to the dates the 2026-12-08 briefing showed.
     let starters: [(String, String, String, String, ActionPriority)] = [
         ("FAR-019", "Prove the Time Machine backup on the Toshiba drive", "2026-12-09", "Run scripts/mac/backup-check.sh on the MacBook Air", .critical),
-        ("APP-01-P0.1", "Close the Studio launch-blocker checklist", "2026-12-10", "Sign-in, consent, posting-gate and interest-form models done; next, the deployment runbook", .critical),
+        ("APP-01-P0.1", "Close the Studio launch-blocker checklist", "2026-12-10", "All five launch blockers built (runbook Dec 17); next, run bsfj-studio preflight on the MacBook Air and tick DEPLOYMENT-RUNBOOK.md section 5", .critical),
         ("BRAND-01-B0", "Next Going Beyond posts", "2026-12-10", "Connect @classybassy, Facebook and LinkedIn", .high),
         ("OH-01-O0.1", "Prepare the Ohio Silicon State Initiative executive brief", "2026-12-15", "Brief and evidence table done Dec 16; review them, then choose an Ohio attorney for the O0.2 review packet", .high),
         ("MUS-01-1", "Finalize Echo Frequency vocal recording", "2026-12-15", "Book the vocal session", .medium),
-        ("INV-01-4", "NovaLatch prior-art search", "2026-12-18", "Write the search plan", .medium),
+        ("INV-01-4", "NovaLatch prior-art search", "2026-12-18", "Search plan ready Dec 17 (private); send the invention description so the searches can run", .medium),
     ]
     for (id, title, date, next, priority) in starters {
         try workspace.add(ActionItem(id: id, title: title, owner: owner.name, deadline: due(date),
@@ -112,6 +115,10 @@ func printTerms() {
     }
 }
 
+func mark(_ status: ReadinessStatus) -> String {
+    switch status { case .pass: "PASS"; case .fail: "FAIL"; case .unavailable: "N/A " }
+}
+
 func printReadiness(json: Bool) throws {
     let report = SentinelReadiness.run(SentinelReadiness.standardProbes)
     if json {
@@ -119,11 +126,29 @@ func printReadiness(json: Bool) throws {
         return
     }
     print("Sentinel readiness — \(report.host)\n")
-    for result in report.results {
-        let mark = switch result.status { case .pass: "PASS"; case .fail: "FAIL"; case .unavailable: "N/A " }
-        print("[\(mark)] \(result.check): \(result.detail)")
-    }
+    for result in report.results { print("[\(mark(result.status))] \(result.check): \(result.detail)") }
     print("\nOverall: \(report.isReady ? "READY" : "NOT READY")")
+}
+
+/// Addresses on the studio's own domain are published on purpose (the business
+/// address, the owner's signature); any other address in git is a finding.
+let publishedDomains = [String(Eotheverse.businessEmail.split(separator: "@").last ?? "")]
+
+/// Launch blocker 5: the automated half of DEPLOYMENT-RUNBOOK.md's hardening
+/// checklist, run from anywhere inside the checkout.
+func printPreflight(json: Bool) throws {
+    let here = URL(fileURLWithPath: FileManager.default.currentDirectoryPath, isDirectory: true)
+    let report = SentinelReadiness.preflight(in: here, publishedDomains: publishedDomains)
+    let failed = report.results.filter { $0.status == .fail }.count
+    if json {
+        print(String(decoding: try report.json(), as: UTF8.self))
+    } else {
+        print("Deployment preflight — \(report.host)\n")
+        for result in report.results { print("[\(mark(result.status))] \(result.check): \(result.detail)") }
+        print("\nOverall: \(report.isReady ? "READY" : "NOT READY")\(failed > 0 ? " — \(failed) to fix" : "")")
+        print("The checks only you can make are in DEPLOYMENT-RUNBOOK.md, section 5.")
+    }
+    if failed > 0 { exit(1) }
 }
 
 /// Work the BSFJ Studio agents carry for The Network Beyond. "Agent" here is a
@@ -138,7 +163,7 @@ let networkHandoff: [(agent: String, task: String, state: String)] = [
     ("Studio Writer", "Answers: the Eotheverse, The Network Beyond, the six orbits and ten fan questions (page and app)", "done"),
     ("Studio Writer", "Bassam S Faraj Jr links on every document, the prelaunch page, the app and bsfj-studio links", "done"),
     ("Studio Designer", "What's coming next: six Stories and an 18-second Reel", "done"),
-    ("Social Agent", "What's coming next Reel: live on Instagram Dec 16, 6:07 AM ET (Threads and X not posted)", "done (Instagram)"),
+    ("Social Agent", "What's coming next Reel: live on Instagram Dec 16, 6:07 AM ET (Threads and X preview opened for noon Dec 16, not confirmed)", "done (Instagram)"),
     ("Studio Writer", "Facebook and Instagram monologue: 60-second script, 30-second cut, captions", "needs owner (record it)"),
     ("Studio Designer", "ClassyBassy launch kit, feed image and three Stories", "done"),
     ("Social Agent", "Connect @classybassy, Facebook and LinkedIn for the next posts", "needs owner (sign-in)"),
@@ -150,6 +175,9 @@ let networkHandoff: [(agent: String, task: String, state: String)] = [
     ("Studio Writer", "OH-01 legal, public-sector and political-separation review packet for an Ohio attorney (O0.2)", "needs owner (choose the attorney)"),
     ("Studio Engineer", "OH-01 interest form: privacy notice, consent logging, review, withdrawal and deletion (launch blocker 4 of 5)", "done (closed until counsel reviews the notice)"),
     ("Studio Writer", "OH-01 interest form wording and privacy notice, draft for counsel (O1.4)", "needs owner (send it to the attorney)"),
+    ("Studio Engineer", "Deployment runbook, hardening checklist and preflight check (launch blocker 5 of 5)", "done (checklist items need owner)"),
+    ("Studio Engineer", "Preflight finding: seven app bundles from other publishers are tracked in git", "needs owner (decide; originals kept)"),
+    ("Studio Writer", "NovaLatch prior-art search plan (INV-01), kept private", "needs owner (send the description)"),
     ("Studio Agents", "All six flagship products started together, one task each (Dec 16)", "in progress"),
     ("Studio Engineer", "TestFlight beta for fans before 3.26.27", "needs App Store Connect (paid Apple Developer Program)"),
 ]
@@ -350,7 +378,8 @@ func printSnapshot() throws {
             orbits: Orbit.all.map { Snapshot.OrbitRow(name: $0.name, project: $0.projectCode, status: $0.status,
                                                       tagline: $0.tagline, color: $0.colorHex) },
             handoff: networkHandoff.map { Snapshot.Handoff(agent: $0.agent, task: $0.task, state: $0.state) }),
-        readiness: SentinelReadiness.run(SentinelReadiness.standardProbes, at: now),
+        readiness: SentinelReadiness.preflight(in: URL(fileURLWithPath: FileManager.default.currentDirectoryPath, isDirectory: true),
+                                               publishedDomains: publishedDomains, at: now),
         devices: DeviceHub.devices,
         signing: DeviceHub.signing,
         runs: DeviceHub.runs)
@@ -373,6 +402,7 @@ do {
     case "register": try printRegister(Array(arguments.dropFirst()))
     case "snapshot": try printSnapshot()
     case "readiness": try printReadiness(json: arguments.contains("--json"))
+    case "preflight": try printPreflight(json: arguments.contains("--json"))
     case "redact":
         let result = AIGuardrails.redact(arguments.dropFirst().joined(separator: " "))
         print(result.text)

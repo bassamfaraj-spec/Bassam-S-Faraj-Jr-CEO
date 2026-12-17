@@ -48,7 +48,7 @@ import Testing
 
     @Test func waitlistNeedsConsentAndAValidEmail() throws {
         var fan = FanProgress()
-        #expect(throws: PrelaunchError.consentRequired) { try fan.joinWaitlist(email: "a@b.co", consent: false) }
+        #expect(throws: PrelaunchError.consentRequired) { try fan.joinWaitlist(email: "a@example.com", consent: false) }
         #expect(throws: PrelaunchError.invalidEmail) { try fan.joinWaitlist(email: "not-an-email", consent: true) }
         try fan.joinWaitlist(email: " Fan@Example.com ", consent: true)
         #expect(fan.waitlistEmail == "fan@example.com")

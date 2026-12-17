@@ -91,7 +91,7 @@ private let viewer = StudioMember(name: "Observer", role: .viewer)
 
     @Test func ledgerNeverStoresRawPII() {
         var ledger = DecisionLedger()
-        let entry = ledger.record(actor: "A", action: "note", subject: "X", detail: "Reach me at a@b.co", at: start)
+        let entry = ledger.record(actor: "A", action: "note", subject: "X", detail: "Reach me at a@example.com", at: start)
         #expect(entry.detail == "Reach me at [EMAIL]")
     }
 }

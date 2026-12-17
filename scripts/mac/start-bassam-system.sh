@@ -4,7 +4,8 @@
 #
 #   1. Builds the system and runs every automated test.
 #   2. Shows today's briefing, The Network Beyond and the P1 work register.
-#   3. Saves a fresh read-only readiness report for this Mac (FAR-008).
+#   3. Saves fresh read-only readiness and deployment-preflight reports for
+#      this Mac and checkout (FAR-008; DEPLOYMENT-RUNBOOK.md).
 #   4. Runs the Time Machine / Toshiba backup check (FAR-019).
 #   5. Opens The Network Beyond app in Swift Playgrounds or Xcode.
 #
@@ -60,6 +61,12 @@ report="$evidence/readiness-$(date +%Y-%m-%d-%H%M%S).json"
 swift run --skip-build bsfj-studio readiness --json > "$report"
 swift run --skip-build bsfj-studio readiness
 echo "Saved: $report"
+
+step "Deployment preflight (DEPLOYMENT-RUNBOOK.md, section 5)"
+preflight="$evidence/preflight-$(date +%Y-%m-%d-%H%M%S).json"
+swift run --skip-build bsfj-studio preflight --json > "$preflight" || true
+swift run --skip-build bsfj-studio preflight || echo "The preflight found something to fix. See the FAIL lines above and DEPLOYMENT-RUNBOOK.md."
+echo "Saved: $preflight"
 
 step "Control-panel snapshot"
 mkdir -p dashboard

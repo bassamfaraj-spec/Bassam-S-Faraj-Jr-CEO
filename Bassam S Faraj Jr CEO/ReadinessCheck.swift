@@ -65,6 +65,10 @@ public enum SentinelReadiness {
         probes.append(CommandProbe(name: "Application firewall",
                                    executable: "/usr/libexec/ApplicationFirewall/socketfilterfw",
                                    arguments: ["--getglobalstate"], passWhenOutputContains: "enabled"))
+        probes.append(CommandProbe(name: "FileVault disk encryption", executable: "/usr/bin/fdesetup",
+                                   arguments: ["status"], passWhenOutputContains: "FileVault is On"))
+        probes.append(CommandProbe(name: "Gatekeeper", executable: "/usr/sbin/spctl",
+                                   arguments: ["--status"], passWhenOutputContains: "assessments enabled"))
         #endif
         return probes
     }
