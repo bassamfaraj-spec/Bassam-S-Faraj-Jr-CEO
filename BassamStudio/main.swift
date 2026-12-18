@@ -176,7 +176,7 @@ let networkHandoff: [(agent: String, task: String, state: String)] = [
     ("Studio Engineer", "OH-01 interest form: privacy notice, consent logging, review, withdrawal and deletion (launch blocker 4 of 5)", "done (closed until counsel reviews the notice)"),
     ("Studio Writer", "OH-01 interest form wording and privacy notice, draft for counsel (O1.4)", "needs owner (send it to the attorney)"),
     ("Studio Engineer", "Deployment runbook, hardening checklist and preflight check (launch blocker 5 of 5)", "done (checklist items need owner)"),
-    ("Studio Engineer", "Preflight finding: seven app bundles from other publishers are tracked in git", "needs owner (decide; originals kept)"),
+    ("Studio Engineer", "Preflight accepts the seven app bundles you chose to keep (Dec 15, PR #7) and flags any new one", "done"),
     ("Studio Writer", "NovaLatch prior-art search plan (INV-01), kept private", "needs owner (send the description)"),
     ("Studio Agents", "All six flagship products started together, one task each (Dec 16)", "in progress"),
     ("Studio Engineer", "TestFlight beta for fans before 3.26.27", "needs App Store Connect (paid Apple Developer Program)"),

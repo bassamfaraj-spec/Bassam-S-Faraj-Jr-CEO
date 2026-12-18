@@ -31,7 +31,7 @@ flowchart TB
             E1["briefing · portfolio · terms ·\nreadiness · preflight · redact"]
         end
         subgraph Tests["Test target: ExecutiveWorkflowCoreTests\npath: Bassam S Faraj Jr CEOTests/"]
-            T1["81 Swift Testing tests in 15 suites"]
+            T1["83 Swift Testing tests in 15 suites"]
         end
     end
 
@@ -75,14 +75,14 @@ flowchart TB
 | `InterestForm.swift` | The fourth Studio launch blocker (BSFJ-STUDIO-P0-AUDIT.md): the OH-01 expression-of-interest form. It stays closed until the signed-in owner records counsel's review of that exact privacy notice and opens it, and OH-01 must hold the owner's approval for its public launch; any change to the notice closes it again. It takes forms only from adults who tick the required agreement (boxes start unticked), keeps only what the notice lists, and removes phone, ID and card numbers from the note. Each submission becomes a contact whose consents cite the submission and notice version and expire with the retention period, so replies pass the usual review and outreach checks. Repeat addresses get their own reference, so the form never shows who is on file. Withdrawals apply at once; deletions and expired submissions leave only a ledger line. Its summary holds counts only |
 | `ContactConsent.swift` | The second Studio launch blocker (BSFJ-STUDIO-P0-AUDIT.md): every contact carries the consents they gave (purpose, channel, where and when, and the evidence) and waits for an owner or executive review. A message is allowed only to an approved contact with a live consent for that purpose on that channel, and only when the contact's project holds an owner approval for outreach. Anyone in the studio can record a withdrawal and it applies at once, and a contact can be erased on request or when its retention period ends. Addresses stay out of the ledger |
 | `TermGovernance.swift` | Implements [TERM-GOVERNANCE-LEDGER.md](./TERM-GOVERNANCE-LEDGER.md): ID format, admissibility, gate, HOLD/BLOCKED remediation, correction packages, version locking, revalidation dates, spelling checks, audit trail |
-| `Hardening.swift` | The fifth Studio launch blocker (BSFJ-STUDIO-P0-AUDIT.md): the automated half of [DEPLOYMENT-RUNBOOK.md](./DEPLOYMENT-RUNBOOK.md)'s hardening checklist. `bsfj-studio preflight` runs this machine's readiness probes, then audits the checkout's tracked files: private work data must be ignored and untracked, and no tracked file may be a key, signing identity, profile or password file, hold a credential with a known shape, carry an email address outside the studio's own domain and the reserved example domains, or sit inside an app bundle. A finding names the file and line, never the secret or the address. The morning run puts the same results on the dashboard's Readiness panel |
+| `Hardening.swift` | The fifth Studio launch blocker (BSFJ-STUDIO-P0-AUDIT.md): the automated half of [DEPLOYMENT-RUNBOOK.md](./DEPLOYMENT-RUNBOOK.md)'s hardening checklist. `bsfj-studio preflight` runs this machine's readiness probes, then audits the checkout's tracked files: private work data must be ignored and untracked, and no tracked file may be a key, signing identity, profile or password file, hold a credential with a known shape, carry an email address outside the studio's own domain and the reserved example domains, or sit inside an app bundle other than the seven the owner chose to keep. A finding names the file and line, never the secret or the address. The morning run puts the same results on the dashboard's Readiness panel |
 | `ReadinessCheck.swift` | Storyboard 2: storage and memory probes on any platform; System Integrity Protection, firewall, FileVault and Gatekeeper probes on macOS. A probe that cannot read its source reports `unavailable`, which never counts as ready |
 
 ## Build blueprint (verified path)
 
 ```mermaid
 flowchart LR
-    A["swift build / swift test"] -->|Clean build,\n95 tests pass| B["ExecutiveWorkflowCore"]
+    A["swift build / swift test"] -->|Clean build,\n97 tests pass| B["ExecutiveWorkflowCore"]
     B --> C["bsfj-studio CLI\n(consuming application)"]
     D["Xcode project"] -->|Synchronized folders pick up\nthe same sources| B
 ```
@@ -93,7 +93,7 @@ swift test
 swift run bsfj-studio briefing
 ```
 
-Verified on December 3, 2026 with Swift 6.0.3 on Linux, and again on December 17, 2026: the build is clean and all 95 tests pass (81 in `ExecutiveWorkflowCoreTests`, 14 in `NetworkBeyondTests`). The Xcode project uses synchronized folders, so the new source files are part of its framework target automatically; it has not been rebuilt in Xcode yet. The earlier note about four stale package references (Algorithms, Numerics, RealModule, ComplexModule) does not apply to this repository's project file, which references no remote packages.
+Verified on December 3, 2026 with Swift 6.0.3 on Linux, and again on December 18, 2026: the build is clean and all 97 tests pass (83 in `ExecutiveWorkflowCoreTests`, 14 in `NetworkBeyondTests`). The Xcode project uses synchronized folders, so the new source files are part of its framework target automatically; it has not been rebuilt in Xcode yet. The earlier note about four stale package references (Algorithms, Numerics, RealModule, ComplexModule) does not apply to this repository's project file, which references no remote packages.
 
 ## Not built yet
 

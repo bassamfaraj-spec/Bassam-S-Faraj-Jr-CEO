@@ -108,6 +108,29 @@ struct HardeningTests {
         #expect(try result("Email addresses", in: results).status == .pass)
     }
 
+    @Test func keptBundlesPassButANewOneStillFails() throws {
+        var files = ["Shazam.app/Contents/Info.plist": "", "Shazam.app/Contents/MacOS/Shazam": "binary", "README.md": "Hi"]
+        func bundles() throws -> ReadinessResult {
+            let snapshot = files
+            let audit = RepositoryAudit(trackedFiles: snapshot.keys.sorted(), ignoreRules: ignoreAll,
+                                        keptBundles: ["Shazam.app"]) { snapshot[$0].map { Data($0.utf8) } }
+            return try result("App bundles", in: audit.results())
+        }
+        let kept = try bundles()
+        #expect(kept.status == .pass)
+        #expect(kept.detail == "1 kept app bundle and no others (2 files): Shazam.app")
+
+        files["Tools/New.app/Contents/Info.plist"] = ""
+        let added = try bundles()
+        #expect(added.status == .fail)
+        #expect(added.detail == "1 app bundle (1 file) tracked: Tools/New.app; besides the 1 kept on purpose")
+    }
+
+    @Test func thePreflightKeepsTheOwnersSevenBundles() {
+        #expect(RepositoryAudit.keptAppBundles.count == 7)
+        #expect(RepositoryAudit.keptAppBundles.allSatisfy { $0.hasSuffix(".app") && !$0.contains("/") })
+    }
+
     @Test func aPreflightOutsideACheckoutSaysItCannotTell() throws {
         let empty = FileManager.default.temporaryDirectory.appendingPathComponent("preflight-\(UUID().uuidString)")
         try FileManager.default.createDirectory(at: empty, withIntermediateDirectories: true)
@@ -119,14 +142,14 @@ struct HardeningTests {
     }
 
     #if os(macOS) || os(Linux)
-    /// This checkout itself: no secrets, key files, stray addresses or tracked
-    /// private data. The app bundles in git wait for the owner's decision, so
-    /// that check is left out here.
+    /// This checkout itself: no secrets, key files, stray addresses, tracked
+    /// private data, or app bundles beyond the seven the owner chose to keep.
     @Test func thisCheckoutKeepsSecretsAndPrivateDataOut() throws {
         let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
-        guard let audit = try? RepositoryAudit.checkout(at: root, publishedDomains: ["phoenixhovan.com"]) else { return }  // no git here
-        let results = audit.results().filter { $0.check != "App bundles" }
-        #expect(results.count == 5)
+        guard let audit = try? RepositoryAudit.checkout(at: root, publishedDomains: ["phoenixhovan.com"],
+                                                        keptBundles: RepositoryAudit.keptAppBundles) else { return }  // no git here
+        let results = audit.results()
+        #expect(results.count == 6)
         for check in results { #expect(check.status == .pass, "\(check.check): \(check.detail)") }
     }
     #endif

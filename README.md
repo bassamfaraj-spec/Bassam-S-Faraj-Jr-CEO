@@ -20,7 +20,7 @@ swift run bsfj-studio post-check --to threads,x "Something is coming 3.26.27."
 
 `post-check` runs a caption through the posting gate's checks (each platform's limits, personal data, and claims that need evidence) and posts nothing.
 
-`preflight` is the automated half of the [deployment runbook](./DEPLOYMENT-RUNBOOK.md): this machine's readiness checks plus an audit of the checkout for tracked private data, secrets, key files, stray email addresses and app bundles. It exits with status 1 when a check fails.
+`preflight` is the automated half of the [deployment runbook](./DEPLOYMENT-RUNBOOK.md): this machine's readiness checks plus an audit of the checkout for tracked private data, secrets, key files, stray email addresses and app bundles other than the seven kept on purpose. It exits with status 1 when a check fails.
 
 Requires Swift 6.0 or later (Xcode 16+ on macOS, or a Swift toolchain on Linux).
 

@@ -9,8 +9,8 @@
 //  RepositoryAudit reads the files a checkout tracks and reports, in the
 //  readiness format, whether private work data stays out of git and whether a
 //  tracked file holds a secret, a signing key or profile, an email address
-//  nobody chose to publish, or a whole app bundle. A finding names the file and
-//  line, never the secret or the address. The checks only a person can make,
+//  nobody chose to publish, or an app bundle nobody chose to keep. A finding
+//  names the file and line, never the secret or the address. The checks only a person can make,
 //  such as two-step sign-in, screen lock and the repository's visibility, stay
 //  in the runbook.
 //
@@ -20,6 +20,12 @@ import Foundation
 public struct RepositoryAudit: Sendable {
     /// Private work data that must stay out of git.
     public static let privatePaths = ["records/", "dashboard/snapshot.json", "dashboard/panels/"]
+
+    /// The third-party app bundles the owner chose to keep in git (December 15,
+    /// 2026, pull request #7). The preflight accepts exactly these; any other
+    /// tracked app bundle still fails.
+    public static let keptAppBundles = ["AlignmentForXcode.app", "DetailsPro.app", "DevTools for Xcode.app", "Developer.app",
+                                        "Games.app", "Shazam.app", "Swiftify for Xcode.app"]
 
     /// Domains reserved for examples and tests (RFC 2606 and RFC 6761).
     public static let reservedDomains: Set<String> = ["example.com", "example.org", "example.net"]
@@ -51,18 +57,21 @@ public struct RepositoryAudit: Sendable {
     public let trackedFiles: [String]
     public let ignoreRules: String
     public let publishedDomains: Set<String>
+    public let keptBundles: Set<String>
     let read: @Sendable (String) -> Data?
 
     /// - Parameters:
     ///   - trackedFiles: paths relative to the checkout, as `git ls-files` lists them.
     ///   - ignoreRules: the text of the checkout's .gitignore.
     ///   - publishedDomains: domains whose addresses are published on purpose.
+    ///   - keptBundles: app bundles kept in git on purpose, as paths such as Tools/Foo.app.
     ///   - read: the contents of a tracked file, or nil when it can't be read.
-    public init(trackedFiles: [String], ignoreRules: String, publishedDomains: [String] = [],
+    public init(trackedFiles: [String], ignoreRules: String, publishedDomains: [String] = [], keptBundles: [String] = [],
                 read: @escaping @Sendable (String) -> Data?) {
         self.trackedFiles = trackedFiles
         self.ignoreRules = ignoreRules
         self.publishedDomains = Set(publishedDomains.map { $0.lowercased() })
+        self.keptBundles = Set(keptBundles)
         self.read = read
     }
 
@@ -157,9 +166,18 @@ public struct RepositoryAudit: Sendable {
         guard !bundles.isEmpty else {
             return ReadinessResult(check: "App bundles", status: .pass, detail: "No app bundle is tracked")
         }
+        let unexpected = bundles.filter { !keptBundles.contains($0.name) }
+        let kept = bundles.count - unexpected.count
+        guard unexpected.isEmpty else {
+            let files = unexpected.reduce(0) { $0 + $1.files }
+            return ReadinessResult(check: "App bundles", status: .fail,
+                                   detail: "\(unexpected.count) app bundle\(unexpected.count == 1 ? "" : "s") (\(Self.files(files))) tracked: "
+                                       + unexpected.map(\.name).joined(separator: ", ")
+                                       + (kept == 0 ? "" : "; besides the \(kept) kept on purpose"))
+        }
         let files = bundles.reduce(0) { $0 + $1.files }
-        return ReadinessResult(check: "App bundles", status: .fail,
-                               detail: "\(bundles.count) app bundle\(bundles.count == 1 ? "" : "s") (\(files) files) tracked: "
+        return ReadinessResult(check: "App bundles", status: .pass,
+                               detail: "\(kept) kept app bundle\(kept == 1 ? "" : "s") and no others (\(Self.files(files))): "
                                    + bundles.map(\.name).joined(separator: ", "))
     }
 
@@ -198,6 +216,10 @@ public struct RepositoryAudit: Sendable {
         text.split(separator: "\n", omittingEmptySubsequences: false).enumerated().map { ($0.offset + 1, String($0.element)) }
     }
 
+    static func files(_ count: Int) -> String {
+        "\(count) file\(count == 1 ? "" : "s")"
+    }
+
     static func sample(_ items: [String]) -> String {
         items.prefix(shownLocations).joined(separator: "; ") + (items.count > shownLocations ? "; and \(items.count - shownLocations) more" : "")
     }
@@ -218,10 +240,11 @@ public enum RepositoryAuditError: Error, Equatable, CustomStringConvertible {
 public extension RepositoryAudit {
     /// The audit's results for the git checkout at `directory`, or one
     /// `unavailable` result when git can't list it.
-    static func results(forCheckoutAt directory: URL, publishedDomains: [String] = []) -> [ReadinessResult] {
+    static func results(forCheckoutAt directory: URL, publishedDomains: [String] = [],
+                        keptBundles: [String] = []) -> [ReadinessResult] {
         #if os(macOS) || os(Linux)
         do {
-            return try checkout(at: directory, publishedDomains: publishedDomains).results()
+            return try checkout(at: directory, publishedDomains: publishedDomains, keptBundles: keptBundles).results()
         } catch {
             return [ReadinessResult(check: "Repository", status: .unavailable, detail: "\(error)")]
         }
@@ -233,13 +256,14 @@ public extension RepositoryAudit {
     #if os(macOS) || os(Linux)
     /// Finds the top of the checkout that holds `directory`, lists its tracked
     /// files with `git ls-files` and reads them from disk.
-    static func checkout(at directory: URL, publishedDomains: [String] = []) throws -> RepositoryAudit {
+    static func checkout(at directory: URL, publishedDomains: [String] = [], keptBundles: [String] = []) throws -> RepositoryAudit {
         let top = String(decoding: try git(["rev-parse", "--show-toplevel"], in: directory), as: UTF8.self)
             .trimmingCharacters(in: .whitespacesAndNewlines)
         let root = URL(fileURLWithPath: top, isDirectory: true)
         let files = try git(["ls-files", "-z"], in: root).split(separator: 0).map { String(decoding: $0, as: UTF8.self) }
         let rules = (try? String(contentsOf: root.appendingPathComponent(".gitignore"), encoding: .utf8)) ?? ""
-        return RepositoryAudit(trackedFiles: files, ignoreRules: rules, publishedDomains: publishedDomains) { path in
+        return RepositoryAudit(trackedFiles: files, ignoreRules: rules, publishedDomains: publishedDomains,
+                               keptBundles: keptBundles) { path in
             let url = root.appendingPathComponent(path)
             guard let size = (try? FileManager.default.attributesOfItem(atPath: url.path))?[.size] as? NSNumber,
                   size.intValue <= largestScannedFile else { return nil }
@@ -267,10 +291,12 @@ public extension RepositoryAudit {
 
 public extension SentinelReadiness {
     /// The deployment preflight: this machine's probes, then the audit of the
-    /// checkout at `directory`.
-    static func preflight(in directory: URL, publishedDomains: [String] = [], at now: Date = Date()) -> ReadinessReport {
+    /// checkout at `directory`. The app bundles the owner chose to keep pass.
+    static func preflight(in directory: URL, publishedDomains: [String] = [],
+                          keptBundles: [String] = RepositoryAudit.keptAppBundles, at now: Date = Date()) -> ReadinessReport {
         ReadinessReport(host: ProcessInfo.processInfo.hostName, generatedAt: now,
                         results: standardProbes.map { $0.run() }
-                            + RepositoryAudit.results(forCheckoutAt: directory, publishedDomains: publishedDomains))
+                            + RepositoryAudit.results(forCheckoutAt: directory, publishedDomains: publishedDomains,
+                                                      keptBundles: keptBundles))
     }
 }

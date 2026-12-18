@@ -93,7 +93,7 @@ You can run the preflight from anywhere inside the checkout. It exits with statu
 | Key and profile files | No .p12, .pfx, provisioning profile, keychain, SSH key, `.env` or `.netrc` file is in git |
 | Secrets in tracked files | No tracked text file holds a private key, or an AWS, GitHub, Slack, Stripe live, Google, Anthropic or OpenAI key |
 | Email addresses | Every address in git is on the studio's own domain or on a domain reserved for examples |
-| App bundles | No `.app` bundle is in git |
+| App bundles | No `.app` bundle is in git except the seven you chose to keep |
 
 A finding names the file and line, never the secret or the address itself. N/A means the check could not run on that machine, and it never counts as a pass.
 
@@ -102,7 +102,7 @@ A finding names the file and line, never the secret or the address itself. N/A m
 **Repository**
 
 - [ ] Make the GitHub repository private: on github.com, go to the repository, then Settings > General > Danger Zone > Change visibility. It is public today. Making it private does not take back what was already public, so assume anything ever pushed may have been copied.
-- [ ] Decide about the seven app bundles in git: Alignment for Xcode, DetailsPro, DevTools for Xcode, Apple's Developer and Games apps, Shazam, and Swiftify for Xcode. They arrived with the first commit and appear to be other publishers' apps. Sharing them from a public repository is a rights question (FAR-029).
+- [x] The seven app bundles in git: Alignment for Xcode, DetailsPro, DevTools for Xcode, Apple's Developer and Games apps, Shazam, and Swiftify for Xcode. You chose to keep them (December 15, 2026, pull request #7), so the preflight accepts those seven and fails on any new one. While the repository is public, anyone can download them (FAR-029); making it private, above, ends that.
   - Either way, keep the originals on the Mac and in Time Machine.
   - Taking them out of git is your call. Git history keeps them until that history is rewritten, which is also your call.
 - [ ] Turn on two-step verification for your GitHub account. Remove any apps and tokens you don't use (Settings > Applications and Settings > Developer settings).
