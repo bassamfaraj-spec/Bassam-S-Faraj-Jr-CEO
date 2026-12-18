@@ -8,12 +8,10 @@
 import Testing
 @testable import Bassam_S_Faraj_Jr_CEO
 
-struct Bassam_S_Faraj_Jr_CEOTests {
-
-    @Test func example() async throws {
+struct BassamSFarajJrCEOTests {
+    @Test func example() {
         // Write your test here and use APIs like `#expect(...)` to check expected conditions.
         // Swift Testing Documentation
         // https://developer.apple.com/documentation/testing
     }
-
 }
