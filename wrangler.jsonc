@@ -5,5 +5,8 @@
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./site"
-  }
+  },
+  // Builds of other branches run `wrangler preview`, which stops unless this
+  // block is here. Empty means a preview uses the same settings as above.
+  "previews": {}
 }
