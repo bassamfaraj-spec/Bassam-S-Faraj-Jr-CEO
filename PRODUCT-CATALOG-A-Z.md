@@ -158,7 +158,7 @@ Public posting, outreach and payments stay behind explicit owner approval, as th
 
 | Channel | Status | Next step |
 |---|---|---|
-| QuickBooks | Connected. One generic "Services" item; no catalog items yet | Create items from [commerce/products.csv](./commerce/products.csv) once prices are set |
+| QuickBooks | Connected. The eight free items were added on December 18, 2026, at $0, on the company's default income account | Add the 17 paid items from [commerce/products.csv](./commerce/products.csv) once prices are set |
 | Stripe | Connector needs authorization. BSFJ Studio already has a test-key path with live-payment safety locks | Authorize the connector; start with a `sk_test_` key as Studio's `.env.example` says |
 | Shopify | Connector needs signing in again | Sign in, then create draft products |
 | App Store Connect | Membership prices are configured outside source control, per the Keelport rule | Create the API key in a vault; set product IDs and prices |

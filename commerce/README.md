@@ -1,6 +1,6 @@
 # Commerce import file
 
-`products.csv` is the single product list behind [PRODUCT-CATALOG-A-Z.md](../PRODUCT-CATALOG-A-Z.md), shaped so it can be loaded into QuickBooks, Stripe and Shopify. It is a draft: nothing in it has been created in any store or accounting system.
+`products.csv` is the single product list behind [PRODUCT-CATALOG-A-Z.md](../PRODUCT-CATALOG-A-Z.md), shaped so it can be loaded into QuickBooks, Stripe and Shopify. The eight free rows were added to QuickBooks on December 18, 2026, at $0. Nothing else in it has been created in any store or accounting system yet.
 
 ## Columns
 
