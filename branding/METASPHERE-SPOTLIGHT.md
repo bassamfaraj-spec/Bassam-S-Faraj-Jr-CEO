@@ -1,6 +1,6 @@
 # Orbit spotlight: Metasphere, the Dec 23 carousel
 
-**Draft for Bassam's pick.** Four images for Instagram and Threads @bassamanova and X @Bassam_AnovA on Wednesday, December 23, 2026, at 12:00 PM Eastern. Metasphere is the orbit for series and stories (TV-01). This post is its first drop: a teaser for the first series, with the logline and key art.
+**Logline A picked by Bassam on December 19.** Four images for Instagram and Threads @bassamanova and X @Bassam_AnovA on Wednesday, December 23, 2026, at 12:00 PM Eastern. Metasphere is the orbit for series and stories (TV-01). This post is its first drop: a teaser for the first series, with the logline and key art.
 
 © 2026 Bassam S Faraj Jr. All rights reserved.
 
@@ -10,7 +10,7 @@ Prepared December 19, 2026. Approval #8 covers posts on these accounts. This one
 
 Nothing about the first series is on record yet: no premise, no format and no outline. So these three are drafts set in the world the orbit already promises, "living inside any story". Pick one, change one, or send yours in a sentence.
 
-**A. The Metasphere (recommended)**
+**A. The Metasphere (picked by Bassam, Dec 19)**
 
 > A broke young filmmaker stumbles into the Metasphere, a hidden world where every story ever told is still playing out, and has to repair the ones that are breaking before their endings spill into ours.
 
@@ -35,11 +35,11 @@ Four 1080 × 1350 images in `branding/media/metasphere/`. X takes up to four ima
 | # | File | What it shows |
 |---|---|---|
 | 1 | `metasphere-1-key-art.png` | The key art: a world made of story panels with a lit doorway at its heart, and METASPHERE · Series 01 · in development |
-| 2 | `metasphere-2-logline.png` | The first series: logline A as drawn, and In development |
+| 2 | `metasphere-2-logline.png` | The first series: logline A, and In development |
 | 3 | `metasphere-3-next.png` | What comes next: the series bible, the pilot script and the pitch deck. After launch: development diaries |
 | 4 | `metasphere-4-vote.png` | Should Metasphere open first? Vote on the prelaunch page |
 
-To redraw after your pick, put the logline in `METASPHERE_LOGLINE` in `scripts/brand/render-media.js`, then run:
+To redraw with a different logline, put it in `METASPHERE_LOGLINE` in `scripts/brand/render-media.js`, then run:
 
 ```
 node scripts/brand/render-media.js metasphere
@@ -70,7 +70,7 @@ node scripts/brand/render-media.js metasphere
 > The Eotheverse presents The Network Beyond, from The Brand of Bassam. Launching 3.26.27.
 > #TheNetworkBeyond #Metasphere
 
-`bsfj-studio post-check` passes both captions and finds no claims needing evidence. If you pick B or C, put that logline in the longer caption in place of A.
+`bsfj-studio post-check` passes both captions and finds no claims needing evidence.
 
 ## 4. What the post does not claim
 
@@ -78,11 +78,11 @@ node scripts/brand/render-media.js metasphere
 - The series is "in development". "What comes next" names work still to do, not work that's finished.
 - The logline is fiction, drafted for Bassam to approve. Nothing in it describes a real person.
 
-## 5. After your pick
+## 5. Where it stands
 
-1. Say which logline, or send yours. If it isn't A, I redraw slide 2, and the key art too for B.
-2. I upload the four images to Picsart and open the post preview for Instagram, Threads and X, set for Wednesday, December 23, at 12:00 PM ET.
-3. You press Schedule. Nothing posts before that.
+1. Bassam picked logline A on December 19. The slides already showed it, so nothing was redrawn.
+2. The four images are on Picsart, and the post preview for Instagram, Threads and X is open with the one caption above, set for Wednesday, December 23, at 12:00 PM ET.
+3. Bassam presses Schedule in the preview. Nothing posts before that.
 
 <!-- bassam-links:start -->
 ---
