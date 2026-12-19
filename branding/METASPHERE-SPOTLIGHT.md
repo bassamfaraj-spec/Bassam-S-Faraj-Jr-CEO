@@ -1,6 +1,6 @@
 # Orbit spotlight: Metasphere, the Dec 23 carousel
 
-**Logline A picked by Bassam on December 19.** Four images for Instagram and Threads @bassamanova and X @Bassam_AnovA on Wednesday, December 23, 2026, at 12:00 PM Eastern. Metasphere is the orbit for series and stories (TV-01). This post is its first drop: a teaser for the first series, with the logline and key art.
+**Scheduled for Wednesday, December 23, at 12:00 PM ET.** Bassam picked logline A and pressed Schedule on December 19. Four images for Instagram and Threads @bassamanova and X @Bassam_AnovA on Wednesday, December 23, 2026, at 12:00 PM Eastern. Metasphere is the orbit for series and stories (TV-01). This post is its first drop: a teaser for the first series, with the logline and key art.
 
 © 2026 Bassam S Faraj Jr. All rights reserved.
 
@@ -81,8 +81,8 @@ node scripts/brand/render-media.js metasphere
 ## 5. Where it stands
 
 1. Bassam picked logline A on December 19. The slides already showed it, so nothing was redrawn.
-2. The four images are on Picsart, and the post preview for Instagram, Threads and X is open with the one caption above, set for Wednesday, December 23, at 12:00 PM ET.
-3. Bassam presses Schedule in the preview. Nothing posts before that.
+2. The four images went to Picsart, and the post preview for Instagram, Threads and X opened with the one caption above, set for Wednesday, December 23, at 12:00 PM ET.
+3. Bassam pressed Schedule on December 19. On the day, check that it is live on all three.
 
 <!-- bassam-links:start -->
 ---

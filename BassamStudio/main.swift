@@ -181,7 +181,7 @@ let networkHandoff: [(agent: String, task: String, state: String)] = [
     ("Studio Engineer", "Preflight accepts the seven app bundles you chose to keep (Dec 15, PR #7) and flags any new one", "done"),
     ("Studio Writer", "NovaLatch prior-art search plan (INV-01), kept private", "needs owner (send the description)"),
     ("Studio Writer", "Echo Frequency vocal session: five Columbus studios and a booking request (private)", "needs owner (pick a studio and send it)"),
-    ("Studio Designer", "Metasphere spotlight for Dec 23: key art, a four-slide carousel and captions; you picked logline A", "needs owner (press Schedule in the preview)"),
+    ("Social Agent", "Metasphere spotlight, Instagram + Threads + X, Dec 23 12:00 PM ET: key art, four slides, captions, logline A", "scheduled"),
     ("Studio Agents", "All six flagship products started together, one task each (Dec 16)", "in progress"),
     ("Studio Engineer", "TestFlight beta for fans before 3.26.27", "needs App Store Connect (paid Apple Developer Program)"),
 ]
