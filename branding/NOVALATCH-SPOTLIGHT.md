@@ -1,6 +1,6 @@
 # Orbit spotlight: NovaLatch, the Dec 30 carousel
 
-**Ready except for one choice: slide 2.** Four images for Instagram and Threads @bassamanova and X @Bassam_AnovA on Wednesday, December 30, 2026, at 12:00 PM Eastern. NovaLatch is the orbit for an invention, from sketch to prototype (INV-01). Until there's a patent decision (FAR-029), the post shows at most the problem it solves. It never shows a shape, a part, a material or how it works.
+**Under wraps picked by Bassam on December 19.** Four images for Instagram and Threads @bassamanova and X @Bassam_AnovA on Wednesday, December 30, 2026, at 12:00 PM Eastern. NovaLatch is the orbit for an invention, from sketch to prototype (INV-01). Until there's a patent decision (FAR-029), the post shows at most the problem it solves. It never shows a shape, a part, a material or how it works.
 
 © 2026 Bassam S Faraj Jr. All rights reserved.
 
@@ -8,15 +8,15 @@ Prepared December 19, 2026. Approval #8 covers posts on these accounts. This one
 
 ## 1. Choose slide 2
 
-**Under wraps (ready now).** It reveals nothing that isn't already public: the name, and "an invention, from sketch to prototype". It asks fans what everyday problem they'd invent their way out of. It can go out on Dec 30 whatever happens with the patent decision.
+**Under wraps (picked by Bassam, Dec 19).** It reveals nothing that isn't already public: the name, and "an invention, from sketch to prototype". It asks fans what everyday problem they'd invent their way out of. It can go out on Dec 30 whatever happens with the patent decision.
 
-**The problem it solves.** Your words, in a sentence or two. Before this version goes out:
+**The problem it solves (kept for a later post).** Your words, in a sentence or two. Before this version goes out:
 
 - **Describe the problem, not the fix.** Say who has the problem and why it's frustrating. Leave out the shape, the parts, the materials, and how it attaches, opens, closes or moves.
 - **Clear the wording with a patent attorney or agent first.** Your private NovaLatch plan says to talk to one before any public mention. In the US, your own public disclosure starts a one-year clock to file. Many other places, including Europe, give little or no grace period. A problem on its own usually says far less than the invention does, but the attorney should OK the exact words.
 - **Your sentence stays private until it posts.** Send it to me and I'll put it in `records/products/INV-01-NOVALATCH-PROBLEM.txt`, which never goes into the repository. The slide is drawn from that file into your private records folder, not into `branding/`.
 
-If the attorney can't clear it before Dec 30, post the under-wraps version.
+This version stays ready for a later post, once your patent attorney has cleared the words.
 
 ## 2. The carousel
 
@@ -61,11 +61,11 @@ node scripts/brand/render-media.js novalatch
 - **No claim that it's new.** It doesn't say nobody else has solved the problem: the prior-art search hasn't run yet.
 - **No business details.** Nothing about price, partners, manufacturing or sales.
 
-## 5. What happens next
+## 5. Where it stands
 
-1. You choose slide 2. Either say "under wraps", or send the problem once your patent attorney has cleared it.
-2. I upload the four images to Picsart and open the post preview for Instagram, Threads and X, set for Wednesday, December 30, at 12:00 PM ET.
-3. You press Schedule. Nothing posts before that.
+1. Bassam picked the under-wraps slide 2 on December 19.
+2. The four images are on Picsart, and the post preview for Instagram, Threads and X is open with the under-wraps caption above, set for Wednesday, December 30, at 12:00 PM ET.
+3. Bassam presses Schedule in the preview. Nothing posts before that.
 
 <!-- bassam-links:start -->
 ---
