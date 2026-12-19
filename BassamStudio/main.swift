@@ -182,7 +182,7 @@ let networkHandoff: [(agent: String, task: String, state: String)] = [
     ("Studio Writer", "NovaLatch prior-art search plan (INV-01), kept private", "needs owner (send the description)"),
     ("Studio Writer", "Echo Frequency vocal session: five Columbus studios and a booking request (private)", "needs owner (pick a studio and send it)"),
     ("Social Agent", "Metasphere spotlight, Instagram + Threads + X, Dec 23 12:00 PM ET: key art, four slides, captions, logline A", "scheduled"),
-    ("Social Agent", "NovaLatch spotlight, Instagram + Threads + X, Dec 30 12:00 PM ET: key art, four slides, captions, slide 2 under wraps (FAR-029)", "scheduled"),
+    ("Social Agent", "NovaLatch spotlight, slide 2 under wraps (FAR-029): live on Instagram Dec 19, 4:51 PM ET, instead of Dec 30", "needs owner (check Threads, X and any Dec 30 copy)"),
     ("Studio Designer", "BSFJ Studio OS spotlight for Jan 6: shot list, title card, phone frame, vote card, a Reel script and captions for Instagram, Threads, X and LinkedIn", "needs owner (record the app, about 30 seconds)"),
     ("Studio Agents", "All six flagship products started together, one task each (Dec 16)", "in progress"),
     ("Studio Engineer", "TestFlight beta for fans before 3.26.27", "needs App Store Connect (paid Apple Developer Program)"),

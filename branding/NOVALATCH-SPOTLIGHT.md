@@ -1,6 +1,6 @@
 # Orbit spotlight: NovaLatch, the Dec 30 carousel
 
-**Scheduled for Wednesday, December 30, at 12:00 PM ET.** Bassam picked the under-wraps slide 2 and pressed Schedule on December 19. Four images for Instagram and Threads @bassamanova and X @Bassam_AnovA on Wednesday, December 30, 2026, at 12:00 PM Eastern. NovaLatch is the orbit for an invention, from sketch to prototype (INV-01). Until there's a patent decision (FAR-029), the post shows at most the problem it solves. It never shows a shape, a part, a material or how it works.
+**Live on Instagram since December 19, not December 30 as planned.** Bassam picked the under-wraps slide 2 on December 19, and Picsart reported the post live on Instagram at 4:51 PM ET that day: https://www.instagram.com/p/DhJViAtnBSd/ Four images for Instagram and Threads @bassamanova and X @Bassam_AnovA on Wednesday, December 30, 2026, at 12:00 PM Eastern. NovaLatch is the orbit for an invention, from sketch to prototype (INV-01). Until there's a patent decision (FAR-029), the post shows at most the problem it solves. It never shows a shape, a part, a material or how it works.
 
 © 2026 Bassam S Faraj Jr. All rights reserved.
 
@@ -65,7 +65,8 @@ node scripts/brand/render-media.js novalatch
 
 1. Bassam picked the under-wraps slide 2 on December 19.
 2. The four images went to Picsart, and the post preview for Instagram, Threads and X opened with the under-wraps caption above, set for Wednesday, December 30, at 12:00 PM ET.
-3. Bassam pressed Schedule on December 19 and confirmed it's scheduled. On the day, check that it is live on all three.
+3. Bassam pressed the button on December 19 and said it was scheduled. Picsart then reported it published on Instagram at 4:51 PM ET that day, not scheduled for December 30, and reported no Threads or X post: https://www.instagram.com/p/DhJViAtnBSd/
+4. Check Threads and X. Also check Picsart's scheduled posts: a December 30 copy would post to Instagram a second time.
 
 <!-- bassam-links:start -->
 ---
