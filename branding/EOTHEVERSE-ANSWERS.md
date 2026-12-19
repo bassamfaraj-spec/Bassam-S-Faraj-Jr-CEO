@@ -31,7 +31,7 @@ It is **not** the same thing as Bassam Going Beyond. Going Beyond (BRAND-01) is 
 |---|---|---|
 | **The Eotheverse** | The credit line is on every page, post and app screen, and on the links page; a public page carries it | The credit line is everywhere it's needed, and the prelaunch page is public at https://claude.ai/artifact/XBeEMkr54F8pE2rWGFnNcU |
 | **The Network Beyond** | 1) The prelaunch page is public. 2) Fans can install the app through TestFlight or the App Store. 3) A launch-day post goes out on every account. 4) The winning orbit's first drop is live, and the other five show their opening dates. | The page is public and the app is built. TestFlight needs the paid Apple Developer Program, which isn't confirmed. Launch-day posts are drafted. |
-| **The Brand of Bassam** | Links and signature are everywhere. Going Beyond posts every week. ClassyBassy has launched. LinkedIn is live. | Links and signature are done. The first post was scheduled for Dec 6. The ClassyBassy kit is ready, but its accounts aren't connected for posting. The LinkedIn address isn't confirmed. |
+| **The Brand of Bassam** | Links and signature are everywhere. Going Beyond posts every week. ClassyBassy has launched. LinkedIn is live. | Links and signature are done. The first post was scheduled for Dec 6. The ClassyBassy kit is ready, but its accounts aren't connected for posting. Bassam confirmed the LinkedIn address on Dec 19. |
 
 ## 4. The six orbits
 
@@ -136,10 +136,9 @@ business@phoenixhovan.com
 ## 7. Still open
 
 These need Bassam:
-1. Confirm the LinkedIn address. `linkedin.com/in/bassam-s-faraj-jr` is a best guess.
-2. Confirm that team M86Q5S763K is in the paid Apple Developer Program, which TestFlight needs.
-3. Name the membership, or say that there won't be one, before anything is charged (FAR-021).
-4. Make the patent decision for NovaLatch before any technical detail is shown (FAR-029).
+1. Confirm that team M86Q5S763K is in the paid Apple Developer Program, which TestFlight needs.
+2. Name the membership, or say that there won't be one, before anything is charged (FAR-021).
+3. Make the patent decision for NovaLatch before any technical detail is shown (FAR-029).
 
 <!-- bassam-links:start -->
 ---

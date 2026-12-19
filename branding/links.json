@@ -7,7 +7,7 @@
   "launch": "March 26, 2027",
   "business": "business@phoenixhovan.com",
   "links": [
-    {"site": "LinkedIn", "handle": "Bassam S Faraj Jr", "url": "https://www.linkedin.com/in/bassam-s-faraj-jr", "confirmed": false},
+    {"site": "LinkedIn", "handle": "Bassam S Faraj Jr", "url": "https://www.linkedin.com/in/bassam-s-faraj-jr", "confirmed": true},
     {"site": "Instagram", "handle": "@bassamanova", "url": "https://www.instagram.com/bassamanova", "confirmed": true},
     {"site": "Instagram", "handle": "@classybassy", "url": "https://www.instagram.com/classybassy", "confirmed": true},
     {"site": "Facebook", "handle": "classybassy", "url": "https://www.facebook.com/classybassy", "confirmed": true},

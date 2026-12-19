@@ -65,7 +65,7 @@ Send only to people who have a prior connection or a public business contact, on
 ## B0.4 Audience, platform and consent checklist
 
 - [ ] Each account is connected and owned by Bassam (Instagram and Threads for bassamanova and classybassy, X @Bassam_AnovA, Facebook classybassy, LinkedIn).
-- [ ] The LinkedIn profile URL has been confirmed (the links page uses `linkedin.com/in/bassam-s-faraj-jr` as a guess).
+- [x] The LinkedIn profile URL is confirmed: `linkedin.com/in/bassam-s-faraj-jr` (Bassam, December 19, 2026).
 - [ ] Tag people only with their permission; no photos of others without consent.
 - [ ] Send DMs and invitations only per B0.3.
 - [ ] Mark any sponsored or paid post as such (#ad).
