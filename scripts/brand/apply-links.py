@@ -42,6 +42,7 @@ DOCUMENTS = [
     "branding/WHATS-NEXT-CAMPAIGN.md",
     "branding/METASPHERE-SPOTLIGHT.md",
     "branding/NOVALATCH-SPOTLIGHT.md",
+    "branding/STUDIO-OS-SPOTLIGHT.md",
 ]
 PAGES = [
     "branding/network-beyond-prelaunch.html",

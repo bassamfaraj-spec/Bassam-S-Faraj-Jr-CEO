@@ -8,7 +8,9 @@
  *
  * Needs Playwright with Chromium (preinstalled on the cloud machine; on a
  * Mac: npm i -g playwright && npx playwright install chromium).
- * Then scripts/brand/make-reel.sh turns the Stories into the Reel.
+ * Then scripts/brand/make-reel.sh turns the Stories into the Reel, and
+ * scripts/brand/make-studio-os-reel.sh puts a screen recording of the app
+ * between the Studio OS title and vote cards.
  *
  * (c) 2026 Bassam S Faraj Jr. All rights reserved.
  */
@@ -205,6 +207,57 @@ function novalatchArt(size) {
 </svg>`;
 }
 
+// Orbit spotlight: BSFJ Studio OS, the Jan 6 Reel. Bassam's screen recording
+// of The Network Beyond app plays inside a phone window on studio-os-2-frame;
+// scripts/brand/make-studio-os-reel.sh puts the title card before it and the
+// vote card after it. The window's place and size must match that script.
+const STUDIO = '#3ED1A8';
+const studioStyle = spotStyle(STUDIO, '#CFF8EC');
+const WIN = { x: 194, y: 232, w: 692, h: 1500, r: 64 };
+
+// Key art: a chip with the flame at its core, wired out to the six orbits.
+function studioArt(size) {
+  const c = size / 2, chip = size * 0.3, half = chip / 2, R = size * 0.4;
+  let pins = '', traces = '', nodes = '';
+  for (let side = 0; side < 4; side++) {
+    for (let k = 0; k < 5; k++) {
+      const t = -half + chip * (k + 1) / 6, len = size * 0.028, w = size * 0.012;
+      const [x, y, pw, ph] = side === 0 ? [c + t - w / 2, c - half - len, w, len] : side === 1 ? [c + half, c + t - w / 2, len, w]
+        : side === 2 ? [c + t - w / 2, c + half, w, len] : [c - half - len, c + t - w / 2, len, w];
+      pins += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${pw.toFixed(1)}" height="${ph.toFixed(1)}" rx="2" fill="${STUDIO}" opacity=".7"/>`;
+    }
+  }
+  const clamp = (v) => Math.max(-half * 0.6, Math.min(half * 0.6, v));
+  ORBITS.forEach(([, , col], i) => {
+    const a = i / 6 * Math.PI * 2 - Math.PI / 2, nx = c + R * Math.cos(a), ny = c + R * Math.sin(a);
+    // A trace leaves the nearest side of the chip and turns once on its way to the orbit.
+    const pts = Math.abs(Math.cos(a)) > Math.abs(Math.sin(a))
+      ? [[c + Math.sign(Math.cos(a)) * (half + size * 0.03), c + clamp(ny - c)], [nx, c + clamp(ny - c)], [nx, ny]]
+      : [[c + clamp(nx - c), c + Math.sign(Math.sin(a)) * (half + size * 0.03)], [c + clamp(nx - c), ny], [nx, ny]];
+    traces += `<polyline points="${pts.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ')}" fill="none" stroke="${STUDIO}" stroke-opacity=".55" stroke-width="3" stroke-linejoin="round"/>`;
+    nodes += `<circle cx="${nx.toFixed(1)}" cy="${ny.toFixed(1)}" r="${(size * 0.05).toFixed(1)}" fill="${col}" opacity=".3" filter="url(#sglow)"/>
+      <circle cx="${nx.toFixed(1)}" cy="${ny.toFixed(1)}" r="${(size * 0.032).toFixed(1)}" fill="${col}"/>`;
+  });
+  const fk = chip * 0.0085, fx = c - 32 * fk, fy = c - 40 * fk;
+  return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true">
+  <defs>
+    <filter id="sglow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="${(size * 0.018).toFixed(1)}"/></filter>
+    <radialGradient id="score"><stop offset="0" stop-color="${STUDIO}" stop-opacity=".55"/><stop offset="1" stop-color="${STUDIO}" stop-opacity="0"/></radialGradient>
+    <linearGradient id="sflame" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="${EMBER}"/><stop offset="1" stop-color="#FFB36B"/></linearGradient>
+  </defs>
+  <circle cx="${c}" cy="${c}" r="${(R * 1.18).toFixed(1)}" fill="url(#score)" opacity=".5"/>
+  <circle cx="${c}" cy="${c}" r="${R.toFixed(1)}" fill="none" stroke="rgba(255,247,242,.14)" stroke-width="2" stroke-dasharray="4 12"/>
+  ${traces}${pins}
+  <rect x="${c - half}" y="${c - half}" width="${chip}" height="${chip}" rx="${(chip * 0.16).toFixed(1)}" fill="#0C2720" stroke="${STUDIO}" stroke-width="4"/>
+  <rect x="${c - half * 0.72}" y="${c - half * 0.72}" width="${chip * 0.72}" height="${chip * 0.72}" rx="${(chip * 0.1).toFixed(1)}" fill="none" stroke="${STUDIO}" stroke-opacity=".35" stroke-width="2"/>
+  <g transform="translate(${fx.toFixed(1)} ${fy.toFixed(1)}) scale(${fk.toFixed(3)})">
+    <path d="M32 2C36 18 52 26 52 46C52 64 42 76 32 78C22 76 12 64 12 46C12 34 20 28 22 18C26 26 28 30 30 32C30 22 30 12 32 2Z" fill="url(#sflame)"/>
+    <path d="M32 40C35 48 42 52 42 60C42 68 37 73 32 74C27 73 22 68 22 60C22 54 26 51 27 46C29 50 31 51 31 52C31 48 31 44 32 40Z" fill="${CHAR}" opacity=".35"/>
+  </g>
+  ${nodes}
+</svg>`;
+}
+
 const novaSteps = [['The sketch', 'The idea, on paper'], ['The prototype', 'A first working build'], ['The tests', 'Real use, real feedback']];
 const problemSlide = NOVALATCH_PROBLEM
   ? `<div class="d" style="font-size:60px;font-weight:700;line-height:1.22;margin-top:56px">${esc(NOVALATCH_PROBLEM)}</div>
@@ -369,6 +422,30 @@ const frames = [
       <div class="d" style="font-size:54px;font-weight:700">Vote on the prelaunch page.</div>
       <div class="mute" style="font-size:38px;margin-top:18px">Six orbits. You pick which opens first.</div>
     </div>${metaTag}`],
+  ['studio-os/studio-os-1-title.png', S, 'rgba(20,130,104,.8)', `${studioStyle}
+    <div class="top k">Orbit spotlight</div>
+    <div style="position:absolute;top:290px;left:0;right:0;display:flex;justify-content:center">${studioArt(700)}</div>
+    <div style="position:absolute;top:1030px;left:0;right:0;text-align:center;padding:0 80px">
+      <div class="k cy" style="display:inline-block;font-size:40px;letter-spacing:.3em;padding:12px 18px 12px 30px;border:3px solid ${STUDIO};border-radius:40px;background:rgba(10,32,27,.92)">BSFJ</div>
+      <div class="d cgrad" style="font-size:150px;font-weight:900;line-height:1;margin-top:14px;letter-spacing:-.01em">STUDIO OS</div>
+      <div class="mute" style="font-size:44px;margin-top:26px">The software running the studio</div>
+      <div class="crule"></div>
+      <div class="d" style="font-size:54px;font-weight:700;line-height:1.25">A first look:<br>The Network Beyond app</div>
+      <div class="mute" style="font-size:38px;margin-top:18px">In development</div>
+    </div>${tag}`],
+  ['studio-os/studio-os-2-frame.png', S, 'rgba(20,130,104,.7)', `${studioStyle}
+    <div class="k cy" style="position:absolute;top:118px;left:0;right:0;text-align:center;font-size:30px;letter-spacing:.24em">BSFJ Studio OS · A first look</div>
+    <div style="position:absolute;left:${WIN.x - 10}px;top:${WIN.y - 10}px;width:${WIN.w + 20}px;height:${WIN.h + 20}px;border-radius:${WIN.r + 10}px;border:4px solid ${STUDIO};box-shadow:0 0 60px rgba(62,209,168,.45)"></div>
+    <div style="position:absolute;left:${WIN.x}px;top:${WIN.y}px;width:${WIN.w}px;height:${WIN.h}px;border-radius:${WIN.r}px;background:#070B0A"></div>
+    <div class="mute" style="position:absolute;bottom:96px;left:0;right:0;text-align:center;font-size:34px;font-weight:600">The Network Beyond app · in development</div>`],
+  ['studio-os/studio-os-3-vote.png', S, 'rgba(20,130,104,.8)', `${studioStyle}
+    <div class="top k">Your vote</div>
+    <div class="f" style="justify-content:flex-start;padding-top:330px">
+      <div class="d" style="font-size:112px;font-weight:900;line-height:.98">SHOULD<br><span class="cgrad">STUDIO OS</span><br>OPEN FIRST?</div>
+      ${orbitRing(620, 4)}
+      <div class="d" style="font-size:58px;font-weight:700">Vote on the prelaunch page.</div>
+      <div class="mute" style="font-size:40px;margin-top:20px">You pick which of the six orbits opens first</div>
+    </div>${tag}`],
 ];
 
 (async () => {

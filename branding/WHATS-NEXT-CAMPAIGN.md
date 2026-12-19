@@ -24,7 +24,7 @@ This is the public plan from today to launch day. The control panels read the sa
 | Wed Dec 16, 2026 · 12:00 PM | **Orbit spotlight: Echo Frequency** | Instagram · Threads · X | Carousel | Draft | Choose a 30-second preview from the song in progress |
 | Wed Dec 23, 2026 · 12:00 PM | **Orbit spotlight: Metasphere** | Instagram · Threads · X | Carousel | Scheduled | Bassam scheduled it on Dec 19 for Dec 23 at 12:00 PM ET on Instagram, Threads and X (logline A). The preview didn't confirm it, but he found it in Picsart's scheduled posts the same day. Check that it is live on all three |
 | Wed Dec 30, 2026 · 12:00 PM | **Orbit spotlight: NovaLatch** | Instagram · Threads · X | Carousel | Scheduled | Bassam scheduled it on Dec 19 for Dec 30 at 12:00 PM ET on Instagram, Threads and X (slide 2 under wraps). Check that it is live on all three |
-| Wed Jan 6, 2027 · 12:00 PM | **Orbit spotlight: BSFJ Studio OS** | Instagram · Threads · X · LinkedIn | Screen recording | Draft | Record The Network Beyond app on iPhone |
+| Wed Jan 6, 2027 · 12:00 PM | **Orbit spotlight: BSFJ Studio OS** | Instagram · Threads · X · LinkedIn | Reel (screen recording) | Needs your recording | Record The Network Beyond app for about 30 seconds, following the shot list in `STUDIO-OS-SPOTLIGHT.md`, then send it. I cut the Reel and open the post preview for Jan 6 at 12:00 PM ET; LinkedIn goes from the LinkedIn app |
 | Wed Jan 13, 2027 · 11:00 AM | **ClassyBassy picks #1** | Instagram and Facebook classybassy | Carousel | Planned | Your photos of three picks |
 | Mon Jan 25, 2027 · 12:00 PM | **60 days to launch** | All accounts | Image + Stories | Planned | — |
 | Wed Feb 24, 2027 · 12:00 PM | **30 days to launch — vote standings** | All accounts | Image + Stories | Planned | — |
@@ -40,6 +40,7 @@ This is the public plan from today to launch day. The control panels read the sa
 - **Monologue:** the script in `MONOLOGUE-WHATS-NEXT.md`.
 - **Metasphere spotlight (scheduled for Dec 23 at noon):** four slides in `branding/media/metasphere/`, the captions and the picked logline (A) in `METASPHERE-SPOTLIGHT.md`.
 - **NovaLatch spotlight (scheduled for Dec 30 at noon):** four slides in `branding/media/novalatch/` and the captions in `NOVALATCH-SPOTLIGHT.md`. Slide 2 keeps it under wraps, as you picked on Dec 19.
+- **BSFJ Studio OS spotlight (Jan 6):** the title card, phone frame and vote card in `branding/media/studio-os/`, the shot list and captions in `STUDIO-OS-SPOTLIGHT.md`, and `scripts/brand/make-studio-os-reel.sh` to cut the Reel from your recording.
 - **Answers:** `EOTHEVERSE-ANSWERS.md`, the source for the FAQ on the page and in the app.
 
 ## Needs Bassam
@@ -48,6 +49,7 @@ This is the public plan from today to launch day. The control panels read the sa
 2. Record the monologue.
 3. Connect or switch to @classybassy, or post from the apps.
 4. Send photos of your picks, your work and your world. The Bassam System will cut Stories and Reels from them.
+5. Record The Network Beyond app for the Jan 6 BSFJ Studio OS spotlight: about 30 seconds, following the shot list in `STUDIO-OS-SPOTLIGHT.md`.
 
 <!-- bassam-links:start -->
 ---
