@@ -22,7 +22,7 @@ This is the public plan from today to launch day. The control panels read the sa
 | Sun Dec 13, 2026 · 11:00 AM | **ClassyBassy — launch Stories** | Instagram Stories @classybassy | 3 story frames | Ready to post from the app | Post from the Instagram app signed in as @classybassy |
 | Wed Dec 16, 2026 · 12:00 PM | **What's coming next — Reel** | Instagram @bassamanova · Threads @bassamanova · X @Bassam_AnovA | Reel (9:16 video) | Done on Instagram | Live on Instagram since 6:07 AM ET Dec 16: https://www.instagram.com/reel/DhAdVgNsOjd/ Threads and X: a preview was opened for noon Dec 16; whether it went out is not confirmed |
 | Wed Dec 16, 2026 · 12:00 PM | **Orbit spotlight: Echo Frequency** | Instagram · Threads · X | Carousel | Draft | Choose a 30-second preview from the song in progress |
-| Wed Dec 23, 2026 · 12:00 PM | **Orbit spotlight: Metasphere** | Instagram · Threads · X | Carousel | Needs your check | Bassam pressed Schedule on Dec 19 for Dec 23 at 12:00 PM ET on Instagram, Threads and X (logline A), but Picsart didn't confirm it went through. Check Picsart's scheduled posts before scheduling it again, so it doesn't go out twice |
+| Wed Dec 23, 2026 · 12:00 PM | **Orbit spotlight: Metasphere** | Instagram · Threads · X | Carousel | Scheduled | Bassam scheduled it on Dec 19 for Dec 23 at 12:00 PM ET on Instagram, Threads and X (logline A). The preview didn't confirm it, but he found it in Picsart's scheduled posts the same day. Check that it is live on all three |
 | Wed Dec 30, 2026 · 12:00 PM | **Orbit spotlight: NovaLatch** | Instagram · Threads · X | Carousel | Needs your post | Under wraps picked Dec 19. The post preview is open, set for Dec 30 at 12:00 PM ET: press Schedule |
 | Wed Jan 6, 2027 · 12:00 PM | **Orbit spotlight: BSFJ Studio OS** | Instagram · Threads · X · LinkedIn | Screen recording | Draft | Record The Network Beyond app on iPhone |
 | Wed Jan 13, 2027 · 11:00 AM | **ClassyBassy picks #1** | Instagram and Facebook classybassy | Carousel | Planned | Your photos of three picks |
@@ -38,7 +38,7 @@ This is the public plan from today to launch day. The control panels read the sa
 - **Stories:** six "What's coming next" frames and three ClassyBassy frames in `branding/media/stories/`. On the six, frame 4 (`whats-next-4-vote.png`) takes a poll sticker, "Which orbit first?", and frame 6 (`whats-next-6-follow.png`) a countdown sticker set to March 26, 2027.
 - **ClassyBassy:** feed image `branding/media/classybassy-launch-post.png` and the copy in `CLASSYBASSY-LAUNCH-KIT.md`.
 - **Monologue:** the script in `MONOLOGUE-WHATS-NEXT.md`.
-- **Metasphere spotlight (Dec 23 at noon, schedule not confirmed):** four slides in `branding/media/metasphere/`, the captions and the picked logline (A) in `METASPHERE-SPOTLIGHT.md`.
+- **Metasphere spotlight (scheduled for Dec 23 at noon):** four slides in `branding/media/metasphere/`, the captions and the picked logline (A) in `METASPHERE-SPOTLIGHT.md`.
 - **NovaLatch spotlight (Dec 30):** four slides in `branding/media/novalatch/` and the captions in `NOVALATCH-SPOTLIGHT.md`. Slide 2 keeps it under wraps, as you picked on Dec 19.
 - **Answers:** `EOTHEVERSE-ANSWERS.md`, the source for the FAQ on the page and in the app.
 
@@ -49,7 +49,6 @@ This is the public plan from today to launch day. The control panels read the sa
 3. Connect or switch to @classybassy, or post from the apps.
 4. Send photos of your picks, your work and your world. The Bassam System will cut Stories and Reels from them.
 5. Press Schedule on the NovaLatch spotlight preview, set for Dec 30 at noon (`NOVALATCH-SPOTLIGHT.md`).
-6. Check that the Metasphere spotlight is in Picsart's scheduled posts for Dec 23 at noon. Picsart didn't confirm your Schedule press, so look before scheduling it again.
 
 <!-- bassam-links:start -->
 ---
