@@ -22,7 +22,7 @@ This is the public plan from today to launch day. The control panels read the sa
 | Sun Dec 13, 2026 · 11:00 AM | **ClassyBassy — launch Stories** | Instagram Stories @classybassy | 3 story frames | Ready to post from the app | Post from the Instagram app signed in as @classybassy |
 | Wed Dec 16, 2026 · 12:00 PM | **What's coming next — Reel** | Instagram @bassamanova · Threads @bassamanova · X @Bassam_AnovA | Reel (9:16 video) | Done on Instagram | Live on Instagram since 6:07 AM ET Dec 16: https://www.instagram.com/reel/DhAdVgNsOjd/ Threads and X: a preview was opened for noon Dec 16; whether it went out is not confirmed |
 | Wed Dec 16, 2026 · 12:00 PM | **Orbit spotlight: Echo Frequency** | Instagram · Threads · X | Carousel | Draft | Choose a 30-second preview from the song in progress |
-| Wed Dec 23, 2026 · 12:00 PM | **Orbit spotlight: Metasphere** | Instagram · Threads · X | Carousel | Draft | Logline and key art for the first series |
+| Wed Dec 23, 2026 · 12:00 PM | **Orbit spotlight: Metasphere** | Instagram · Threads · X | Carousel | Needs your OK | Draft ready in branding/METASPHERE-SPOTLIGHT.md: pick a logline (A, B or C) or send yours, then I'll open the post preview for Dec 23 at noon |
 | Wed Dec 30, 2026 · 12:00 PM | **Orbit spotlight: NovaLatch** | Instagram · Threads · X | Carousel | Draft | The problem it solves only, no technical detail before the patent decision (FAR-029) |
 | Wed Jan 6, 2027 · 12:00 PM | **Orbit spotlight: BSFJ Studio OS** | Instagram · Threads · X · LinkedIn | Screen recording | Draft | Record The Network Beyond app on iPhone |
 | Wed Jan 13, 2027 · 11:00 AM | **ClassyBassy picks #1** | Instagram and Facebook classybassy | Carousel | Planned | Your photos of three picks |
@@ -38,6 +38,7 @@ This is the public plan from today to launch day. The control panels read the sa
 - **Stories:** six "What's coming next" frames and three ClassyBassy frames in `branding/media/stories/`. On the six, frame 4 (`whats-next-4-vote.png`) takes a poll sticker, "Which orbit first?", and frame 6 (`whats-next-6-follow.png`) a countdown sticker set to March 26, 2027.
 - **ClassyBassy:** feed image `branding/media/classybassy-launch-post.png` and the copy in `CLASSYBASSY-LAUNCH-KIT.md`.
 - **Monologue:** the script in `MONOLOGUE-WHATS-NEXT.md`.
+- **Metasphere spotlight (Dec 23):** four slides in `branding/media/metasphere/`, the captions and three logline options in `METASPHERE-SPOTLIGHT.md`.
 - **Answers:** `EOTHEVERSE-ANSWERS.md`, the source for the FAQ on the page and in the app.
 
 ## Needs Bassam
@@ -46,6 +47,7 @@ This is the public plan from today to launch day. The control panels read the sa
 2. Record the monologue.
 3. Connect or switch to @classybassy, or post from the apps.
 4. Send photos of your picks, your work and your world. The Bassam System will cut Stories and Reels from them.
+5. Pick the logline for the Metasphere spotlight on Dec 23 (`METASPHERE-SPOTLIGHT.md`).
 
 <!-- bassam-links:start -->
 ---

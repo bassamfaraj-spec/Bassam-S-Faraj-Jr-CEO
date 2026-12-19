@@ -40,6 +40,7 @@ DOCUMENTS = [
     "branding/CLASSYBASSY-LAUNCH-KIT.md",
     "branding/MONOLOGUE-WHATS-NEXT.md",
     "branding/WHATS-NEXT-CAMPAIGN.md",
+    "branding/METASPHERE-SPOTLIGHT.md",
 ]
 PAGES = [
     "branding/network-beyond-prelaunch.html",

@@ -3,7 +3,8 @@
  * render-media.js — draws the "What's coming next" and ClassyBassy Stories
  * and posts from text, so they can be redrawn whenever the words change.
  *
- *   node scripts/brand/render-media.js        # writes branding/media/...
+ *   node scripts/brand/render-media.js             # writes branding/media/...
+ *   node scripts/brand/render-media.js metasphere  # only files whose path has that word
  *
  * Needs Playwright with Chromium (preinstalled on the cloud machine; on a
  * Mac: npm i -g playwright && npx playwright install chromium).
@@ -17,7 +18,6 @@ const { chromium } = require('playwright');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const OUT = path.join(ROOT, 'branding', 'media');
-const STORIES = path.join(OUT, 'stories');
 
 const EMBER = '#D2461F', GOLD = '#E8B21E', ROSE = '#E2577E', INK = '#FFF7F2', CHAR = '#141214';
 const ORBITS = [
@@ -68,6 +68,88 @@ body{font-family:Inter,sans-serif;color:${INK};background:${CHAR};position:relat
 const S = { w: 1080, h: 1920 };
 const credit = `<div class="top k">The Brand of Bassam</div>`;
 const tag = `<div class="bottom mute">The Network Beyond · 3.26.27</div>`;
+
+// Orbit spotlight: Metasphere, the Dec 23 carousel. Four 1080x1350 slides,
+// since X takes up to four images. The logline is the one Bassam picks in
+// branding/METASPHERE-SPOTLIGHT.md: change it here, then run
+//   node scripts/brand/render-media.js metasphere
+const CYAN = '#4CC0F0';
+const METASPHERE_LOGLINE = 'A broke young filmmaker stumbles into the Metasphere, a hidden world where every story ever told is still playing out, and has to repair the ones that are breaking before their endings spill into ours.';
+const P = { w: 1080, h: 1350 };
+const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const metaStyle = `<style>
+.cy{color:${CYAN}}
+.cgrad{background:linear-gradient(180deg,#D9F4FF,${CYAN});-webkit-background-clip:text;background-clip:text;color:transparent}
+.crule{width:200px;height:4px;background:${CYAN};border-radius:2px;margin:44px auto 36px}
+.ptop{position:absolute;top:96px;left:0;right:0;text-align:center}
+.pbottom{position:absolute;bottom:72px;left:0;right:0;text-align:center;font-size:34px;font-weight:600}
+</style>`;
+const metaTag = '<div class="pbottom mute">The Network Beyond · 3.26.27</div>';
+
+// Key art: a wireframe world of story panels with a lit doorway at its heart.
+// It suits live action or animation, and shows no faces or likenesses.
+function metasphereArt(size) {
+  const c = size / 2, R = size * 0.4, rx = R * 1.2, ry = R * 0.36;
+  let s = 97;
+  const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  let grid = '';
+  for (let i = 0; i < 12; i++) {
+    grid += `<ellipse cx="${c}" cy="${c}" rx="${(Math.abs(Math.cos(i * Math.PI / 12)) * R).toFixed(1)}" ry="${R}"/>`;
+  }
+  for (const deg of [-60, -40, -20, 0, 20, 40, 60]) {
+    const p = deg * Math.PI / 180, w = Math.cos(p) * R;
+    grid += `<ellipse cx="${c}" cy="${(c + Math.sin(p) * R).toFixed(1)}" rx="${w.toFixed(1)}" ry="${(w * 0.14).toFixed(1)}"/>`;
+  }
+  const tints = [CYAN, CYAN, CYAN, '#9B84FF', '#FF7A4D', '#F27BA0', '#F2C94C'];
+  let panels = '';
+  for (let i = 0; i < 30; i++) {
+    const lon = (rnd() * 2 - 1) * 1.25, lat = (rnd() * 2 - 1) * 1.05;
+    const x = c + Math.sin(lon) * Math.cos(lat) * R, y = c + Math.sin(lat) * R;
+    const depth = Math.cos(lon) * Math.cos(lat);
+    if (Math.abs(x - c) < size * 0.1 && Math.abs(y - c) < size * 0.17) continue;  // keep the doorway clear
+    const w = (18 + rnd() * 34) * (0.45 + depth * 0.75), h = w * (0.56 + rnd() * 0.3);
+    panels += `<rect x="${(x - w / 2).toFixed(1)}" y="${(y - h / 2).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="${(w * 0.12).toFixed(1)}" fill="${tints[i % tints.length]}" opacity="${(0.25 + depth * 0.55).toFixed(2)}"/>`;
+  }
+  const dw = size * 0.11, dh = size * 0.2, tilt = `rotate(-14 ${c} ${c})`;
+  return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true">
+  <defs>
+    <radialGradient id="mglow"><stop offset="0" stop-color="${CYAN}" stop-opacity=".45"/><stop offset=".6" stop-color="${CYAN}" stop-opacity=".12"/><stop offset="1" stop-color="${CYAN}" stop-opacity="0"/></radialGradient>
+    <linearGradient id="door" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#BDEBFF"/></linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9F4FF" stop-opacity=".5"/><stop offset="1" stop-color="#D9F4FF" stop-opacity="0"/></linearGradient>
+    <filter id="soft" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="${(size * 0.025).toFixed(1)}"/></filter>
+  </defs>
+  <circle cx="${c}" cy="${c}" r="${(R * 1.25).toFixed(1)}" fill="url(#mglow)"/>
+  <ellipse cx="${c}" cy="${c}" rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}" fill="none" stroke="${GOLD}" stroke-opacity=".28" stroke-width="3" transform="${tilt}"/>
+  <g fill="none" stroke="${CYAN}" stroke-opacity=".3" stroke-width="2">${grid}</g>
+  <circle cx="${c}" cy="${c}" r="${R}" fill="none" stroke="${CYAN}" stroke-opacity=".75" stroke-width="3"/>
+  ${panels}
+  <path d="M${c - dw / 2} ${c + dh / 2} L${c + dw / 2} ${c + dh / 2} L${c + dw * 1.7} ${c + dh * 1.5} L${c - dw * 1.7} ${c + dh * 1.5} Z" fill="url(#beam)"/>
+  <rect x="${c - dw * 0.75}" y="${c - dh * 0.62}" width="${dw * 1.5}" height="${dh * 1.24}" rx="${dw * 0.75}" fill="#9FE3FF" filter="url(#soft)" opacity=".85"/>
+  <path d="M${c - dw / 2} ${c + dh / 2} L${c - dw / 2} ${c - dh / 2 + dw / 2} A${dw / 2} ${dw / 2} 0 0 1 ${c + dw / 2} ${c - dh / 2 + dw / 2} L${c + dw / 2} ${c + dh / 2} Z" fill="url(#door)"/>
+  <g transform="${tilt}">
+    <path d="M${(c - rx).toFixed(1)} ${c} A${rx.toFixed(1)} ${ry.toFixed(1)} 0 0 0 ${(c + rx).toFixed(1)} ${c}" fill="none" stroke="${GOLD}" stroke-opacity=".85" stroke-width="3"/>
+    <circle cx="${(c + rx * Math.cos(0.55)).toFixed(1)}" cy="${(c + ry * Math.sin(0.55)).toFixed(1)}" r="${(size * 0.022).toFixed(1)}" fill="${EMBER}"/>
+  </g>
+</svg>`;
+}
+
+// The six orbits as on the vote Story, with one orbit picked out.
+function orbitRing(size, pick) {
+  const c = size / 2, outer = size * 0.4, inner = size * 0.25;
+  return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" style="margin:34px 0 18px" aria-hidden="true">
+    <defs><radialGradient id="core2"><stop offset="0" stop-color="#FFB36B"/><stop offset="1" stop-color="${EMBER}"/></radialGradient></defs>
+    <circle cx="${c}" cy="${c}" r="${outer}" fill="none" stroke="rgba(255,247,242,.22)" stroke-width="3" stroke-dasharray="6 14"/>
+    <circle cx="${c}" cy="${c}" r="${inner}" fill="none" stroke="rgba(255,247,242,.16)" stroke-width="3"/>
+    <circle cx="${c}" cy="${c}" r="${(size * 0.07).toFixed(1)}" fill="url(#core2)"/>
+    ${ORBITS.map(([, , col], i) => {
+      const a = i / 6 * Math.PI * 2 - Math.PI / 2, r = i % 2 ? inner : outer;
+      const x = (c + r * Math.cos(a)).toFixed(1), y = (c + r * Math.sin(a)).toFixed(1);
+      return i === pick
+        ? `<circle cx="${x}" cy="${y}" r="${(size * 0.115).toFixed(1)}" fill="none" stroke="${col}" stroke-width="3" opacity=".8"/><circle cx="${x}" cy="${y}" r="${(size * 0.075).toFixed(1)}" fill="${col}"/>`
+        : `<circle cx="${x}" cy="${y}" r="${(size * 0.045).toFixed(1)}" fill="${col}" opacity=".55"/>`;
+    }).join('')}
+  </svg>`;
+}
 
 const frames = [
   ['stories/whats-next-1-coming.png', S, 'rgba(122,31,12,.95)', `${credit}
@@ -147,19 +229,56 @@ const frames = [
       <div class="d" style="font-size:60px;font-weight:700">Style · Tech · Leisure</div>
       <div class="mute" style="font-size:40px;margin-top:22px">Picks I actually live with.</div>
     </div><div class="bottom" style="bottom:70px;font-size:34px">@classybassy · 3.26.27</div>`],
+  ['metasphere/metasphere-1-key-art.png', P, 'rgba(18,96,140,.9)', `${metaStyle}
+    <div class="ptop k" style="font-size:34px">Orbit spotlight</div>
+    <div style="position:absolute;top:156px;left:0;right:0;display:flex;justify-content:center">${metasphereArt(760)}</div>
+    <div style="position:absolute;top:948px;left:0;right:0;text-align:center">
+      <div class="d cgrad" style="font-size:124px;font-weight:900;line-height:1;letter-spacing:-.01em">METASPHERE</div>
+      <div class="mute" style="font-size:44px;margin-top:26px">Series 01 · in development</div>
+    </div>${metaTag}`],
+  ['metasphere/metasphere-2-logline.png', P, 'rgba(18,96,140,.75)', `${metaStyle}
+    <div class="ptop k" style="font-size:34px">Metasphere · Series 01</div>
+    <div class="f" style="padding:0 100px">
+      <div class="k cy" style="font-size:30px;letter-spacing:.24em">The first series</div>
+      <div class="d cgrad" style="font-size:200px;font-weight:900;line-height:.62;margin-top:60px">“</div>
+      <div class="d" style="font-size:60px;font-weight:700;line-height:1.22;margin-top:6px">${esc(METASPHERE_LOGLINE)}</div>
+      <div class="crule"></div>
+      <div class="mute" style="font-size:40px">In development</div>
+    </div>${metaTag}`],
+  ['metasphere/metasphere-3-next.png', P, 'rgba(18,96,140,.7)', `${metaStyle}
+    <div class="ptop k" style="font-size:34px">Metasphere</div>
+    <div class="f" style="align-items:stretch;padding:0 110px">
+      <div class="d" style="font-size:112px;font-weight:900;line-height:.95;text-align:center;margin-bottom:64px">WHAT<br><span class="cgrad">COMES NEXT</span></div>
+      ${[['The series bible', 'The world, its rules, its people'], ['The pilot script', 'Episode one, page by page'], ['The pitch deck', 'The series, ready to pitch']].map(([n, t], i) => `<div style="display:flex;align-items:center;gap:34px;margin:22px 0;text-align:left">
+        <span class="d" style="flex:none;width:76px;height:76px;border-radius:50%;background:${CYAN};box-shadow:0 0 36px ${CYAN};color:${CHAR};font-size:40px;font-weight:900;display:flex;align-items:center;justify-content:center">${i + 1}</span>
+        <span><span class="d" style="display:block;font-size:60px;font-weight:800;line-height:1.05">${n}</span>
+        <span class="mute" style="display:block;font-size:36px;margin-top:6px">${t}</span></span></div>`).join('')}
+      <div class="mute" style="font-size:38px;line-height:1.35;text-align:center;margin-top:60px">After launch: development diaries,<br>from the first page to the pitch.</div>
+    </div>${metaTag}`],
+  ['metasphere/metasphere-4-vote.png', P, 'rgba(18,96,140,.85)', `${metaStyle}
+    <div class="ptop k" style="font-size:34px">Your vote</div>
+    <div class="f" style="justify-content:flex-start;padding-top:200px">
+      <div class="d" style="font-size:100px;font-weight:900;line-height:.98">SHOULD<br><span class="cgrad">METASPHERE</span><br>OPEN FIRST?</div>
+      ${orbitRing(500, 2)}
+      <div class="d" style="font-size:54px;font-weight:700">Vote on the prelaunch page.</div>
+      <div class="mute" style="font-size:38px;margin-top:18px">Six orbits. You pick which opens first.</div>
+    </div>${metaTag}`],
 ];
 
 (async () => {
-  fs.mkdirSync(STORIES, { recursive: true });
+  const only = process.argv[2];  // e.g. "metasphere" draws only the files whose path has it
   const browser = await chromium.launch();
   const ctx = await browser.newContext({ deviceScaleFactor: 1 });
   const pg = await ctx.newPage();
   let seed = 11;
   for (const [file, size, glow, body] of frames) {
-    await pg.setViewportSize({ width: size.w, height: size.h });
-    await pg.setContent(page({ w: size.w, h: size.h, glow, body, seed: seed += 13 }), { waitUntil: 'load' });
-    await pg.evaluate(() => document.fonts.ready);
+    seed += 13;  // each frame keeps its own star field, drawn or not
+    if (only && !file.includes(only)) continue;
     const out = path.join(OUT, file);
+    fs.mkdirSync(path.dirname(out), { recursive: true });
+    await pg.setViewportSize({ width: size.w, height: size.h });
+    await pg.setContent(page({ w: size.w, h: size.h, glow, body, seed }), { waitUntil: 'load' });
+    await pg.evaluate(() => document.fonts.ready);
     await pg.screenshot({ path: out, type: 'png' });
     console.log('wrote', path.relative(ROOT, out));
   }
