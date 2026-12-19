@@ -41,6 +41,7 @@ DOCUMENTS = [
     "branding/MONOLOGUE-WHATS-NEXT.md",
     "branding/WHATS-NEXT-CAMPAIGN.md",
     "branding/METASPHERE-SPOTLIGHT.md",
+    "branding/NOVALATCH-SPOTLIGHT.md",
 ]
 PAGES = [
     "branding/network-beyond-prelaunch.html",

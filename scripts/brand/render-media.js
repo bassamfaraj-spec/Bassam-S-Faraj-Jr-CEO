@@ -77,13 +77,15 @@ const CYAN = '#4CC0F0';
 const METASPHERE_LOGLINE = 'A broke young filmmaker stumbles into the Metasphere, a hidden world where every story ever told is still playing out, and has to repair the ones that are breaking before their endings spill into ours.';
 const P = { w: 1080, h: 1350 };
 const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const metaStyle = `<style>
-.cy{color:${CYAN}}
-.cgrad{background:linear-gradient(180deg,#D9F4FF,${CYAN});-webkit-background-clip:text;background-clip:text;color:transparent}
-.crule{width:200px;height:4px;background:${CYAN};border-radius:2px;margin:44px auto 36px}
+// Styles for an orbit spotlight; .cy, .cgrad and .crule take the orbit's color.
+const spotStyle = (col, light) => `<style>
+.cy{color:${col}}
+.cgrad{background:linear-gradient(180deg,${light},${col});-webkit-background-clip:text;background-clip:text;color:transparent}
+.crule{width:200px;height:4px;background:${col};border-radius:2px;margin:44px auto 36px}
 .ptop{position:absolute;top:96px;left:0;right:0;text-align:center}
 .pbottom{position:absolute;bottom:72px;left:0;right:0;text-align:center;font-size:34px;font-weight:600}
 </style>`;
+const metaStyle = spotStyle(CYAN, '#D9F4FF');
 const metaTag = '<div class="pbottom mute">The Network Beyond · 3.26.27</div>';
 
 // Key art: a wireframe world of story panels with a lit doorway at its heart.
@@ -150,6 +152,69 @@ function orbitRing(size, pick) {
     }).join('')}
   </svg>`;
 }
+
+// Orbit spotlight: NovaLatch, the Dec 30 carousel. Until there is a patent
+// decision (FAR-029) it shows the problem only, never a shape, part or
+// mechanism. Slide 2 comes in two versions:
+//   - under wraps: reveals nothing that isn't already public;
+//   - the problem: Bassam's words, read from a private file (records/ is kept
+//     out of git) and drawn into records/products/media/, so the wording stays
+//     private until he and a patent attorney clear it for posting.
+const NOVA = '#F2C94C';
+const novaStyle = spotStyle(NOVA, '#FFF3C4');
+const PRIVATE_MEDIA = path.join(ROOT, 'records', 'products', 'media');
+const PROBLEM_FILE = path.join(ROOT, 'records', 'products', 'INV-01-NOVALATCH-PROBLEM.txt');
+const NOVALATCH_PROBLEM = fs.existsSync(PROBLEM_FILE) ? fs.readFileSync(PROBLEM_FILE, 'utf8').trim() : '';
+
+// Key art: a blueprint nobody can read, taped shut, with a nova breaking out.
+function novalatchArt(size) {
+  const W = size, bx = W * 0.1, by = W * 0.16, bw = W * 0.8, bh = W * 0.6;
+  let s = 41;
+  const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  let grid = '';
+  for (let i = 0; i <= 16; i++) { const x = (bx + bw * i / 16).toFixed(1); grid += `<line x1="${x}" y1="${by}" x2="${x}" y2="${by + bh}"/>`; }
+  for (let i = 0; i <= 12; i++) { const y = (by + bh * i / 12).toFixed(1); grid += `<line x1="${bx}" y1="${y}" x2="${bx + bw}" y2="${y}"/>`; }
+  let hidden = '';
+  for (let i = 0; i < 9; i++) {
+    const w = bw * (0.12 + rnd() * 0.22), h = bh * (0.08 + rnd() * 0.2);
+    const x = bx + bw * 0.06 + rnd() * (bw * 0.88 - w), y = by + bh * 0.08 + rnd() * (bh * 0.84 - h);
+    hidden += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="${(h * 0.3).toFixed(1)}" fill="#CFE6FF" opacity="${(0.18 + rnd() * 0.22).toFixed(2)}"/>`;
+  }
+  const cx = bx + bw * 0.76, cy = by + bh * 0.26, r = W * 0.15;
+  const star = (R, k) => `M${cx} ${cy - R} Q${cx + R * k} ${cy - R * k} ${cx + R} ${cy} Q${cx + R * k} ${cy + R * k} ${cx} ${cy + R} Q${cx - R * k} ${cy + R * k} ${cx - R} ${cy} Q${cx - R * k} ${cy - R * k} ${cx} ${cy - R} Z`;
+  const tilt = `rotate(-3 ${W / 2} ${W / 2})`, ty = by + bh * 0.6, th = W * 0.075;
+  return `<svg width="${W}" height="${W}" viewBox="0 0 ${W} ${W}" aria-hidden="true">
+  <defs>
+    <filter id="nb" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="${(W * 0.012).toFixed(1)}"/></filter>
+    <filter id="ng" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="${(W * 0.03).toFixed(1)}"/></filter>
+    <radialGradient id="nova"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".35" stop-color="#FFF3C4"/><stop offset="1" stop-color="${NOVA}"/></radialGradient>
+    <clipPath id="sheet"><rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="18"/></clipPath>
+  </defs>
+  <rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="18" fill="#123156" stroke="#5E8DC0" stroke-opacity=".6" stroke-width="3" transform="${tilt}"/>
+  <g transform="${tilt}" clip-path="url(#sheet)">
+    <g stroke="#9CC3EE" stroke-opacity=".16" stroke-width="1.5">${grid}</g>
+    <g filter="url(#nb)">${hidden}</g>
+  </g>
+  <g transform="rotate(-9 ${W / 2} ${W / 2})">
+    <rect x="${(bx - bw * 0.05).toFixed(1)}" y="${ty.toFixed(1)}" width="${(bw * 1.1).toFixed(1)}" height="${th.toFixed(1)}" fill="${NOVA}" opacity=".96"/>
+    <text x="${W / 2}" y="${(ty + th * 0.68).toFixed(1)}" text-anchor="middle" font-family="Inter" font-weight="800" font-size="${(W * 0.036).toFixed(1)}" letter-spacing="${(W * 0.006).toFixed(1)}" fill="${CHAR}">UNDER WRAPS  ·  UNDER WRAPS</text>
+  </g>
+  <circle cx="${cx}" cy="${cy}" r="${(r * 1.1).toFixed(1)}" fill="${NOVA}" opacity=".55" filter="url(#ng)"/>
+  <path d="${star(r, 0.18)}" fill="url(#nova)"/>
+  <path d="${star(r * 0.55, 0.22)}" fill="#FFFFFF" opacity=".9" transform="rotate(45 ${cx} ${cy})"/>
+</svg>`;
+}
+
+const novaSteps = [['The sketch', 'The idea, on paper'], ['The prototype', 'A first working build'], ['The tests', 'Real use, real feedback']];
+const problemSlide = NOVALATCH_PROBLEM
+  ? `<div class="d" style="font-size:60px;font-weight:700;line-height:1.22;margin-top:56px">${esc(NOVALATCH_PROBLEM)}</div>
+      <div class="crule"></div>
+      <div class="mute" style="font-size:40px">How it works stays under wraps for now.</div>`
+  : `<div style="margin-top:56px;border:4px dashed ${NOVA};border-radius:28px;padding:70px 60px">
+        <div class="d" style="font-size:54px;font-weight:700;line-height:1.25">Your words go here: the problem NovaLatch solves, in a sentence or two.</div>
+        <div class="mute" style="font-size:40px;margin-top:30px">Not how it works.</div>
+      </div>
+      <div class="k" style="font-size:30px;letter-spacing:.2em;color:${ROSE};margin-top:56px">Draft · not for posting</div>`;
 
 const frames = [
   ['stories/whats-next-1-coming.png', S, 'rgba(122,31,12,.95)', `${credit}
@@ -263,6 +328,47 @@ const frames = [
       <div class="d" style="font-size:54px;font-weight:700">Vote on the prelaunch page.</div>
       <div class="mute" style="font-size:38px;margin-top:18px">Six orbits. You pick which opens first.</div>
     </div>${metaTag}`],
+  ['novalatch/novalatch-1-key-art.png', P, 'rgba(150,118,22,.72)', `${novaStyle}
+    <div class="ptop k" style="font-size:34px">Orbit spotlight</div>
+    <div style="position:absolute;top:156px;left:0;right:0;display:flex;justify-content:center">${novalatchArt(760)}</div>
+    <div style="position:absolute;top:948px;left:0;right:0;text-align:center">
+      <div class="d cgrad" style="font-size:124px;font-weight:900;line-height:1;letter-spacing:-.01em">NOVALATCH</div>
+      <div class="mute" style="font-size:44px;margin-top:26px">An invention, from sketch to prototype</div>
+    </div>${metaTag}`],
+  ['novalatch/novalatch-2-under-wraps.png', P, 'rgba(150,118,22,.6)', `${novaStyle}
+    <div class="ptop k" style="font-size:34px">NovaLatch</div>
+    <div class="f" style="padding:0 100px">
+      <div class="k cy" style="font-size:30px;letter-spacing:.24em">What it does</div>
+      <div class="d cgrad" style="font-size:150px;font-weight:900;line-height:.95;margin-top:40px">UNDER<br>WRAPS</div>
+      <div class="d" style="font-size:52px;font-weight:700;line-height:1.25;margin-top:44px">An invention is taking shape.<br>I'll show you more when it's ready.</div>
+      <div class="crule"></div>
+      <div style="font-size:44px;font-weight:600;line-height:1.3">What everyday problem would you<br>invent your way out of?</div>
+      <div class="mute" style="font-size:38px;margin-top:18px">Tell me in the comments.</div>
+    </div>${metaTag}`],
+  [path.join(PRIVATE_MEDIA, 'novalatch-2-problem.png'), P, 'rgba(150,118,22,.6)', `${novaStyle}
+    <div class="ptop k" style="font-size:34px">NovaLatch</div>
+    <div class="f" style="padding:0 100px">
+      <div class="k cy" style="font-size:30px;letter-spacing:.24em">The problem it solves</div>
+      ${problemSlide}
+    </div>${metaTag}`],
+  ['novalatch/novalatch-3-next.png', P, 'rgba(150,118,22,.55)', `${novaStyle}
+    <div class="ptop k" style="font-size:34px">NovaLatch</div>
+    <div class="f" style="align-items:stretch;padding:0 110px">
+      <div class="d" style="font-size:112px;font-weight:900;line-height:.95;text-align:center;margin-bottom:64px">WHAT<br><span class="cgrad">COMES NEXT</span></div>
+      ${novaSteps.map(([n, t], i) => `<div style="display:flex;align-items:center;gap:34px;margin:22px 0;text-align:left">
+        <span class="d" style="flex:none;width:76px;height:76px;border-radius:50%;background:${NOVA};box-shadow:0 0 36px ${NOVA};color:${CHAR};font-size:40px;font-weight:900;display:flex;align-items:center;justify-content:center">${i + 1}</span>
+        <span><span class="d" style="display:block;font-size:60px;font-weight:800;line-height:1.05">${n}</span>
+        <span class="mute" style="display:block;font-size:36px;margin-top:6px">${t}</span></span></div>`).join('')}
+      <div class="mute" style="font-size:38px;line-height:1.35;text-align:center;margin-top:60px">After launch: prototype milestones.<br>How it works stays under wraps for now.</div>
+    </div>${metaTag}`],
+  ['novalatch/novalatch-4-vote.png', P, 'rgba(150,118,22,.7)', `${novaStyle}
+    <div class="ptop k" style="font-size:34px">Your vote</div>
+    <div class="f" style="justify-content:flex-start;padding-top:200px">
+      <div class="d" style="font-size:100px;font-weight:900;line-height:.98">SHOULD<br><span class="cgrad">NOVALATCH</span><br>OPEN FIRST?</div>
+      ${orbitRing(500, 3)}
+      <div class="d" style="font-size:54px;font-weight:700">Vote on the prelaunch page.</div>
+      <div class="mute" style="font-size:38px;margin-top:18px">Six orbits. You pick which opens first.</div>
+    </div>${metaTag}`],
 ];
 
 (async () => {
@@ -274,7 +380,7 @@ const frames = [
   for (const [file, size, glow, body] of frames) {
     seed += 13;  // each frame keeps its own star field, drawn or not
     if (only && !file.includes(only)) continue;
-    const out = path.join(OUT, file);
+    const out = path.isAbsolute(file) ? file : path.join(OUT, file);
     fs.mkdirSync(path.dirname(out), { recursive: true });
     await pg.setViewportSize({ width: size.w, height: size.h });
     await pg.setContent(page({ w: size.w, h: size.h, glow, body, seed }), { waitUntil: 'load' });
