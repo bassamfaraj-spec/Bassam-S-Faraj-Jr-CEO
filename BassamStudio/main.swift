@@ -60,7 +60,7 @@ func todaysWorkspace() throws -> ExecutiveWorkspace {
         ("FAR-019", "Prove the Time Machine backup on the Toshiba drive", "2026-12-09", "Run scripts/mac/backup-check.sh on the MacBook Air", .critical),
         ("APP-01-P0.1", "Close the Studio launch-blocker checklist", "2026-12-10", "All five launch blockers built (runbook Dec 17); next, run bsfj-studio preflight on the MacBook Air and tick DEPLOYMENT-RUNBOOK.md section 5", .critical),
         ("BRAND-01-B0", "Next Going Beyond posts", "2026-12-10", "Connect @classybassy, Facebook and LinkedIn", .high),
-        ("OH-01-O0.1", "Prepare the Ohio Silicon State Initiative executive brief", "2026-12-15", "Brief done Dec 16; attorney shortlist ready Dec 18 (private): call two or three, then send the cover note", .high),
+        ("OH-01-O0.1", "Prepare the Ohio Silicon State Initiative executive brief", "2026-12-15", "Brief done Dec 16; first email to a law firm ready Dec 18 (private): send it from your email; the cover note follows once a firm signs on", .high),
         ("MUS-01-1", "Finalize Echo Frequency vocal recording", "2026-12-15", "Book the vocal session", .medium),
         ("INV-01-4", "NovaLatch prior-art search", "2026-12-18", "Search plan ready Dec 17 (private); send the invention description so the searches can run", .medium),
     ]
@@ -176,6 +176,7 @@ let networkHandoff: [(agent: String, task: String, state: String)] = [
     ("Studio Engineer", "OH-01 interest form: privacy notice, consent logging, review, withdrawal and deletion (launch blocker 4 of 5)", "done (closed until counsel reviews the notice)"),
     ("Studio Writer", "OH-01 interest form wording and privacy notice, draft for counsel (O1.4)", "needs owner (send it to the attorney)"),
     ("Studio Writer", "OH-01 attorney shortlist: five Columbus firms, the bar referral line and what to ask (private)", "done (Dec 18)"),
+    ("Studio Writer", "OH-01 first email to a law firm: conflict check and fixed-fee quote, addressed to the shortlist's first firm (private)", "needs owner (send it from your email)"),
     ("Studio Engineer", "Deployment runbook, hardening checklist and preflight check (launch blocker 5 of 5)", "done (checklist items need owner)"),
     ("Studio Engineer", "Preflight accepts the seven app bundles you chose to keep (Dec 15, PR #7) and flags any new one", "done"),
     ("Studio Writer", "NovaLatch prior-art search plan (INV-01), kept private", "needs owner (send the description)"),
