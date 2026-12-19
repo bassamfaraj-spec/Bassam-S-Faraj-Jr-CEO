@@ -17,7 +17,7 @@ This is the public plan from today to launch day. The control panels read the sa
 | Sun Dec 6, 2026 · 4:00 PM | **Going Beyond — coming soon** | Instagram @bassamanova · X @Bassam_AnovA | Image | Scheduled | Check that it is live on both |
 | Tue Dec 8, 2026 · 12:00 PM | **What's coming next — Stories** | Instagram Stories @bassamanova | 6 story frames | Ready to post from the app | Post from the Instagram app (the six images were sent to you Dec 9); add the poll and countdown stickers |
 | Wed Dec 9, 2026 · 6:00 PM | **The monologue: what's coming next** | Instagram @bassamanova and @classybassy · Facebook classybassy | Reel / video, you on camera | Needs your recording | Record the 60-second script |
-| Thu Dec 10, 2026 · 12:00 PM | **Which orbit are you? (quiz)** | Instagram · Threads · X | Image + quiz link | Needs your post | The page is public: https://claude.ai/artifact/XBeEMkr54F8pE2rWGFnNcU. Post the quiz with that link (on Instagram, put it in your bio) |
+| Thu Dec 10, 2026 · 12:00 PM | **Which orbit are you? (quiz)** | Instagram · Threads · X | Image + quiz link | Posted | Bassam posted it Dec 19, from the preview for Instagram, Threads and X. Links in Instagram captions can't be tapped, so keep the page link in your bio |
 | Sat Dec 12, 2026 · 11:00 AM | **ClassyBassy is open** | Instagram, X and Threads @classybassy · Facebook classybassy | Image | Needs account connected | Connect @classybassy, or post from the apps |
 | Sun Dec 13, 2026 · 11:00 AM | **ClassyBassy — launch Stories** | Instagram Stories @classybassy | 3 story frames | Ready to post from the app | Post from the Instagram app signed in as @classybassy |
 | Wed Dec 16, 2026 · 12:00 PM | **What's coming next — Reel** | Instagram @bassamanova · Threads @bassamanova · X @Bassam_AnovA | Reel (9:16 video) | Done on Instagram | Live on Instagram since 6:07 AM ET Dec 16: https://www.instagram.com/reel/DhAdVgNsOjd/ Threads and X: a preview was opened for noon Dec 16; whether it went out is not confirmed |
@@ -45,8 +45,7 @@ This is the public plan from today to launch day. The control panels read the sa
 1. The Reel is live on Instagram (https://www.instagram.com/reel/DhAdVgNsOjd/). Say if you want it on Threads and X too.
 2. Record the monologue.
 3. Connect or switch to @classybassy, or post from the apps.
-4. Publish the prelaunch page at a public address.
-5. Send photos of your picks, your work and your world. The Bassam System will cut Stories and Reels from them.
+4. Send photos of your picks, your work and your world. The Bassam System will cut Stories and Reels from them.
 
 <!-- bassam-links:start -->
 ---
