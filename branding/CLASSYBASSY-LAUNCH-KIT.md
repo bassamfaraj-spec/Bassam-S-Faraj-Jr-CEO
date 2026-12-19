@@ -43,7 +43,7 @@ Prepared December 6, 2026. Approval #8 covers BRAND-01 social posts. Each post s
 
 **Story highlights:** Style · Tech · Leisure · Picks · 3.26.27
 
-**Link in bio:** the links page, or the prelaunch page once it's public.
+**Link in bio:** the links page, or the prelaunch page, which is public: https://claude.ai/artifact/XBeEMkr54F8pE2rWGFnNcU
 
 ## Launch posts
 
