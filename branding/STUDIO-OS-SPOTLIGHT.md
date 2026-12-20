@@ -1,6 +1,6 @@
 # Orbit spotlight: BSFJ Studio OS, the Jan 6 Reel
 
-**Waiting on your screen recording.** A Reel for Instagram and Threads @bassamanova and X @Bassam_AnovA, and a video post for LinkedIn, on Wednesday, January 6, 2027, at 12:00 PM Eastern. BSFJ Studio OS is the orbit for the software running the studio (APP-01). Its first drop is a first look at The Network Beyond app, the prelaunch app for fans. The private control panels never appear in public.
+**Recorded, but the file hasn't reached me yet.** A Reel for Instagram and Threads @bassamanova and X @Bassam_AnovA, and a video post for LinkedIn, on Wednesday, January 6, 2027, at 12:00 PM Eastern. BSFJ Studio OS is the orbit for the software running the studio (APP-01). Its first drop is a first look at The Network Beyond app, the prelaunch app for fans. The private control panels never appear in public.
 
 © 2026 Bassam S Faraj Jr. All rights reserved.
 
@@ -99,7 +99,7 @@ It writes `branding/media/studio-os/studio-os-reel.mp4`. To trim, put `START=2 L
 ## 5. What happens next
 
 1. You record the app, following the shot list.
-2. Tell me when you have the recording, and I'll open an upload panel for it. Before using it, I check it for anything private, such as a notification or an email address.
+2. Send the recording through the private upload page I made in your Claude account, and stay on the page until it says Received. Two Picsart upload panels didn't pass it on. The page takes MP4 or WebM up to 32 MB and explains how to convert a .mov. Before using the recording, I check it for anything private, such as a notification or an email address.
 3. I cut the Reel, upload it to Picsart and open the post preview for Instagram, Threads and X, set for Wednesday, January 6, 2027, at 12:00 PM ET. I also send you the Reel for LinkedIn.
 4. You press Schedule, and post the Reel with the LinkedIn caption from the LinkedIn app. Nothing posts before that.
 

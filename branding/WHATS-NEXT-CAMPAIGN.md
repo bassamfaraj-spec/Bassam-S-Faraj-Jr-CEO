@@ -24,7 +24,7 @@ This is the public plan from today to launch day. The control panels read the sa
 | Wed Dec 16, 2026 · 12:00 PM | **Orbit spotlight: Echo Frequency** | Instagram · Threads · X | Carousel | Draft | Choose a 30-second preview from the song in progress |
 | Wed Dec 23, 2026 · 12:00 PM | **Orbit spotlight: Metasphere** | Instagram · Threads · X | Carousel | Scheduled | Bassam scheduled it on Dec 19 for Dec 23 at 12:00 PM ET on Instagram, Threads and X (logline A). The preview didn't confirm it, but he found it in Picsart's scheduled posts the same day. Check that it is live on all three |
 | Wed Dec 30, 2026 · 12:00 PM | **Orbit spotlight: NovaLatch** | Instagram · Threads · X | Carousel | Needs your check | Picsart reported it live on Instagram on Dec 19 at 4:51 PM ET, not Dec 30: https://www.instagram.com/p/DhJViAtnBSd/ It reported no Threads or X post. Check those two, and check Picsart's scheduled posts for a Dec 30 copy that would post to Instagram a second time |
-| Wed Jan 6, 2027 · 12:00 PM | **Orbit spotlight: BSFJ Studio OS** | Instagram · Threads · X · LinkedIn | Reel (screen recording) | Needs your recording | Record The Network Beyond app for about 30 seconds, following the shot list in `STUDIO-OS-SPOTLIGHT.md`, then send it. I cut the Reel and open the post preview for Jan 6 at 12:00 PM ET; LinkedIn goes from the LinkedIn app |
+| Wed Jan 6, 2027 · 12:00 PM | **Orbit spotlight: BSFJ Studio OS** | Instagram · Threads · X · LinkedIn | Reel (screen recording) | Needs your upload | You recorded it on Dec 19, but it hasn't reached me: two Picsart upload panels and the private upload page came back empty. Send it through the private upload page and stay on the page until it says Received, or cut the Reel on your Mac with `scripts/brand/make-studio-os-reel.sh`. I then open the post preview for Jan 6 at 12:00 PM ET; LinkedIn goes from the LinkedIn app |
 | Wed Jan 13, 2027 · 11:00 AM | **ClassyBassy picks #1** | Instagram and Facebook classybassy | Carousel | Planned | Your photos of three picks |
 | Mon Jan 25, 2027 · 12:00 PM | **60 days to launch** | All accounts | Image + Stories | Planned | — |
 | Wed Feb 24, 2027 · 12:00 PM | **30 days to launch — vote standings** | All accounts | Image + Stories | Planned | — |
@@ -49,7 +49,7 @@ This is the public plan from today to launch day. The control panels read the sa
 2. Record the monologue.
 3. Connect or switch to @classybassy, or post from the apps.
 4. Send photos of your picks, your work and your world. The Bassam System will cut Stories and Reels from them.
-5. Record The Network Beyond app for the Jan 6 BSFJ Studio OS spotlight: about 30 seconds, following the shot list in `STUDIO-OS-SPOTLIGHT.md`.
+5. Send the app recording for the Jan 6 BSFJ Studio OS spotlight through the private upload page, and stay on the page until it says Received. It hasn't reached me yet.
 6. The NovaLatch spotlight went out on Instagram on Dec 19 instead of Dec 30 (https://www.instagram.com/p/DhJViAtnBSd/). Check Threads and X, and check Picsart's scheduled posts for a Dec 30 copy that would post to Instagram again.
 
 <!-- bassam-links:start -->
