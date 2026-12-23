@@ -1,6 +1,6 @@
 # 60 days to launch: the January 25 countdown
 
-**Posted early: Picsart put the feed image on Instagram on December 23, not January 25.** See section 4. A feed image for Instagram and Threads @bassamanova and X @Bassam_AnovA, three Instagram Stories and a LinkedIn post, on Monday, January 25, 2027, at 12:00 PM Eastern: 60 days before The Network Beyond launches on Friday, March 26, 2027.
+**Instagram has it already: Picsart posted the feed image there on December 23, and Bassam kept it up.** Threads, X, the Stories and LinkedIn go out on January 25. See section 4. A feed image for Instagram and Threads @bassamanova and X @Bassam_AnovA, three Instagram Stories and a LinkedIn post, on Monday, January 25, 2027, at 12:00 PM Eastern: 60 days before The Network Beyond launches on Friday, March 26, 2027.
 
 © 2026 Bassam S Faraj Jr. All rights reserved.
 
@@ -64,8 +64,8 @@ On December 23, Bassam asked to open the preview early anyway. It was set for 12
 
 ## 5. What happens next
 
-1. Bassam decides about the December 23 post: delete it in the Instagram app (open the post, tap ⋯, then Delete), or keep it up. The image stays in `branding/media/countdown/` and in his Picsart Drive, so it can go out again.
-2. On January 25, the morning brief lists this post. At noon, say "Open the 60-day preview" and press Post now. Nothing posts before you press it.
+1. Bassam kept the December 23 post up, so Instagram's feed doesn't get the image again.
+2. On January 25, the morning brief lists this post. At noon, say "Open the 60-day preview": it opens for Threads and X only. Press Post now, then check both; if either is missing, post it from that app.
 3. Post the three Stories from the Instagram app, with the countdown sticker on Story 1 and the vote link sticker on Story 3.
 4. Post the feed image with the LinkedIn caption from the LinkedIn app.
 
