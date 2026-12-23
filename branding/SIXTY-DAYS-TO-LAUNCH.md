@@ -1,6 +1,6 @@
 # 60 days to launch: the January 25 countdown
 
-**Ready. The post preview opens on January 25.** A feed image for Instagram and Threads @bassamanova and X @Bassam_AnovA, three Instagram Stories and a LinkedIn post, on Monday, January 25, 2027, at 12:00 PM Eastern: 60 days before The Network Beyond launches on Friday, March 26, 2027.
+**Posted early: Picsart put the feed image on Instagram on December 23, not January 25.** See section 4. A feed image for Instagram and Threads @bassamanova and X @Bassam_AnovA, three Instagram Stories and a LinkedIn post, on Monday, January 25, 2027, at 12:00 PM Eastern: 60 days before The Network Beyond launches on Friday, March 26, 2027.
 
 © 2026 Bassam S Faraj Jr. All rights reserved.
 
@@ -56,18 +56,18 @@ The vote line repeats the prelaunch page: the orbit with the most votes by March
 - **No partners, sponsors or OH-01.** The Ohio Silicon State Initiative stays out of this campaign.
 - **No private panels.** The Bassam System Control Panels never appear.
 
-## 4. Why the preview waits until January 25
+## 4. Why nothing is scheduled ahead
 
 On December 19 the NovaLatch carousel was set for December 30 in the post preview, but Picsart published it on Instagram as soon as the button was pressed. If that happened here, "60 days" would go out more than a month early. So the preview opens on January 25, set for 12:00 PM ET that day: even if it posts at once, it posts on the right day.
 
+On December 23, Bassam asked to open the preview early anyway. It was set for 12:00 PM ET on January 25, and at 6:02 AM ET that morning Picsart reported the post published on Instagram, with no Threads or X post: https://www.instagram.com/p/DhSeVtKjn3-/ That is the second post set for a later date that went out at once. From now on, nothing is scheduled ahead in Picsart: a post goes out on its day, with Post now.
+
 ## 5. What happens next
 
-1. On the morning of January 25, the morning brief lists this post. Say "Open the 60-day preview", and I upload the image to Picsart and open the post preview for Instagram, Threads and X, set for 12:00 PM ET.
-2. You press Schedule. Nothing posts before that.
-3. You post the three Stories from the Instagram app, with the countdown sticker on Story 1 and the vote link sticker on Story 3.
-4. You post the feed image with the LinkedIn caption from the LinkedIn app.
-
-If you'd rather schedule it sooner, say so and I'll open the preview then. Afterwards, check Picsart's scheduled posts to make sure it's waiting for January 25 and hasn't posted.
+1. Bassam decides about the December 23 post: delete it in the Instagram app (open the post, tap ⋯, then Delete), or keep it up. The image stays in `branding/media/countdown/` and in his Picsart Drive, so it can go out again.
+2. On January 25, the morning brief lists this post. At noon, say "Open the 60-day preview" and press Post now. Nothing posts before you press it.
+3. Post the three Stories from the Instagram app, with the countdown sticker on Story 1 and the vote link sticker on Story 3.
+4. Post the feed image with the LinkedIn caption from the LinkedIn app.
 
 <!-- bassam-links:start -->
 ---
