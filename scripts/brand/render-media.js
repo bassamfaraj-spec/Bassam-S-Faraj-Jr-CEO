@@ -137,7 +137,8 @@ function metasphereArt(size) {
 </svg>`;
 }
 
-// The six orbits as on the vote Story, with one orbit picked out.
+// The six orbits as on the vote Story, with one orbit picked out, or with
+// pick 'all' every orbit drawn alike, in full color.
 function orbitRing(size, pick) {
   const c = size / 2, outer = size * 0.4, inner = size * 0.25;
   return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" style="margin:34px 0 18px" aria-hidden="true">
@@ -148,6 +149,7 @@ function orbitRing(size, pick) {
     ${ORBITS.map(([, , col], i) => {
       const a = i / 6 * Math.PI * 2 - Math.PI / 2, r = i % 2 ? inner : outer;
       const x = (c + r * Math.cos(a)).toFixed(1), y = (c + r * Math.sin(a)).toFixed(1);
+      if (pick === 'all') return `<circle cx="${x}" cy="${y}" r="${(size * 0.06).toFixed(1)}" fill="${col}"/>`;
       return i === pick
         ? `<circle cx="${x}" cy="${y}" r="${(size * 0.115).toFixed(1)}" fill="none" stroke="${col}" stroke-width="3" opacity=".8"/><circle cx="${x}" cy="${y}" r="${(size * 0.075).toFixed(1)}" fill="${col}"/>`
         : `<circle cx="${x}" cy="${y}" r="${(size * 0.045).toFixed(1)}" fill="${col}" opacity=".55"/>`;
@@ -445,6 +447,45 @@ const frames = [
       ${orbitRing(620, 4)}
       <div class="d" style="font-size:58px;font-weight:700">Vote on the prelaunch page.</div>
       <div class="mute" style="font-size:40px;margin-top:20px">You pick which of the six orbits opens first</div>
+    </div>${tag}`],
+
+  // 60 days to launch, the Jan 25 countdown: a 1080x1350 feed image and three
+  // Stories. The vote line repeats the prelaunch page: the orbit with the most
+  // votes by March 19, 2027 opens first on launch day. Story 1 leaves room
+  // for Instagram's countdown sticker, Story 3 for a link sticker to the vote.
+  // Redraw with: node scripts/brand/render-media.js 60-days
+  ['countdown/60-days-post.png', P, 'rgba(122,31,12,.92)', `${spotStyle(EMBER, '#FFB36B')}
+    <div class="ptop k" style="font-size:34px">The Eotheverse presents</div>
+    <div class="f" style="padding-top:10px">
+      <div class="d grad" style="font-size:500px;font-weight:900;line-height:.8;letter-spacing:-.04em;padding:0 .08em">60</div>
+      <div class="d" style="font-size:88px;font-weight:900;line-height:1;margin-top:40px;letter-spacing:.01em">DAYS TO LAUNCH</div>
+      <div class="rule" style="margin:42px auto 40px"></div>
+      <div class="d" style="font-size:62px;font-weight:800;line-height:1.05">THE NETWORK BEYOND</div>
+      <div class="mute" style="font-size:40px;margin-top:16px">Friday, March 26, 2027</div>
+      <div style="display:flex;gap:30px;margin-top:46px">${ORBITS.map(([, , c]) => `<span style="width:30px;height:30px;border-radius:50%;background:${c};box-shadow:0 0 24px ${c}"></span>`).join('')}</div>
+    </div>
+    <div class="pbottom mute">from The Brand of Bassam</div>`],
+  ['countdown/60-days-story-1-count.png', S, 'rgba(122,31,12,.95)', `${credit}
+    <div class="f" style="justify-content:flex-start;padding-top:320px">${flame(104)}
+      <div class="d grad" style="font-size:620px;font-weight:900;line-height:.8;letter-spacing:-.04em;padding:0 .08em;margin-top:34px">60</div>
+      <div class="d" style="font-size:150px;font-weight:900;line-height:.95;margin-top:44px">DAYS</div>
+      <div class="d" style="font-size:60px;font-weight:800;line-height:1.1;margin-top:28px">TO THE NETWORK BEYOND</div>
+    </div>${tag}`],
+  ['countdown/60-days-story-2-orbits.png', S, 'rgba(70,30,90,.85)', `${credit}
+    <div class="f" style="align-items:stretch">
+      <div class="d" style="font-size:112px;font-weight:900;line-height:.95;text-align:center;margin-bottom:66px">SIX ORBITS.<br><span class="grad">ONE OPENS FIRST.</span></div>
+      ${ORBITS.map(([n, t, c]) => `<div style="display:flex;align-items:center;gap:34px;margin:20px 0;text-align:left">
+        <span style="flex:none;width:58px;height:58px;border-radius:50%;background:${c};box-shadow:0 0 40px ${c}"></span>
+        <span><span class="d" style="display:block;font-size:62px;font-weight:800;line-height:1.05">${n}</span>
+        <span class="mute" style="display:block;font-size:36px;margin-top:4px">${t}</span></span></div>`).join('')}
+    </div>${tag}`],
+  ['countdown/60-days-story-3-vote.png', S, 'rgba(122,31,12,.85)', `
+    <div class="top k">Your vote</div>
+    <div class="f" style="justify-content:flex-start;padding-top:330px">
+      <div class="d" style="font-size:118px;font-weight:900;line-height:.98">WHICH ORBIT<br><span class="grad">OPENS FIRST?</span></div>
+      ${orbitRing(600, 'all')}
+      <div class="d" style="font-size:58px;font-weight:700">Vote on the prelaunch page.</div>
+      <div class="mute" style="font-size:40px;margin-top:20px;line-height:1.3">The orbit with the most votes by March 19<br>opens first on launch day.</div>
     </div>${tag}`],
 ];
 

@@ -43,6 +43,7 @@ DOCUMENTS = [
     "branding/METASPHERE-SPOTLIGHT.md",
     "branding/NOVALATCH-SPOTLIGHT.md",
     "branding/STUDIO-OS-SPOTLIGHT.md",
+    "branding/SIXTY-DAYS-TO-LAUNCH.md",
 ]
 PAGES = [
     "branding/network-beyond-prelaunch.html",
