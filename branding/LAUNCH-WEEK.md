@@ -71,11 +71,11 @@ Once the winner is known: "[The winning orbit] opens today, and the other five g
 
 ## 3. Counting the vote
 
-The prelaunch page tells fans that the orbit with the most votes by March 19, 2027 opens first. But it keeps each fan's vote only on their own phone or computer, so there is no total to read on March 19. The page's own storage can't fix that: only signed-in members of your organization can save to it, and fans visiting from the link can't. How the votes get counted has to be decided before March 19. If no count exists by then, nothing can say the orbit was voted in: you choose the first orbit yourself, and the images and captions drop the vote wording.
+The votes are counted at https://vote.phoenixhovan.com: one vote per browser, and fans can change theirs until voting closes at **9 AM Eastern on March 19**, three hours before the noon post. The counter is live, but nothing links to it yet. The "Count my vote" button goes on the prelaunch page when you say yes, after you test a vote from your phone. `ORBIT-VOTE.md` says how it works, what it saves and how the count is read. If the link never goes up, there is still no total on March 19. Then you choose the first orbit yourself, and the images and captions drop the vote wording.
 
 ## 4. On March 19, when the vote closes
 
-1. Count the votes, however section 3 settles it.
+1. After 9 AM Eastern, ask me to read the orbit vote (`ORBIT-VOTE.md`, section 4). If orbits tie for the most votes, you choose among them.
 2. Set `FIRST_ORBIT` near the top of the launch-week section in `scripts/brand/render-media.js` to the winning orbit's name, written as in the orbit list (for example `'Metasphere'`).
 3. Redraw the images: `node scripts/brand/render-media.js launch/`
 4. Cut the Reel again:
@@ -94,8 +94,8 @@ Or tell me the winner, and I'll do steps 2 to 5.
 
 ## 6. What happens next
 
-1. Before March 19: decide how the vote is counted (section 3).
-2. On March 19: name the winner, and the images, Reel and captions are updated (section 4).
+1. Now: test a vote from your phone, then say yes to the Count my vote link (`ORBIT-VOTE.md`, section 7).
+2. On March 19, after 9 AM Eastern: ask me to read the count. The images, Reel and captions then name the winner (section 4).
 3. On March 25 at noon: say "Open the launch-week preview" and press Post now for the "Tomorrow" image on Instagram, Threads and X. Post its two Stories from the Instagram app.
 4. On March 26: press Post now for the launch-day image and Reel, post the three Stories from the Instagram app, and post the LinkedIn version from LinkedIn.
 

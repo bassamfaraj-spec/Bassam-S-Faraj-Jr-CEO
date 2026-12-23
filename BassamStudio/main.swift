@@ -186,7 +186,8 @@ let networkHandoff: [(agent: String, task: String, state: String)] = [
     ("Studio Designer", "BSFJ Studio OS spotlight for Jan 6: shot list, title card, phone frame, vote card, a Reel script and captions for Instagram, Threads, X and LinkedIn", "needs owner (send the recording through the private upload page)"),
     ("Studio Designer", "60 days to launch, Jan 25: feed image, three Stories and captions for Instagram, Threads, X and LinkedIn", "needs owner (Instagram post kept up since Dec 23; Threads, X, Stories and LinkedIn on Jan 25)"),
     ("Studio Designer", "ClassyBassy picks #1 for Jan 13: cover, closing and three pick slides, caption for Instagram and Facebook", "needs owner (send three photos and the picks)"),
-    ("Studio Designer", "Launch week: Tomorrow image and two Stories for Mar 25; launch-day image, 12-second Reel, three Stories and captions for Mar 26", "needs owner (decide how votes are counted; name the winning orbit Mar 19)"),
+    ("Studio Designer", "Launch week: Tomorrow image and two Stories for Mar 25; launch-day image, 12-second Reel, three Stories and captions for Mar 26", "needs owner (winning orbit from the vote count, Mar 19)"),
+    ("Studio Engineer", "Orbit vote counter at vote.phoenixhovan.com: one vote per browser, closes 9 AM ET Mar 19; the Count my vote link is ready for the prelaunch page and in the app", "needs owner (test a vote from your phone; say yes to the page link)"),
     ("Studio Agents", "All six flagship products started together, one task each (Dec 16)", "in progress"),
     ("Studio Engineer", "TestFlight beta for fans before 3.26.27", "needs App Store Connect (paid Apple Developer Program)"),
 ]

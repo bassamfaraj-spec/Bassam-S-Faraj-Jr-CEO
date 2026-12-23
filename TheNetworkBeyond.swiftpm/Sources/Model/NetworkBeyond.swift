@@ -282,6 +282,23 @@ public enum Quiz {
     }
 }
 
+// MARK: - Counting the vote (services/orbit-vote, branding/ORBIT-VOTE.md)
+
+/// The app and the prelaunch page keep a fan's pick on their device. The
+/// counter at vote.phoenixhovan.com keeps one vote per browser, and the totals.
+public enum VoteCounter {
+    /// Voting closes at 9 AM Eastern (EDT) on Friday, March 19, 2027,
+    /// three hours before the noon post that names the first orbit.
+    public static let closes = Date(timeIntervalSince1970: 1_805_461_200)
+    public static let closesText = "9 AM Eastern on March 19, 2027"
+
+    /// Opens the counter with this orbit ready to count.
+    public static func link(for orbitID: String) -> URL? {
+        guard Orbit.named(orbitID) != nil else { return nil }
+        return URL(string: "https://vote.phoenixhovan.com/vote?orbit=\(orbitID)")
+    }
+}
+
 // MARK: - Questions fans ask (same answers as branding/EOTHEVERSE-ANSWERS.md)
 
 public struct FAQItem: Codable, Hashable, Identifiable, Sendable {

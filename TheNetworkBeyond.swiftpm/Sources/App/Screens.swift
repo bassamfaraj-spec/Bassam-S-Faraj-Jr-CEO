@@ -131,26 +131,40 @@ struct OrbitsView: View {
     @EnvironmentObject var store: FanStore
     var body: some View {
         NavigationStack {
-            List(Orbit.all) { orbit in
-                Button {
-                    store.run({ try $0.vote(for: orbit.id) }, success: "Voted for \(orbit.name) to open first")
-                } label: {
-                    HStack(spacing: 14) {
-                        Image(systemName: orbit.symbol).font(.title2).frame(width: 44, height: 44)
-                            .background(Color(hex: orbit.colorHex).opacity(0.25), in: Circle())
-                            .foregroundStyle(Color(hex: orbit.colorHex))
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(orbit.name).font(.headline)
-                            Text(orbit.tagline).font(.subheadline).foregroundStyle(.secondary)
-                            Text(orbit.status).font(.caption).foregroundStyle(.tertiary)
+            List {
+                Section {
+                    ForEach(Orbit.all) { orbit in
+                        Button {
+                            store.run({ try $0.vote(for: orbit.id) }, success: "Voted for \(orbit.name) to open first")
+                        } label: {
+                            HStack(spacing: 14) {
+                                Image(systemName: orbit.symbol).font(.title2).frame(width: 44, height: 44)
+                                    .background(Color(hex: orbit.colorHex).opacity(0.25), in: Circle())
+                                    .foregroundStyle(Color(hex: orbit.colorHex))
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(orbit.name).font(.headline)
+                                    Text(orbit.tagline).font(.subheadline).foregroundStyle(.secondary)
+                                    Text(orbit.status).font(.caption).foregroundStyle(.tertiary)
+                                }
+                                Spacer()
+                                if store.progress.votedOrbit == orbit.id {
+                                    Image(systemName: "checkmark.circle.fill").foregroundStyle(.tint)
+                                }
+                            }
                         }
-                        Spacer()
-                        if store.progress.votedOrbit == orbit.id {
-                            Image(systemName: "checkmark.circle.fill").foregroundStyle(.tint)
-                        }
+                        .buttonStyle(.plain)
                     }
                 }
-                .buttonStyle(.plain)
+                // The pick above stays on this device; the counter keeps the totals.
+                if let id = store.progress.votedOrbit, let orbit = Orbit.named(id),
+                   let url = VoteCounter.link(for: id), Date.now < VoteCounter.closes {
+                    Section {
+                        Link("Count my vote for \(orbit.name)", destination: url)
+                            .font(.headline)
+                    } footer: {
+                        Text("Your pick stays on this device until you count it. One vote per browser, and you can change it until \(VoteCounter.closesText).")
+                    }
+                }
             }
             .navigationTitle("Which orbit opens first?")
         }

@@ -112,6 +112,18 @@ import Testing
         #expect(closes < Eotheverse.launch)
     }
 
+    @Test func voteCounterOpensEachOrbitAndClosesAt9AMOnMarch19() throws {
+        for orbit in Orbit.all {
+            #expect(VoteCounter.link(for: orbit.id)?.absoluteString == "https://vote.phoenixhovan.com/vote?orbit=\(orbit.id)")
+        }
+        #expect(VoteCounter.link(for: "ohio") == nil)
+        var ny = Calendar(identifier: .gregorian)
+        ny.timeZone = try #require(TimeZone(identifier: "America/New_York"))
+        let c = ny.dateComponents([.year, .month, .day, .hour, .minute], from: VoteCounter.closes)
+        #expect([c.year, c.month, c.day, c.hour, c.minute] == [2027, 3, 19, 9, 0])
+        #expect(VoteCounter.closes < Eotheverse.launch)
+    }
+
     @Test func everyAccountHasAPublicLink() {
         let urls = Eotheverse.handles.map(\.url.absoluteString)
         #expect(urls.contains("https://x.com/Bassam_AnovA"))

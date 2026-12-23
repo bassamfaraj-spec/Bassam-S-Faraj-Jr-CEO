@@ -27,8 +27,8 @@ This is the public plan from today to launch day. The control panels read the sa
 | Wed Jan 6, 2027 · 12:00 PM | **Orbit spotlight: BSFJ Studio OS** | Instagram · Threads · X · LinkedIn | Reel (screen recording) | Needs your upload | You recorded it on Dec 19, but it hasn't reached me: two Picsart upload panels and the private upload page came back empty. Send it through the private upload page and stay on the page until it says Received, or cut the Reel on your Mac with `scripts/brand/make-studio-os-reel.sh`. I then open the post preview for Jan 6 at 12:00 PM ET; LinkedIn goes from the LinkedIn app |
 | Wed Jan 13, 2027 · 11:00 AM | **ClassyBassy picks #1** | Instagram and Facebook classybassy | Carousel (5 slides) | Needs your photos | The cover and closing slides are drawn. Send three photos (style, tech, leisure), each with its name and one line on why: `CLASSYBASSY-PICKS-1.md`. Post from the apps, after ClassyBassy is open |
 | Mon Jan 25, 2027 · 12:00 PM | **60 days to launch** | Instagram · Threads · X · LinkedIn | Image + 3 Stories | Needs you on Jan 25 | Instagram has had the image since Dec 23 (Picsart posted it early, and you kept it up): https://www.instagram.com/p/DhSeVtKjn3-/ On Jan 25 at noon, ask me to open a fresh preview for Threads and X only and press Post now. Post the three Stories and LinkedIn from the apps |
-| Wed Feb 24, 2027 · 12:00 PM | **30 days to launch — vote standings** | All accounts | Image + Stories | Planned | — |
-| Fri Mar 19, 2027 · 12:00 PM | **The vote is in: the first orbit** | All accounts | Reel | Planned | Vote closes March 19 |
+| Wed Feb 24, 2027 · 12:00 PM | **30 days to launch — vote standings** | All accounts | Image + Stories | Planned | Standings from the vote counter (`ORBIT-VOTE.md`) |
+| Fri Mar 19, 2027 · 12:00 PM | **The vote is in: the first orbit** | All accounts | Reel | Planned | Voting closes at 9 AM ET; the count is read after that |
 | Thu Mar 25, 2027 · 12:00 PM | **Tomorrow** | All accounts | Image + 2 Stories | Needs you on Mar 25 | Ready: the image, two Stories and caption are in `LAUNCH-WEEK.md`. Name the winning orbit on Mar 19 so they're redrawn with it. On Mar 25 at noon, press Post now in a fresh preview |
 | Fri Mar 26, 2027 · 12:00 AM | **Launch day: The Network Beyond is live** | All accounts | Reel + image + Stories | Needs you on Mar 26 | Ready: the image, a 12-second Reel, three Stories and captions are in `LAUNCH-WEEK.md`. Name the winning orbit on Mar 19. Post only once the network is live, with your go-ahead for each post |
 
@@ -44,6 +44,7 @@ This is the public plan from today to launch day. The control panels read the sa
 - **60 days to launch (Jan 25):** the feed image and three Stories in `branding/media/countdown/`, the captions in `SIXTY-DAYS-TO-LAUNCH.md`.
 - **ClassyBassy picks #1 (Jan 13):** the cover and closing slides in `branding/media/classybassy/`, and the caption in `CLASSYBASSY-PICKS-1.md`. The three pick slides wait for your photos.
 - **Launch week (Mar 25 and 26):** the Tomorrow image and two Stories, and the launch-day image, Reel and three Stories, all in `branding/media/launch/`. The captions are in `LAUNCH-WEEK.md`.
+- **Orbit vote counter:** live at https://vote.phoenixhovan.com, one vote per browser, closing at 9 AM ET on Mar 19. The Count my vote link for the prelaunch page is ready in `scripts/brand/vote-link.py`, and the app's orbit screen has it. How it works and how the count is read: `ORBIT-VOTE.md`.
 - **Answers:** `EOTHEVERSE-ANSWERS.md`, the source for the FAQ on the page and in the app.
 
 ## Needs Bassam
@@ -56,7 +57,7 @@ This is the public plan from today to launch day. The control panels read the sa
 6. The NovaLatch spotlight went out on Instagram on Dec 19 instead of Dec 30 (https://www.instagram.com/p/DhJViAtnBSd/). Check Threads and X, and check Picsart's scheduled posts for a Dec 30 copy that would post to Instagram again.
 7. On January 25 at noon, ask me to open the 60-days-to-launch preview for Threads and X, and press Post now. Then post its three Stories from the Instagram app and the LinkedIn post from LinkedIn. Instagram's feed has had the image since Dec 23.
 8. Send three photos for ClassyBassy picks #1 (a style, a tech and a leisure pick), each with its name and one line on why.
-9. Decide how the orbit vote is counted before March 19. The prelaunch page keeps each vote on the fan's own device, so it has no total to read (`LAUNCH-WEEK.md`, section 3).
+9. Test the orbit vote counter from your phone (https://vote.phoenixhovan.com/vote?orbit=metasphere), then say yes to putting the Count my vote link on the prelaunch page (`ORBIT-VOTE.md`, section 7).
 
 <!-- bassam-links:start -->
 ---

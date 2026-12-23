@@ -1,0 +1,17 @@
+// The orbit vote counter (branding/ORBIT-VOTE.md), as it is deployed.
+// It is separate from the site Worker in the repository root, which Workers
+// Builds deploys: to deploy this one, run `npx wrangler deploy` from this folder.
+{
+  "name": "network-beyond-votes",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  // Only vote.phoenixhovan.com, behind the domain's Cloudflare check.
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "vote.phoenixhovan.com", "custom_domain": true }],
+  "d1_databases": [
+    { "binding": "DB", "database_name": "network-beyond-votes", "database_id": "94e4e8ef-8ffd-4109-a081-a7fbc798b7ea" }
+  ],
+  // Deletes the earlier days' network codes and secrets.
+  "triggers": { "crons": ["17 5 * * *"] }
+}

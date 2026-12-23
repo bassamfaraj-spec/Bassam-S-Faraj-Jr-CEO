@@ -46,6 +46,7 @@ DOCUMENTS = [
     "branding/SIXTY-DAYS-TO-LAUNCH.md",
     "branding/CLASSYBASSY-PICKS-1.md",
     "branding/LAUNCH-WEEK.md",
+    "branding/ORBIT-VOTE.md",
 ]
 PAGES = [
     "branding/network-beyond-prelaunch.html",
