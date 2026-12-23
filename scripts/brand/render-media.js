@@ -271,6 +271,47 @@ const problemSlide = NOVALATCH_PROBLEM
       </div>
       <div class="k" style="font-size:30px;letter-spacing:.2em;color:${ROSE};margin-top:56px">Draft · not for posting</div>`;
 
+// Launch week: "Tomorrow" on Mar 25 and launch day on Mar 26, 2027. Until the
+// vote closes on March 19 the slides say one orbit opens first; then set
+// FIRST_ORBIT to the winning orbit's name, exactly as in ORBITS, redraw with
+//   node scripts/brand/render-media.js launch/
+// and cut the launch-day Reel again (branding/LAUNCH-WEEK.md says how).
+const FIRST_ORBIT = null;  // e.g. 'Metasphere', once the vote has closed
+const firstIdx = ORBITS.findIndex(([n]) => n === FIRST_ORBIT);
+if (FIRST_ORBIT && firstIdx < 0) throw new Error(`FIRST_ORBIT must be one of: ${ORBITS.map(([n]) => n).join(', ')}`);
+const first = firstIdx < 0 ? null : { name: ORBITS[firstIdx][0], color: ORBITS[firstIdx][2] };
+// A font size that keeps a one-line headline inside the frame's 900px.
+const fit = (text, max, width = 900) => Math.min(max, Math.floor(width / (text.length * 0.7)));
+const orbitDots = (hi) => `<div style="display:flex;gap:30px;margin-top:44px">${ORBITS.map(([, , c], i) =>
+  `<span style="width:30px;height:30px;border-radius:50%;background:${c};box-shadow:0 0 24px ${c};opacity:${hi < 0 || i === hi ? 1 : 0.35}"></span>`).join('')}</div>`;
+const opensFirst = (when) => first
+  ? `<div class="d" style="font-size:${fit(first.name, 150)}px;font-weight:900;line-height:1;color:${first.color};text-transform:uppercase">${esc(first.name)}</div>
+      <div class="d grad" style="font-size:104px;font-weight:900;line-height:1;margin-top:18px;padding:0 .04em">OPENS ${when}</div>`
+  : `<div class="d" style="font-size:104px;font-weight:900;line-height:.98">ONE ORBIT<br><span class="grad">OPENS ${when}</span></div>`;
+
+// ClassyBassy picks #1, the Jan 13 carousel for Instagram and Facebook
+// classybassy: a cover, one 1080x1350 slide per pick and a closing slide.
+// Bassam's photos stay private in records/media/classybassy-picks-1/ as
+// style.jpg, tech.jpg and leisure.jpg (.jpeg, .png or .webp work too). Fill in
+// each pick's name and why, then run
+//   node scripts/brand/render-media.js picks-1
+// A pick still missing its photo, name or why is drawn as a draft into that
+// private folder, so a placeholder never takes the place of a finished slide.
+const cbStyle = spotStyle(ROSE, '#FFD3E0');
+const PICKS_DIR = path.join(ROOT, 'records', 'media', 'classybassy-picks-1');
+const PICKS_1 = [
+  { pillar: 'Style', name: '', why: '' },
+  { pillar: 'Tech', name: '', why: '' },
+  { pillar: 'Leisure', name: '', why: '' },
+];
+function pickPhoto(pillar) {
+  for (const ext of ['jpg', 'jpeg', 'png', 'webp']) {
+    const f = path.join(PICKS_DIR, `${pillar.toLowerCase()}.${ext}`);
+    if (fs.existsSync(f)) return `data:image/${ext === 'jpg' ? 'jpeg' : ext};base64,${fs.readFileSync(f).toString('base64')}`;
+  }
+  return null;
+}
+
 const frames = [
   ['stories/whats-next-1-coming.png', S, 'rgba(122,31,12,.95)', `${credit}
     <div class="f">${flame(150)}
@@ -487,6 +528,107 @@ const frames = [
       <div class="d" style="font-size:58px;font-weight:700">Vote on the prelaunch page.</div>
       <div class="mute" style="font-size:40px;margin-top:20px;line-height:1.3">The orbit with the most votes by March 19<br>opens first on launch day.</div>
     </div>${tag}`],
+
+  // Launch week (see FIRST_ORBIT above). Redraw with:
+  //   node scripts/brand/render-media.js launch/
+  ['launch/tomorrow-post.png', P, 'rgba(122,31,12,.92)', `${spotStyle(EMBER, '#FFB36B')}
+    <div class="ptop k" style="font-size:34px">The Eotheverse presents</div>
+    <div class="f" style="padding:0 40px">${flame(100)}
+      <div class="d grad" style="font-size:150px;font-weight:900;line-height:1;margin-top:36px;letter-spacing:-.02em;padding:0 .04em">TOMORROW</div>
+      <div class="d" style="font-size:66px;font-weight:800;line-height:1.05;margin-top:34px">THE NETWORK BEYOND</div>
+      <div class="mute" style="font-size:42px;margin-top:16px">Friday, March 26, 2027</div>
+      <div class="rule" style="margin:44px auto 38px"></div>
+      <div style="font-size:44px;font-weight:600;line-height:1.3">${first ? `${esc(first.name)} opens first.` : 'The orbit with the most votes<br>opens first.'}</div>
+      ${orbitDots(firstIdx)}
+    </div>
+    <div class="pbottom mute">from The Brand of Bassam</div>`],
+  ['launch/tomorrow-story-1.png', S, 'rgba(122,31,12,.95)', `${credit}
+    <div class="f" style="justify-content:flex-start;padding:360px 40px 0">${flame(120)}
+      <div class="d grad" style="font-size:150px;font-weight:900;line-height:1;margin-top:44px;letter-spacing:-.02em;padding:0 .04em">TOMORROW</div>
+      <div class="d" style="font-size:70px;font-weight:800;line-height:1.05;margin-top:40px">THE NETWORK BEYOND</div>
+      <div class="mute" style="font-size:46px;margin-top:20px">Friday, March 26, 2027</div>
+    </div>${tag}`],
+  ['launch/tomorrow-story-2-first.png', S, 'rgba(70,30,90,.85)', `
+    <div class="top k">Tomorrow</div>
+    <div class="f" style="justify-content:flex-start;padding-top:330px">
+      ${opensFirst('FIRST')}
+      ${orbitRing(600, first ? firstIdx : 'all')}
+      <div class="d" style="font-size:58px;font-weight:700">Friday, March 26, 2027</div>
+      <div class="mute" style="font-size:40px;margin-top:20px;line-height:1.3">${first ? 'The vote is in.' : 'The one with the most votes.'}<br>The other five get their dates on launch day.</div>
+    </div>${tag}`],
+  ['launch/launch-day-post.png', P, 'rgba(122,31,12,.95)', `${spotStyle(EMBER, '#FFB36B')}
+    <div class="ptop k" style="font-size:34px">The Eotheverse presents</div>
+    <div class="f" style="padding:0 60px">${flame(96)}
+      <div class="d" style="font-size:116px;font-weight:900;line-height:.94;margin-top:34px">THE NETWORK<br>BEYOND</div>
+      <div class="d grad" style="font-size:170px;font-weight:900;line-height:1;margin-top:16px;padding:0 .04em">IS LIVE</div>
+      <div class="rule" style="margin:40px auto 36px"></div>
+      <div class="mute" style="font-size:42px">Friday, March 26, 2027</div>
+      <div style="font-size:44px;font-weight:600;line-height:1.3;margin-top:22px">${first ? `${esc(first.name)} opens first, as you voted.` : 'The orbit with the most votes<br>opens first.'}</div>
+      ${orbitDots(firstIdx)}
+    </div>
+    <div class="pbottom mute">from The Brand of Bassam</div>`],
+  ['launch/launch-day-story-1-live.png', S, 'rgba(122,31,12,.95)', `${credit}
+    <div class="f">${flame(150)}
+      <div class="d" style="font-size:220px;font-weight:900;line-height:.9;margin-top:50px">IT’S<br><span class="grad" style="padding:0 .04em">HERE</span></div>
+      <div class="d" style="font-size:66px;font-weight:800;line-height:1.1;margin-top:56px">THE NETWORK BEYOND<br>IS LIVE</div>
+      <div class="mute" style="font-size:46px;margin-top:30px">Friday, March 26, 2027</div>
+    </div>${tag}`],
+  ['launch/launch-day-story-2-first.png', S, 'rgba(70,30,90,.85)', `
+    <div class="top k">Launch day</div>
+    <div class="f" style="justify-content:flex-start;padding-top:330px">
+      ${opensFirst('TODAY')}
+      ${orbitRing(600, first ? firstIdx : 'all')}
+      <div class="d" style="font-size:58px;font-weight:700">${first ? 'The vote is in.' : 'The one with the most votes.'}</div>
+      <div class="mute" style="font-size:40px;margin-top:20px">The other five get their dates today.</div>
+    </div>${tag}`],
+  ['launch/launch-day-story-3-find.png', S, 'rgba(122,31,12,.9)', `${credit}
+    <div class="f" style="justify-content:flex-start;padding-top:420px">${flame(120)}
+      <div class="d" style="font-size:200px;font-weight:900;line-height:.92;margin-top:50px">START<br><span class="grad" style="padding:0 .04em">HERE</span></div>
+      <div style="font-size:52px;font-weight:600;margin-top:44px">Tap the link.</div>
+    </div>
+    <div class="d" style="position:absolute;bottom:250px;left:0;right:0;text-align:center;font-size:46px;font-weight:700;line-height:1.5">@bassamanova · @classybassy<br><span class="mute" style="font-weight:600">X</span> @Bassam_AnovA</div>
+    <div class="bottom">Let’s go beyond.</div>`],
+
+  // ClassyBassy picks #1 (see PICKS_1 above). Redraw with:
+  //   node scripts/brand/render-media.js picks-1
+  ['classybassy/picks-1-1-cover.png', P, 'rgba(226,87,126,.6)', `${cbStyle}
+    <div class="ptop k gold" style="font-size:30px;letter-spacing:.18em">An orbit of The Network Beyond</div>
+    <div class="f">
+      <div class="d rose" style="font-size:150px;font-weight:900;line-height:.9;letter-spacing:-.01em">CLASSY<br>BASSY</div>
+      <div class="d" style="font-size:150px;font-weight:900;line-height:1;margin-top:34px">PICKS <span class="cgrad" style="padding:0 .04em">#1</span></div>
+      <div class="rule" style="margin:40px auto"></div>
+      <div class="d" style="font-size:60px;font-weight:700">Style · Tech · Leisure</div>
+      <div class="mute" style="font-size:40px;margin-top:22px">Three picks I actually live with.</div>
+    </div><div class="pbottom">@classybassy · 3.26.27</div>`],
+  ...PICKS_1.map((p, i) => {
+    const slug = `picks-1-${i + 2}-${p.pillar.toLowerCase()}`;
+    const photo = pickPhoto(p.pillar);
+    const ready = Boolean(photo && p.name && p.why);
+    const file = ready ? `classybassy/${slug}.png` : path.join(PICKS_DIR, 'drafts', `${slug}-draft.png`);
+    return [file, P, 'rgba(226,87,126,.5)', `${cbStyle}
+      <div class="k" style="position:absolute;top:58px;left:0;right:0;text-align:center;font-size:28px;letter-spacing:.22em">ClassyBassy picks #1 · ${i + 1} of ${PICKS_1.length}</div>
+      ${photo
+        ? `<div style="position:absolute;left:80px;top:126px;width:920px;height:780px;border-radius:40px;overflow:hidden;box-shadow:0 0 0 4px rgba(242,123,160,.6),0 30px 80px rgba(0,0,0,.55)"><img src="${photo}" style="width:100%;height:100%;object-fit:cover;display:block"></div>`
+        : `<div style="position:absolute;left:80px;top:126px;width:920px;height:780px;border-radius:40px;border:4px dashed ${ROSE};display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 90px">
+            <div class="d" style="font-size:54px;font-weight:700;line-height:1.2">Your photo of your ${p.pillar.toLowerCase()} pick goes here</div>
+            <div class="k rose" style="font-size:28px;letter-spacing:.2em;margin-top:36px">Draft · not for posting</div>
+          </div>`}
+      <div style="position:absolute;top:944px;left:80px;right:80px;text-align:left">
+        <span class="k" style="display:inline-block;font-size:26px;letter-spacing:.24em;padding:10px 14px 10px 22px;border-radius:28px;background:${ROSE};color:${CHAR};opacity:1">${p.pillar}</span>
+        <div class="d" style="font-size:62px;font-weight:800;line-height:1.08;margin-top:22px">${esc(p.name || 'The name of your pick')}</div>
+        <div class="mute" style="font-size:38px;line-height:1.3;margin-top:12px">${esc(p.why || 'One line on why you live with it.')}</div>
+      </div>
+      <div class="pbottom mute">@classybassy · 3.26.27</div>`];
+  }),
+  ['classybassy/picks-1-5-yours.png', P, 'rgba(226,87,126,.6)', `${cbStyle}
+    <div class="ptop k gold" style="font-size:30px;letter-spacing:.18em">ClassyBassy picks #1</div>
+    <div class="f">
+      <div class="d" style="font-size:150px;font-weight:900;line-height:.95">WHICH<br>ONE’S<br><span class="rose">YOURS?</span></div>
+      <div style="font-size:50px;font-weight:600;margin-top:44px">Tell me in the comments.</div>
+      <div class="rule" style="margin:44px auto"></div>
+      <div class="d" style="font-size:56px;font-weight:700">Follow @classybassy</div>
+      <div class="mute" style="font-size:40px;margin-top:18px">for the next picks.</div>
+    </div><div class="pbottom mute">An orbit of The Network Beyond · 3.26.27</div>`],
 ];
 
 (async () => {

@@ -44,6 +44,8 @@ DOCUMENTS = [
     "branding/NOVALATCH-SPOTLIGHT.md",
     "branding/STUDIO-OS-SPOTLIGHT.md",
     "branding/SIXTY-DAYS-TO-LAUNCH.md",
+    "branding/CLASSYBASSY-PICKS-1.md",
+    "branding/LAUNCH-WEEK.md",
 ]
 PAGES = [
     "branding/network-beyond-prelaunch.html",
