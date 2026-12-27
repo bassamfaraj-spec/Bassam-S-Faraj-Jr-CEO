@@ -57,7 +57,7 @@ This is the public plan from today to launch day. The control panels read the sa
 6. The NovaLatch spotlight went out on Instagram on Dec 19 instead of Dec 30 (https://www.instagram.com/p/DhJViAtnBSd/). Check Threads and X, and check Picsart's scheduled posts for a Dec 30 copy that would post to Instagram again.
 7. On January 25 at noon, ask me to open the 60-days-to-launch preview for Threads and X, and press Post now. Then post its three Stories from the Instagram app and the LinkedIn post from LinkedIn. Instagram's feed has had the image since Dec 23.
 8. Send three photos for ClassyBassy picks #1 (a style, a tech and a leisure pick), each with its name and one line on why.
-9. Test the orbit vote counter from your phone (https://vote.phoenixhovan.com/vote?orbit=metasphere), then say yes to putting the Count my vote link on the prelaunch page (`ORBIT-VOTE.md`, section 7).
+9. Test the orbit vote counter from your phone (https://vote.phoenixhovan.com/vote?orbit=metasphere). Cloudflare's check was lowered on Dec 27, so the page now opens straight away. Once your test vote counts, the Count my vote link goes on the prelaunch page (`ORBIT-VOTE.md`, section 7).
 
 <!-- bassam-links:start -->
 ---

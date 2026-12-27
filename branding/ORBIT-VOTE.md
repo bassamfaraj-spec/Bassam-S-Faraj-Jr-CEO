@@ -48,9 +48,11 @@ You can run the same query yourself in the Cloudflare dashboard: open D1, pick t
 
 ## 5. Cloudflare's security check
 
-phoenixhovan.com has Cloudflare's "I'm Under Attack" mode and Bot Fight Mode switched on. So before the vote page opens, a fan's browser may show "Just a moment…" for a few seconds, and sometimes a "Verify you are human" box. Most people get through in a few seconds. Scripts mostly don't, which makes stuffing the vote much harder, so I suggest keeping it on.
+phoenixhovan.com's security level is **Medium**, Cloudflare's normal setting. Bot Fight Mode and the browser check are still on. Until December 27 the level was "I'm Under Attack", and its check stopped everyone: from December 23 to 27, about 165 attempts to open the vote page were stopped and none got through. At your request I lowered it on December 27 at 11:22 UTC.
 
-It also means I can't open the vote page from my own computer: Cloudflare stops me the same way it stops scripts. A real test has to come from a phone or computer (section 7). The vote page is the only part of phoenixhovan.com that passes through Cloudflare, so the setting affects nothing else. Changing it is your call. If you want it lowered, say so and I'll change it.
+After the change, the vote page opened straight away in a phone-sized browser. A test vote for a made-up orbit also got through Cloudflare to the counter, which turned it down without saving anything. Bot Fight Mode still challenges traffic that Cloudflare sees as automated, which keeps scripted voting slow. The vote page is the only part of phoenixhovan.com that passes through Cloudflare, so the setting affects nothing else. If scripted voting shows up in the count, the level can go back up.
+
+In a browser's developer console, the vote page shows one refused inline script. It is Cloudflare's own bot-detection script, which the page's no-scripts policy blocks. It is harmless: the page needs no scripts, and nothing on this plan acts on that script's result.
 
 ## 6. Where it runs
 
@@ -64,10 +66,10 @@ It also means I can't open the vote page from my own computer: Cloudflare stops 
 
 At the sizes expected, it stays within Cloudflare's free allowances for Workers and D1. To change the code, edit `worker.js`, run the tests, and deploy it again, through me or with `npx wrangler deploy` from `services/orbit-vote`. The site Worker `bassam-s-faraj-jr-ceo` is separate and is not affected.
 
-## 7. Putting the link on the page (waits for your yes)
+## 7. Putting the link on the page (waits for your test vote)
 
-1. **Test it on your phone first.** Open https://vote.phoenixhovan.com/vote?orbit=metasphere, get through Cloudflare's check, and tap **Count my vote for Metasphere**. Tell me what you saw. I'll check that the vote was counted, then delete it so the count starts at zero.
-2. **Say yes**, and I'll publish the change to the public page in one new version and update the repo copy to match. `python3 scripts/brand/vote-link.py --check` shows whether the change can still be applied. The change:
+1. **Test it on your phone first.** Open https://vote.phoenixhovan.com/vote?orbit=metasphere and tap **Count my vote for Metasphere**. Tell me what you saw. I'll check that the vote was counted, then delete it so the count starts at zero.
+2. **Then I publish it.** You said yes on December 24, so once your test vote counts, I publish the change to the public page in one new version and update the repo copy to match. `python3 scripts/brand/vote-link.py --check` shows whether the change can still be applied. The change:
    - adds the **Count my vote for …** button under the orbit map, shown once a fan has picked an orbit;
    - changes the hint under the map to "You picked Metasphere. Count your vote below, or tap another planet to change it.";
    - adds to the FAQ answer to "Which orbit opens first?": "Tap a planet, then Count my vote to add yours: one vote per browser, and you can change it until voting closes at 9 AM Eastern on March 19.";
@@ -77,7 +79,7 @@ The app's orbit screen already has the button. It shows up in the next build fro
 
 ## 8. Limits
 
-- Someone who clears cookies, or uses several browsers or devices, can vote more than once. The 30-a-day network limit and Cloudflare's check make that slow. It's a fan vote, not an election.
+- Someone who clears cookies, or uses several browsers or devices, can vote more than once. The 30-a-day network limit and Bot Fight Mode make that slow. It's a fan vote, not an election.
 - A pick that a fan never counts stays on their device and isn't in the total.
 - Many people on one mobile network can share an internet address. If 30 new voters on the same address vote in one day, the next ones have to wait a day. At the expected size this is unlikely; if it happens, the limit can be raised.
 

@@ -71,7 +71,7 @@ Once the winner is known: "[The winning orbit] opens today, and the other five g
 
 ## 3. Counting the vote
 
-The votes are counted at https://vote.phoenixhovan.com: one vote per browser, and fans can change theirs until voting closes at **9 AM Eastern on March 19**, three hours before the noon post. The counter is live, but nothing links to it yet. The "Count my vote" button goes on the prelaunch page when you say yes, after you test a vote from your phone. `ORBIT-VOTE.md` says how it works, what it saves and how the count is read. If the link never goes up, there is still no total on March 19. Then you choose the first orbit yourself, and the images and captions drop the vote wording.
+The votes are counted at https://vote.phoenixhovan.com: one vote per browser, and fans can change theirs until voting closes at **9 AM Eastern on March 19**, three hours before the noon post. The counter is live, but nothing links to it yet. The "Count my vote" button goes on the prelaunch page once a test vote from your phone counts (you said yes on Dec 24). `ORBIT-VOTE.md` says how it works, what it saves and how the count is read. If the link never goes up, there is still no total on March 19. Then you choose the first orbit yourself, and the images and captions drop the vote wording.
 
 ## 4. On March 19, when the vote closes
 
@@ -94,7 +94,7 @@ Or tell me the winner, and I'll do steps 2 to 5.
 
 ## 6. What happens next
 
-1. Now: test a vote from your phone, then say yes to the Count my vote link (`ORBIT-VOTE.md`, section 7).
+1. Now: test a vote from your phone. Once it counts, the Count my vote link goes on the prelaunch page (`ORBIT-VOTE.md`, section 7).
 2. On March 19, after 9 AM Eastern: ask me to read the count. The images, Reel and captions then name the winner (section 4).
 3. On March 25 at noon: say "Open the launch-week preview" and press Post now for the "Tomorrow" image on Instagram, Threads and X. Post its two Stories from the Instagram app.
 4. On March 26: press Post now for the launch-day image and Reel, post the three Stories from the Instagram app, and post the LinkedIn version from LinkedIn.
