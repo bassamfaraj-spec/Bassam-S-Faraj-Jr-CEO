@@ -8,11 +8,6 @@
 
 /* Begin PBXBuildFile section */
 		2C7A1867305A9708003BFAA2 /* Bassam_S_Faraj_Jr_CEO.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2C7A185B305A9707003BFAA2 /* Bassam_S_Faraj_Jr_CEO.framework */; };
-		2C993D7130627C77001F2552 /* ENGINEERING_REVIEW.md in Resources */ = {isa = PBXBuildFile; fileRef = 2C993D7030627C77001F2552 /* ENGINEERING_REVIEW.md */; };
-		2CC60861305D2A6C00CDEAE7 /* AIGuardrails.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CC60860305D2A6C00CDEAE7 /* AIGuardrails.swift */; };
-		2CC68C68305C39B200207CC7 /* EvidenceTimelineTemplate.csv in Resources */ = {isa = PBXBuildFile; fileRef = 2CC68C67305C39B200207CC7 /* EvidenceTimelineTemplate.csv */; };
-		2CC68C6A305C39B400207CC7 /* PreservationRequest_Ohio.md in Resources */ = {isa = PBXBuildFile; fileRef = 2CC68C69305C39B400207CC7 /* PreservationRequest_Ohio.md */; };
-		2CC68C6C305C39B500207CC7 /* SubmissionCoverLetter_Ohio.md in Resources */ = {isa = PBXBuildFile; fileRef = 2CC68C6B305C39B500207CC7 /* SubmissionCoverLetter_Ohio.md */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXBuildRule section */
@@ -40,7 +35,6 @@
 /* Begin PBXFileReference section */
 		2C7A185B305A9707003BFAA2 /* Bassam_S_Faraj_Jr_CEO.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Bassam_S_Faraj_Jr_CEO.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		2C7A1866305A9708003BFAA2 /* Bassam S Faraj Jr CEOTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Bassam S Faraj Jr CEOTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
-		2C7A1885305AC9DF003BFAA2 /* Bassam S Faraj Jr CEO.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = "Bassam S Faraj Jr CEO.xcodeproj"; sourceTree = "<group>"; };
 		2C7A1893305AD0AF003BFAA2 /* libMSKanji.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libMSKanji.tbd; path = usr/lib/i18n/libMSKanji.tbd; sourceTree = SDKROOT; };
 		2C7A1894305AD0AF003BFAA2 /* bundle1.o */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.objfile"; name = bundle1.o; path = usr/lib/bundle1.o; sourceTree = SDKROOT; };
 		2C7A1895305AD0AF003BFAA2 /* Speech.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Speech.framework; path = System/Library/Frameworks/Speech.framework; sourceTree = SDKROOT; };
@@ -1097,15 +1091,6 @@
 		2C7A1CB0305AD0EF003BFAA2 /* CoreAI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreAI.framework; path = System/Library/Frameworks/CoreAI.framework; sourceTree = SDKROOT; };
 		2C7A1CB1305AD0F0003BFAA2 /* libsystem_trial.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libsystem_trial.tbd; path = usr/lib/system/libsystem_trial.tbd; sourceTree = SDKROOT; };
 		2C7A1CB3305AD0F0003BFAA2 /* libswiftRemoteMirror.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libswiftRemoteMirror.tbd; path = Platforms/AppleTVOS.platform/Developer/SDKs/AppleTVOS27.0.sdk/usr/lib/swift/libswiftRemoteMirror.tbd; sourceTree = DEVELOPER_DIR; };
-		2C8D1656305E5E8B008B156A /* App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
-		2C8D1658305E9E2B008B156A /* App 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "App 2.swift"; sourceTree = "<group>"; };
-		2C993D6E305FD152001F2552 /* Package.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Package.swift; sourceTree = "<group>"; };
-		2C993D7030627C77001F2552 /* ENGINEERING_REVIEW.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = ENGINEERING_REVIEW.md; sourceTree = "<group>"; };
-		2CC6085E305D2A6200CDEAE7 /* AIGuardrailsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIGuardrailsTests.swift; sourceTree = "<group>"; };
-		2CC60860305D2A6C00CDEAE7 /* AIGuardrails.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIGuardrails.swift; sourceTree = "<group>"; };
-		2CC68C67305C39B200207CC7 /* EvidenceTimelineTemplate.csv */ = {isa = PBXFileReference; lastKnownFileType = text; path = EvidenceTimelineTemplate.csv; sourceTree = "<group>"; };
-		2CC68C69305C39B400207CC7 /* PreservationRequest_Ohio.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = PreservationRequest_Ohio.md; sourceTree = "<group>"; };
-		2CC68C6B305C39B500207CC7 /* SubmissionCoverLetter_Ohio.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = SubmissionCoverLetter_Ohio.md; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -1139,19 +1124,9 @@
 		2C7A1851305A9707003BFAA2 = {
 			isa = PBXGroup;
 			children = (
-				2C7A1885305AC9DF003BFAA2 /* Bassam S Faraj Jr CEO.xcodeproj */,
 				2C7A185D305A9707003BFAA2 /* Bassam S Faraj Jr CEO */,
 				2C7A186A305A9708003BFAA2 /* Bassam S Faraj Jr CEOTests */,
 				2C7A188A305AD0AD003BFAA2 /* Frameworks */,
-				2CC68C67305C39B200207CC7 /* EvidenceTimelineTemplate.csv */,
-				2CC68C69305C39B400207CC7 /* PreservationRequest_Ohio.md */,
-				2CC68C6B305C39B500207CC7 /* SubmissionCoverLetter_Ohio.md */,
-				2CC6085E305D2A6200CDEAE7 /* AIGuardrailsTests.swift */,
-				2CC60860305D2A6C00CDEAE7 /* AIGuardrails.swift */,
-				2C8D1656305E5E8B008B156A /* App.swift */,
-				2C8D1658305E9E2B008B156A /* App 2.swift */,
-				2C993D6E305FD152001F2552 /* Package.swift */,
-				2C993D7030627C77001F2552 /* ENGINEERING_REVIEW.md */,
 				2C7A185C305A9707003BFAA2 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -1163,11 +1138,6 @@
 				2C7A185B305A9707003BFAA2 /* Bassam_S_Faraj_Jr_CEO.framework */,
 				2C7A1866305A9708003BFAA2 /* Bassam S Faraj Jr CEOTests.xctest */,
 			);
-			name = Products;
-			sourceTree = "<group>";
-		};
-		2C7A1886305AC9DF003BFAA2 /* Products */ = {
-			isa = PBXGroup;
 			name = Products;
 			sourceTree = "<group>";
 		};
@@ -2321,12 +2291,6 @@
 			preferredProjectObjectVersion = 110;
 			productRefGroup = 2C7A185C305A9707003BFAA2 /* Products */;
 			projectDirPath = "";
-			projectReferences = (
-				{
-					ProductGroup = 2C7A1886305AC9DF003BFAA2 /* Products */;
-					ProjectRef = 2C7A1885305AC9DF003BFAA2 /* Bassam S Faraj Jr CEO.xcodeproj */;
-				},
-			);
 			projectRoot = "";
 			targets = (
 				2C7A185A305A9707003BFAA2 /* Bassam S Faraj Jr CEO */,
@@ -2339,10 +2303,6 @@
 		2C7A1859305A9707003BFAA2 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			files = (
-				2C993D7130627C77001F2552 /* ENGINEERING_REVIEW.md in Resources */,
-				2CC68C68305C39B200207CC7 /* EvidenceTimelineTemplate.csv in Resources */,
-				2CC68C6A305C39B400207CC7 /* PreservationRequest_Ohio.md in Resources */,
-				2CC68C6C305C39B500207CC7 /* SubmissionCoverLetter_Ohio.md in Resources */,
 			);
 		};
 		2C7A1864305A9708003BFAA2 /* Resources */ = {
@@ -2356,7 +2316,6 @@
 		2C7A1857305A9707003BFAA2 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			files = (
-				2CC60861305D2A6C00CDEAE7 /* AIGuardrails.swift in Sources */,
 			);
 		};
 		2C7A1862305A9708003BFAA2 /* Sources */ = {
@@ -2550,6 +2509,8 @@
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2,3,4,6,7";
+				TVOS_DEPLOYMENT_TARGET = 27.0;
+				WATCHOS_DEPLOYMENT_TARGET = 27.0;
 				XROS_DEPLOYMENT_TARGET = 27.0;
 			};
 			name = Debug;
@@ -2601,6 +2562,8 @@
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2,3,4,6,7";
+				TVOS_DEPLOYMENT_TARGET = 27.0;
+				WATCHOS_DEPLOYMENT_TARGET = 27.0;
 				XROS_DEPLOYMENT_TARGET = 27.0;
 			};
 			name = Release;
@@ -2629,6 +2592,8 @@
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2,3,4,6,7";
+				TVOS_DEPLOYMENT_TARGET = 27.0;
+				WATCHOS_DEPLOYMENT_TARGET = 27.0;
 				XROS_DEPLOYMENT_TARGET = 27.0;
 			};
 			name = Debug;
@@ -2657,6 +2622,8 @@
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2,3,4,6,7";
+				TVOS_DEPLOYMENT_TARGET = 27.0;
+				WATCHOS_DEPLOYMENT_TARGET = 27.0;
 				XROS_DEPLOYMENT_TARGET = 27.0;
 			};
 			name = Release;

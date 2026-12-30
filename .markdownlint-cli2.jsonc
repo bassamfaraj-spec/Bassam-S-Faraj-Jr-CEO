@@ -1,0 +1,11 @@
+// markdownlint settings for this repository's documents.
+// Two rules are off because they only govern how the source text is laid out,
+// not how GitHub displays the page:
+//   MD013: long lines (each paragraph is kept on one line on purpose)
+//   MD060: spacing around | in table divider rows such as |---|---|
+{
+  "config": {
+    "MD013": false,
+    "MD060": false
+  }
+}
