@@ -1,0 +1,25 @@
+// The phoenixhovan.com home page (branding/PHOENIXHOVAN-SITE.md), as it is deployed.
+// It is separate from the site Worker in the repository root and from the
+// vote counter in services/orbit-vote: to deploy this one, run
+// `npx wrangler deploy` from this folder.
+{
+  "name": "phoenixhovan-site",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  // No workers.dev address and no preview addresses: the site lives only on
+  // its own domain.
+  "workers_dev": false,
+  "preview_urls": false,
+  // Uploaded December 31, 2026 with no address. The two domains go on only
+  // when Bassam says yes (branding/PHOENIXHOVAN-SITE.md, section 3); once
+  // they are on, this block is uncommented to match:
+  // "routes": [
+  //   { "pattern": "phoenixhovan.com", "custom_domain": true },
+  //   { "pattern": "www.phoenixhovan.com", "custom_domain": true }
+  // ],
+  // .html and .txt files load as text by default; these add the icon and images.
+  "rules": [
+    { "type": "Text", "globs": ["**/*.svg"] },
+    { "type": "Data", "globs": ["**/*.png"] }
+  ]
+}

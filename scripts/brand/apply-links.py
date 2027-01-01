@@ -41,6 +41,7 @@ DOCUMENTS = [
     "branding/MONOLOGUE-WHATS-NEXT.md",
     "branding/WHATS-NEXT-CAMPAIGN.md",
     "branding/METASPHERE-SPOTLIGHT.md",
+    "branding/PHOENIXHOVAN-SITE.md",
     "branding/NOVALATCH-SPOTLIGHT.md",
     "branding/STUDIO-OS-SPOTLIGHT.md",
     "branding/SIXTY-DAYS-TO-LAUNCH.md",
@@ -50,6 +51,7 @@ DOCUMENTS = [
 ]
 PAGES = [
     "branding/network-beyond-prelaunch.html",
+    "services/phoenixhovan-site/index.html",
 ]
 # Evidence records: never rewritten by this script.
 RECORDS = {"TERM-GOVERNANCE-LEDGER.md", "BSFJ-STUDIO-P0-AUDIT.md", "BSFJ-STUDIO-CARRYOVER.md"}
