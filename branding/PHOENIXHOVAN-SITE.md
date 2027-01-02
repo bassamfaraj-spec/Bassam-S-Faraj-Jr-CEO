@@ -5,10 +5,10 @@ One page for The Network Beyond at phoenixhovan.com. It runs on its own Cloudfla
 from the vote counter in `services/orbit-vote`. The page runs no script: the Worker writes the
 countdown into it on each visit, and the font comes from Google Fonts, as on the prelaunch page.
 
-**State on December 31, 2026:** uploaded to Cloudflare with no address. workers.dev and preview
-addresses are off and no domain is attached, so nobody can open it yet. phoenixhovan.com still
-points at the old host, which answers "Site not found". Moving the domain waits for Bassam's yes
-(section 3).
+**State on January 2, 2027:** live at https://phoenixhovan.com. On Bassam's yes, phoenixhovan.com
+and www.phoenixhovan.com were moved onto `phoenixhovan-site` at about 11:24 UTC, and www sends
+visitors on to the main address. workers.dev and preview addresses stay off. Mail and the vote
+page were not touched (section 3).
 
 ## 1. What is on the page
 
@@ -43,41 +43,61 @@ Left out until each has its own yes:
 | `favicon.svg`, `favicon.png`, `apple-touch-icon.png` | The flame icons |
 | `share.png` | The picture shown when the link is shared |
 | `images.html`, `render-images.js` | The source of the three PNGs and the script that draws them |
-| `wrangler.jsonc` | Deploy settings. Its domain block stays commented out until go-live |
+| `wrangler.jsonc` | Deploy settings, including the two domains |
 | `worker.test.mjs` | The tests |
 
 Cloudflare's email obfuscation is on for the zone. It needs a script to undo itself, and this page
 runs none, so every address on the page sits inside `<!--email_off-->…<!--/email_off-->`. A test
 checks this.
 
-## 3. Going live (waits for Bassam's yes)
+## 3. Going live (done January 2, 2027)
 
-DNS on December 31, 2026:
+Bassam said yes on January 1, and the move ran on January 2 while he was there to approve it:
 
-| Name | Type | Value | On go-live |
-|---|---|---|---|
-| phoenixhovan.com | A | 172.66.3.26 (DNS only) | removed: it is the old host |
-| phoenixhovan.com | A | 162.159.143.30 (DNS only) | removed: it is the old host |
-| www | none | none | Cloudflare adds it with the custom domain |
-| vote | AAAA | 100:: (proxied) | unchanged |
-| MX, SPF, DKIM, DMARC, Apple verification | | | unchanged: mail keeps working |
+1. The share image Cloudflare drew on December 31 was compared with a fresh drawing made only
+   after all three weights of the brand font had loaded. The two were identical, byte for byte,
+   so it stayed.
+2. The two apex A records, which pointed at the old host, were checked and removed:
 
-Steps, on his yes:
+   | Name | Type | Value, kept for undo |
+   |---|---|---|
+   | phoenixhovan.com | A | 172.66.3.26 (DNS only, TTL auto) |
+   | phoenixhovan.com | A | 162.159.143.30 (DNS only, TTL auto) |
 
-1. Before anything else, check that the share image Cloudflare drew on December 31 uses the
-   brand font. If it does not, redraw it.
-2. Remove the two apex A records above, keeping their values for undo.
-3. Attach `phoenixhovan.com` and `www.phoenixhovan.com` to `phoenixhovan-site` as custom
-   domains. Cloudflare adds the DNS records and the certificates.
-4. Uncomment the `routes` block in `wrangler.jsonc` so it matches.
-5. Check the live site:
-   - `https://phoenixhovan.com/` shows today's countdown.
-   - `www` and plain `http` redirect to `https://phoenixhovan.com/`, keeping the path.
-   - `/share.png`, `/robots.txt`, `/sitemap.xml` and `/llms.txt` answer.
-   - A test email to the business address still arrives.
+3. `phoenixhovan.com` and `www.phoenixhovan.com` were attached to `phoenixhovan-site` as custom
+   domains. Cloudflare added an address record for each (AAAA `100::`, proxied) and their
+   certificates.
+4. The other seven DNS records were the same before and after: vote, and the mail records (MX,
+   SPF, DKIM, DMARC and the Apple verification).
+5. The `routes` block in `wrangler.jsonc` was uncommented to match.
 
-Undo: detach the two custom domains from `phoenixhovan-site`, then add the two A records back
-with the values above.
+Checked from outside straight after:
+
+- `https://phoenixhovan.com/` answers with the day's countdown (83 days on January 2) and the
+  security headers: HSTS, the content policy, and the frame, type and referrer rules.
+- `https://www.phoenixhovan.com/` and any path under it redirect (301) to the same path on
+  `https://phoenixhovan.com/`; `/index.html` redirects to `/`.
+- `/share.png`, `/robots.txt`, `/sitemap.xml`, `/llms.txt`, `/favicon.svg`, `/favicon.ico` and
+  `/apple-touch-icon.png` answer with the right types. An unknown path gets the 404 page, and a
+  POST gets 405.
+- In a browser at phone and desktop widths the page loads with the brand font and no sideways
+  scroll. `vote.phoenixhovan.com` still answers.
+
+Still to check: a test email to the business address, and the page on Bassam's phone.
+
+Plain `http://` addresses: the Worker redirects them to `https://`, but the zone's Bot Fight Mode
+looks at each request before the Worker sees it (`branding/ORBIT-VOTE.md`, section 5). From a
+server in a data centre, plain `http://` requests got Cloudflare's "Just a moment…" check, while
+`https://` requests went straight through. Everything the brand publishes links to
+`https://phoenixhovan.com`. On the free plan Bot Fight Mode is one switch for the whole zone and
+takes no exceptions.
+
+In a browser's developer console the page shows one refused inline script. As on the vote page,
+it is Cloudflare's own bot-detection script, which the page's no-scripts policy blocks. It is
+harmless: the page needs no scripts, and nothing on this plan acts on that script's result.
+
+Undo: detach the two custom domains from `phoenixhovan-site`, add the two A records back with
+the values above, and comment the `routes` block out again.
 
 ## 4. Checks before any change goes up
 
@@ -100,9 +120,11 @@ the title stays on two lines ("The Network" / "Beyond").
   `node services/phoenixhovan-site/render-images.js`.
 - Deploy with `npx wrangler deploy` from `services/phoenixhovan-site`. It can also go up through
   the Cloudflare connector, as the December 31 upload did. That upload sends each text file with
-  a fingerprint check and has Cloudflare's browser redraw the three PNGs from `images.html`. The
-  images on Cloudflare can therefore differ from the repository copies by a few pixels. Files
-  sent this way must contain no backticks and no `${`, and a test checks that.
+  a fingerprint check and has Cloudflare's browser redraw the three PNGs from `images.html`, so a
+  drawing there can differ from a local one by a few pixels. On January 2, 2027 the three PNGs
+  in this folder were replaced with the exact files on Cloudflare, so a deploy from here sends the
+  same pictures. Files sent through the connector must contain no backticks and no `${`, and a
+  test checks that.
 
 ## 6. The domain itself
 

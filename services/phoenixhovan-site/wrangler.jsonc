@@ -10,13 +10,13 @@
   // its own domain.
   "workers_dev": false,
   "preview_urls": false,
-  // Uploaded December 31, 2026 with no address. The two domains go on only
-  // when Bassam says yes (branding/PHOENIXHOVAN-SITE.md, section 3); once
-  // they are on, this block is uncommented to match:
-  // "routes": [
-  //   { "pattern": "phoenixhovan.com", "custom_domain": true },
-  //   { "pattern": "www.phoenixhovan.com", "custom_domain": true }
-  // ],
+  // Live on both domains since January 2, 2027, on Bassam's yes
+  // (branding/PHOENIXHOVAN-SITE.md, section 3). They were attached through
+  // the Cloudflare connector; this block matches them.
+  "routes": [
+    { "pattern": "phoenixhovan.com", "custom_domain": true },
+    { "pattern": "www.phoenixhovan.com", "custom_domain": true }
+  ],
   // .html and .txt files load as text by default; these add the icon and images.
   "rules": [
     { "type": "Text", "globs": ["**/*.svg"] },
