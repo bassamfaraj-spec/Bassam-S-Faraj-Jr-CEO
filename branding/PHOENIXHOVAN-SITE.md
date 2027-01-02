@@ -52,7 +52,7 @@ checks this.
 
 ## 3. Going live (done January 2, 2027)
 
-Bassam said yes on January 1, and the move ran on January 2 while he was there to approve it:
+Bassam said yes on January 1, and the move ran on January 2 with Bassam there to approve it:
 
 1. The share image Cloudflare drew on December 31 was compared with a fresh drawing made only
    after all three weights of the brand font had loaded. The two were identical, byte for byte,
@@ -83,7 +83,8 @@ Checked from outside straight after:
 - In a browser at phone and desktop widths the page loads with the brand font and no sideways
   scroll. `vote.phoenixhovan.com` still answers.
 
-Still to check: a test email to the business address, and the page on Bassam's phone.
+Bassam opened the page on a phone the same morning, and it loaded. Still to check: a test email
+to the business address.
 
 Plain `http://` addresses: the Worker redirects them to `https://`, but the zone's Bot Fight Mode
 looks at each request before the Worker sees it (`branding/ORBIT-VOTE.md`, section 5). From a
